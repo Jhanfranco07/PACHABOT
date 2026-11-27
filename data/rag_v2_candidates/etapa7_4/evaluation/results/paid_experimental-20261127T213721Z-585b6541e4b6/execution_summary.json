@@ -1,0 +1,321 @@
+{
+  "schema_version": "1.1",
+  "run_id": "paid_experimental-20261127T213721Z-585b6541e4b6",
+  "mode": "paid_experimental",
+  "started_at": "2026-11-27T21:37:21.882112+00:00",
+  "updated_at": "2026-11-27T21:38:34.290427+00:00",
+  "manifest_id": "e85b8874a0d4ccb4e6bdcc65e7378c3f561ca89cba1ef4d296d8aa1a992f344a",
+  "plan_id": "9f6dd712cd415162315181c79cd3c9fbef8c7f89a6abae7bccf57a849e5fd844",
+  "code_sha256": {
+    "scripts/evaluate_rag_v2_real.py": "db15d62fb81595d396a56959579665dbf34d342ff0dfa73b8149f567b350bc71",
+    "app/rag_v2/evaluation/real_corpus.py": "c140c5d71303d0a1ff7fc2c001b6ee57580135168da06aac792b6c4e9cdffa0b",
+    "app/rag_v2/evaluation/budget.py": "d367cd7e45ff78bf38e2dc79a420b2e2740d62825f97825795480036e8a56330",
+    "app/rag_v2/evaluation/results.py": "101b4acb60f32996de9317d69714de39cec5cc106d8650e2008214226acfb3b9",
+    "app/rag_v2/orchestration/generator.py": "324f6b33e948df437ec5457e2064a028f87dc4e271f6678e9a45067af8fa2048",
+    "app/rag_v2/orchestration/graph.py": "695b2b3d650b4f050070e8e1f562b57d81964b504dfaa8a8c7e2754d1b129bda"
+  },
+  "summary": {
+    "passed": 17,
+    "total": 18,
+    "all_passed": false,
+    "remote_writes": 0,
+    "ordinary_activation": false,
+    "legal_approvals": 0,
+    "status": "completed_with_failures"
+  },
+  "budget": {
+    "limit_usd": "0.10",
+    "reserved_upper_bound_usd": "0.05931130",
+    "reported_usage_cost_usd": "0.01660962",
+    "http_requests": {
+      "embedding": 13,
+      "llm": 11
+    },
+    "reserved_tokens": {
+      "embedding": 77765,
+      "chat_input": 57208,
+      "chat_output": 3300
+    },
+    "reported_tokens": {
+      "embedding_input": 21531,
+      "chat_input": 13244,
+      "chat_output": 1388
+    },
+    "requests": [
+      {
+        "kind": "embedding",
+        "finish_reason": null,
+        "refused": false,
+        "failure": null,
+        "usage": {
+          "prompt_tokens": 13510,
+          "completion_tokens": 0,
+          "reported_cost_usd": "0.0002702"
+        }
+      },
+      {
+        "kind": "embedding",
+        "finish_reason": null,
+        "refused": false,
+        "failure": null,
+        "usage": {
+          "prompt_tokens": 7741,
+          "completion_tokens": 0,
+          "reported_cost_usd": "0.00015482"
+        }
+      },
+      {
+        "kind": "embedding",
+        "finish_reason": null,
+        "refused": false,
+        "failure": null,
+        "usage": {
+          "prompt_tokens": 22,
+          "completion_tokens": 0,
+          "reported_cost_usd": "4.4E-7"
+        }
+      },
+      {
+        "kind": "llm",
+        "finish_reason": "stop",
+        "refused": false,
+        "failure": null,
+        "usage": {
+          "prompt_tokens": 831,
+          "completion_tokens": 166,
+          "reported_cost_usd": "0.00137025"
+        }
+      },
+      {
+        "kind": "embedding",
+        "finish_reason": null,
+        "refused": false,
+        "failure": null,
+        "usage": {
+          "prompt_tokens": 28,
+          "completion_tokens": 0,
+          "reported_cost_usd": "5.6E-7"
+        }
+      },
+      {
+        "kind": "llm",
+        "finish_reason": "stop",
+        "refused": false,
+        "failure": null,
+        "usage": {
+          "prompt_tokens": 1059,
+          "completion_tokens": 161,
+          "reported_cost_usd": "0.00151875"
+        }
+      },
+      {
+        "kind": "embedding",
+        "finish_reason": null,
+        "refused": false,
+        "failure": null,
+        "usage": {
+          "prompt_tokens": 24,
+          "completion_tokens": 0,
+          "reported_cost_usd": "4.8E-7"
+        }
+      },
+      {
+        "kind": "llm",
+        "finish_reason": "stop",
+        "refused": false,
+        "failure": null,
+        "usage": {
+          "prompt_tokens": 1294,
+          "completion_tokens": 163,
+          "reported_cost_usd": "0.001704"
+        }
+      },
+      {
+        "kind": "embedding",
+        "finish_reason": null,
+        "refused": false,
+        "failure": null,
+        "usage": {
+          "prompt_tokens": 19,
+          "completion_tokens": 0,
+          "reported_cost_usd": "3.8E-7"
+        }
+      },
+      {
+        "kind": "llm",
+        "finish_reason": "stop",
+        "refused": false,
+        "failure": null,
+        "usage": {
+          "prompt_tokens": 1117,
+          "completion_tokens": 49,
+          "reported_cost_usd": "0.00105825"
+        }
+      },
+      {
+        "kind": "embedding",
+        "finish_reason": null,
+        "refused": false,
+        "failure": null,
+        "usage": {
+          "prompt_tokens": 19,
+          "completion_tokens": 0,
+          "reported_cost_usd": "3.8E-7"
+        }
+      },
+      {
+        "kind": "llm",
+        "finish_reason": "stop",
+        "refused": false,
+        "failure": null,
+        "usage": {
+          "prompt_tokens": 1438,
+          "completion_tokens": 149,
+          "reported_cost_usd": "0.001749"
+        }
+      },
+      {
+        "kind": "embedding",
+        "finish_reason": null,
+        "refused": false,
+        "failure": null,
+        "usage": {
+          "prompt_tokens": 24,
+          "completion_tokens": 0,
+          "reported_cost_usd": "4.8E-7"
+        }
+      },
+      {
+        "kind": "llm",
+        "finish_reason": "stop",
+        "refused": false,
+        "failure": null,
+        "usage": {
+          "prompt_tokens": 1375,
+          "completion_tokens": 78,
+          "reported_cost_usd": "0.00138225"
+        }
+      },
+      {
+        "kind": "embedding",
+        "finish_reason": null,
+        "refused": false,
+        "failure": null,
+        "usage": {
+          "prompt_tokens": 25,
+          "completion_tokens": 0,
+          "reported_cost_usd": "5E-7"
+        }
+      },
+      {
+        "kind": "llm",
+        "finish_reason": "stop",
+        "refused": false,
+        "failure": null,
+        "usage": {
+          "prompt_tokens": 1212,
+          "completion_tokens": 93,
+          "reported_cost_usd": "0.0013275"
+        }
+      },
+      {
+        "kind": "embedding",
+        "finish_reason": null,
+        "refused": false,
+        "failure": null,
+        "usage": {
+          "prompt_tokens": 32,
+          "completion_tokens": 0,
+          "reported_cost_usd": "6.4E-7"
+        }
+      },
+      {
+        "kind": "llm",
+        "finish_reason": "stop",
+        "refused": false,
+        "failure": null,
+        "usage": {
+          "prompt_tokens": 1488,
+          "completion_tokens": 100,
+          "reported_cost_usd": "0.001566"
+        }
+      },
+      {
+        "kind": "embedding",
+        "finish_reason": null,
+        "refused": false,
+        "failure": null,
+        "usage": {
+          "prompt_tokens": 27,
+          "completion_tokens": 0,
+          "reported_cost_usd": "5.4E-7"
+        }
+      },
+      {
+        "kind": "llm",
+        "finish_reason": "stop",
+        "refused": false,
+        "failure": null,
+        "usage": {
+          "prompt_tokens": 1524,
+          "completion_tokens": 253,
+          "reported_cost_usd": "0.0022815"
+        }
+      },
+      {
+        "kind": "embedding",
+        "finish_reason": null,
+        "refused": false,
+        "failure": null,
+        "usage": {
+          "prompt_tokens": 33,
+          "completion_tokens": 0,
+          "reported_cost_usd": "6.6E-7"
+        }
+      },
+      {
+        "kind": "llm",
+        "finish_reason": "stop",
+        "refused": false,
+        "failure": null,
+        "usage": {
+          "prompt_tokens": 1166,
+          "completion_tokens": 89,
+          "reported_cost_usd": "0.001275"
+        }
+      },
+      {
+        "kind": "embedding",
+        "finish_reason": null,
+        "refused": false,
+        "failure": null,
+        "usage": {
+          "prompt_tokens": 27,
+          "completion_tokens": 0,
+          "reported_cost_usd": "5.4E-7"
+        }
+      },
+      {
+        "kind": "llm",
+        "finish_reason": "stop",
+        "refused": false,
+        "failure": null,
+        "usage": {
+          "prompt_tokens": 740,
+          "completion_tokens": 87,
+          "reported_cost_usd": "0.0009465"
+        }
+      }
+    ],
+    "halted": false,
+    "failure": null
+  },
+  "unexecuted_case_ids": [],
+  "planned_cases": 18,
+  "completed_cases": 18,
+  "passed_cases": 17,
+  "failed_cases": [
+    "CA04"
+  ],
+  "interruption_note": "Incomplete cases have no persisted final result; in-flight requests may have occurred."
+}

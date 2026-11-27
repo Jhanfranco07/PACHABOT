@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "manifest_id": "8b3c5c746c0add0d2782b6bdb0d98e4c0bc39c4f6ad5a74c7ce842b33e4c7b73",
+  "review_ledger_sha256": "5c2fcebbe9ac520fc68b1a5b89d375ec99add7ed1c0d94b1167b322e6f443e39",
+  "authorization_id": null,
+  "decision": "pending",
+  "authorized_by": null,
+  "authorized_at": null,
+  "rationale": null,
+  "operations": {
+    "generate_embeddings": false,
+    "store_postgres": false,
+    "enable_ordinary_retrieval": false,
+    "preserve_quarantine": true
+  },
+  "embedding_model": "text-embedding-3-small",
+  "dimensions": 1536,
+  "max_chunks": 3,
+  "max_input_tokens": 1536,
+  "max_cost_usd": "0.0001",
+  "selected": []
+}

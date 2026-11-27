@@ -81,6 +81,8 @@ class Settings:
     memory_history_limit: int = int(os.getenv("MEMORY_HISTORY_LIMIT", "12"))
     memory_max_turns: int = int(os.getenv("MEMORY_MAX_TURNS", "40"))
     assistant_max_sources: int = int(os.getenv("ASSISTANT_MAX_SOURCES", "3"))
+    # Reservado para la migracion; el contenedor conserva el motor actual.
+    rag_engine: str = os.getenv("RAG_ENGINE", "legacy")
     rag_debug_trace: bool = _env_as_bool("RAG_DEBUG_TRACE", False)
     raw_data_dir: Path = BASE_DIR / "data" / "raw"
     # CAMBIO FASE 7.1 — Incorporar salidas intermedias del pipeline documental.

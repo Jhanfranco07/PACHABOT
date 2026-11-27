@@ -1,0 +1,44 @@
+{
+  "policy": "etapa7.3-pdf-v1",
+  "baseline_manifest_id": "8b3c5c746c0add0d2782b6bdb0d98e4c0bc39c4f6ad5a74c7ce842b33e4c7b73",
+  "pdfs": {
+    "ordenanza_108_2012": {"path": "data/raw/ORDENANZA N° 108-2012.pdf", "sha256": "4163e9db5a0ff7de4b93da6d5e72499cf390c5bfce02fe4087cf587f9ecf6718", "pages": 15},
+    "ordenanza_227_2019": {"path": "data/raw/ORDENANZA N° 227-2019.pdf", "sha256": "35f772957658a1e0bb44640237884bf3c92c86e990cd112b78e3cb6370b6065e", "pages": 20}
+  },
+  "evidence": {
+    "preamble_quote": {"source_key": "ordenanza_227_2019", "pages": [1], "observation": "La cita del artículo 40 termina con (...) en la imagen. Se conserva la elipsis original; no representa una pérdida de extracción demostrada."},
+    "article_2_join": {"source_key": "ordenanza_227_2019", "pages": [4, 5, 6], "visual_transcription": "Esta autorización no da derecho de propiedad o permanencia sobre el espacio físico en que se encuentra el módulo o se ejerce la actividad, constituyendo únicamente una ubicación temporal autorizada.", "observation": "Cambio de página 4 a 5 después de autorización; no hay puntos suspensivos en esos extremos. La unidad jurídica completa continúa con definiciones en página 6 antes de Artículo Tercero; las páginas declaradas cubren el padre completo."},
+    "article_5_join": {"source_key": "ordenanza_227_2019", "pages": [6, 7], "visual_transcription": "podrá solicitar la autorización municipal regulada en la presente norma", "observation": "Cambio de página después de la; no hay elipsis ni comilla de cierre antes de la continuación."},
+    "article_43_join": {"source_key": "ordenanza_227_2019", "pages": [12, 13], "visual_transcription": "podrá sancionar las infracciones que cometan los comerciantes informales. Asimismo, está facultada para decomisar mercadería", "observation": "El final de la página 12 muestra informales. Asi y la 13 continúa mismo, está facultada. Se recompone la palabra Asimismo separada por paginación y se retiran elipsis y comilla espurias."},
+    "article_57_page14": {"source_key": "ordenanza_227_2019", "pages": [14], "observation": "Disposición Vigésimo Primero y artículo 57, título y numerales 1 a 6. Los numerales 1 y el inicio del 2 faltan en el TXT."},
+    "article_57_page15": {"source_key": "ordenanza_227_2019", "pages": [15], "observation": "Continuación del artículo 57: numerales 7 a 12, antes del encabezado Vigésimo Segundo (artículo 58). El TXT termina dentro del numeral 8 y omite 9 a 12."},
+    "article_23_missing": {"source_key": "ordenanza_227_2019", "pages": [11, 12], "observation": "La disposición Décimo Primero anuncia 23.5; después del texto 23.4 comienza Décimo Segundo, que continúa con artículo 30 en página 12. No se desarrolla 23.5 en ese tramo del PDF. No se inventa ni se elimina el anuncio."},
+    "renewal_5": {"source_key": "ordenanza_227_2019", "pages": [6, 7], "visual_transcription": "pudiéndose renovar con treinta (30) días antes del vencimiento previa evaluación técnica -legal", "observation": "Se acredita el plazo escrito; no se decide interpretación, derogación ni vigencia."},
+    "renewal_39": {"source_key": "ordenanza_108_2012", "pages": [11], "visual_transcription": "Artículo 39°.- Para efectos de la renovación de la Autorización temporal para el ejercicio del comercio ambulatorio en el distrito de Pachacámac, la solicitud deberá ser presentada 15 días antes del vencimiento de la autorización concedida.", "observation": "Página física 11, folio impreso 9. Revisión visual de escaneo sin capa de texto; conflicto jurídico conservado."},
+    "annex_108": {"source_key": "ordenanza_108_2012", "pages": [15], "visual_transcription": "Octava.- Apruébese las especificaciones técnicas y los modelos de los módulos para el comercio informal que podrán funcionar en el distrito de Pachacámac, de acuerdo al Anexo N° 1 que forma parte integrante de la presente Ordenanza.", "observation": "Última página física, folio impreso 13. Después de Octava hay fórmula de cierre y firmas. La revisión visual de las 15 páginas no encuentra el anexo de especificaciones/modelos. Sigue faltando esa fuente."},
+    "annex_227": {"source_key": "ordenanza_227_2019", "pages": [18, 19, 20], "visual_transcription": "Anexo N° 01 – Formato de Solicitud con carácter de Declaración Jurada para la Autorización Municipal Temporal del Uso Comercial de la Vía Publica.", "observation": "Página 18 remite al formulario; 19 contiene cierre y firmas; 20 es SOLICITUD - DECLARACION JURADA (FORMULARIO GRATUITO). No es el Anexo 1 técnico de la 108 y no se incorpora como disposición normativa."},
+    "additional_uncovered_material": {"source_key": "ordenanza_227_2019", "pages": [15, 16, 17, 18, 19], "observation": "El PDF incluye artículos 58 a 64 y disposiciones complementarias que no existen en el TXT truncado ni en los 175 candidatos. Quedan fuera de esta regeneración selectiva, pendientes de extracción y cotejo específico; no se declara completo el corpus de la 227."}
+  },
+  "patches": [
+    {"article": "2", "before": "Esta autorización...\n...no da derecho", "after": "Esta autorización no da derecho", "evidence_ids": ["article_2_join"]},
+    {"article": "5", "before": "podrá solicitar la ...”\n...autorización municipal", "after": "podrá solicitar la autorización municipal", "evidence_ids": ["article_5_join", "renewal_5"]},
+    {"article": "43", "before": "comerciantes informales...”\n...Asimismo,", "after": "comerciantes informales. Asimismo,", "evidence_ids": ["article_43_join"]}
+  ],
+  "article_57": {
+    "evidence_ids": ["article_57_page14", "article_57_page15"],
+    "items": [
+      "Obtener la autorización municipal temporal para el desarrollo de la actividad comercial en el espacio público previo al ejercicio del comercio ambulatorio y a la instalación de ferias en los espacios públicos.",
+      "Conducir, personalmente el módulo quedando prohibida la presencia de terceras personas no autorizadas, desarrollar únicamente el giro autorizado por la autoridad municipal dentro del horario determinado, en el espacio determinado.",
+      "Exhibir en un lugar visible la autorización.",
+      "Acatar los parámetros técnicamente aprobados sobre modulación, relativas al diseño, colores, material y medidas establecidas por la autoridad municipal, así como mantener un buen estado de conservación al mobiliario urbano.",
+      "Mantener limpio el espacio público autorizado en un ámbito no menor de dos metros a la redonda, debiendo contar con un depósito con tapa tipo vaivén con una bolsa interna, para su fácil recojo, de tamaño regular adherido al módulo para el depósito de desperdicios, haciéndose responsable de la limpieza de los desechos que sus clientes arrojen en los espacios públicos.",
+      "Mantener una adecuada higiene personal, vestir mandil o uniforme designado que lo identifique como comerciante autorizado. De la misma manera cuando se trate de expendio de alimentos envasados y/o preparados el uniforme será chaqueta blanca con manga y gorro blanco, conforme las normas sanitarias. En caso de comerciantes de frutos y verduras se usará la chaqueta y gorro color verde de acuerdo a la norma de MINSA.",
+      "Garantizar la adecuada calidad y el buen estado del producto, almacenando los productos en condiciones adecuadas e higiénicas.",
+      "Respetar los compromisos asumidos en la declaración jurada y mantener las condiciones que permiten tener vigente la autorización por el plazo máximo según lo establecido en la presente norma.",
+      "Acatar las disposiciones de la Autoridad Municipal, así como dar facilidades para realización de las inspecciones y/o notificaciones.",
+      "Asistir a los cursos de capacitación y/o apersonamientos que la autoridad disponga.",
+      "Prestar apoyo a la autoridad municipal en aspectos de seguridad ciudadana.",
+      "El comerciante que realice en los espacios públicos por comerciantes no autorizados y/o ambulantes, que no estén inscritos en el padrón municipal, es considerado como comercio irregular y su ejercicio dará lugar a sanciones establecidas en el Reglamento de Aplicaciones de Sanciones Administrativas del distrito de Pachacámac aplicadas por la Gerencia de Fiscalización en las líneas que desarrolle sus funciones."
+    ]
+  }
+}

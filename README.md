@@ -4,7 +4,19 @@ PachaBot es un Asistente Virtual Inteligente Conversacional disenado para orient
 
 El proyecto esta orientado a los tramites municipales gestionados por la Gerencia de Licenciasy Desarrollo Economico de la Municipalidad Distrital de Pachacamac. 
 
-Aunque **inicialmente esta enfocado en comercio ambulatorio**, la arquitectura esta disenada para escalar e incorporar proximamente bases de conocimiento para **licencias de funcionamiento** y **anuncios publicitarios**, cubriendo asi los permisos principales de dicha gerencia.
+El alcance inicial comprende tres areas de atencion, sin prioridad funcional entre ellas: **licencias de funcionamiento**, **comercio ambulatorio** y **anuncios publicitarios**.
+
+Actualmente solo se ha recopilado, limpiado, consolidado y procesado el corpus de **comercio ambulatorio**. Se utiliza como primer corpus real de validacion de RAG v2; no representa todo el alcance del proyecto. La documentacion de licencias de funcionamiento y anuncios publicitarios se incorporara posteriormente, con revision juridica, trazabilidad y nuevas evaluaciones sobre la misma arquitectura.
+
+La migracion permanece paralela: `RAG_ENGINE=legacy` hasta validar y autorizar la nueva arquitectura. No se presume cobertura documental de areas todavia no incorporadas.
+
+Para continuar RAG v2 desde otra PC, consultar [publicacion segura y prerrequisitos de reproducibilidad](docs/rag_v2/PUBLICACION_SEGURA.md). La auditoria historica completa necesita una copia privada adicional; Git no contiene conversaciones ni credenciales.
+
+La auditoria documental RAG v2 y el corpus candidato separado se describen en [la etapa 7](docs/rag_v2/README_ETAPA7.md). No ejecutar vectorizacion hasta revisar sus bloqueos y aprobar un manifiesto de ingesta; el comando pagado de ingesta v2 esta suspendido durante esta revision.
+
+El [manifiesto de revision de etapa 7.1](docs/rag_v2/README_ETAPA7_1.md) distingue validez tecnica de aprobacion juridica. No habilita fuentes ni autoriza embeddings automaticamente.
+
+El [consumidor de etapa 7.2](docs/rag_v2/README_ETAPA7_2.md) prepara solamente dry-runs a partir de revision humana y autorizacion explicita de IDs y hashes. No ofrece ejecucion remota ni activacion del motor.
 
 Funciona localmente en consola, FastAPI y simulador web. El despliegue para el usuario final se orientara a WhatsApp o un portal web institucional. Su arquitectura queda preparada para integrar herramientas especializadas mediante MCP.
 
@@ -12,7 +24,7 @@ Funciona localmente en consola, FastAPI y simulador web. El despliegue para el u
 
 El proyecto no busca ser un chatbot basico de preguntas frecuentes. Busca orientar conversacionalmente al ciudadano: interpreta su consulta, identifica la intencion, usa memoria si hay seguimiento, recupera evidencia documental, valida si la informacion alcanza, genera una respuesta clara y advierte limites cuando corresponde.
 
-Fuentes normativas principales:
+Fuentes del corpus actualmente disponible (comercio ambulatorio):
 
 - Ordenanza 108-2012-MDP/C
 - Ordenanza 227-2019-MDP/C
@@ -21,7 +33,7 @@ Fuentes normativas principales:
 Prioridades del prototipo:
 
 - responder en espanol claro y ciudadano
-- limitarse al dominio de comercio ambulatorio
+- validar actualmente con el corpus de comercio ambulatorio, sin inventar cobertura de las otras dos areas
 - basarse en la documentacion cargada
 - citar ordenanza y articulo cuando sea posible
 - permitir preguntas libres y preguntas de seguimiento
