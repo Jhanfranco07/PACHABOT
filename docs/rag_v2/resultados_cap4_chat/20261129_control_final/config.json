@@ -1,0 +1,7 @@
+{
+  "runs": 5,
+  "budget_per_run_usd": 1.0,
+  "only": null,
+  "bank": "docs/rag_v2/banco_cap4_control.json",
+  "started": "2026-11-29T17:21:11.132466"
+}

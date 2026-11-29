@@ -1,0 +1,32 @@
+:root { color-scheme: light; font-family: "Segoe UI", Arial, sans-serif; color: #17231f; background: #eee8dd; }
+* { box-sizing: border-box; }
+body { margin: 0; background: linear-gradient(180deg, #126854 0 10rem, #eee8dd 10rem); }
+.shell { max-width: 70rem; margin: 2rem auto; padding: 1.5rem; background: #fffdf8; border-radius: 1.2rem; box-shadow: 0 1.2rem 3rem #17231f26; }
+header { padding: 1rem 1rem 1.8rem; border-bottom: 1px solid #ded6c8; }
+header p { max-width: 56rem; line-height: 1.5; }
+.eyebrow { color: #126854; font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+h1 { margin: .4rem 0; font-size: clamp(1.7rem, 4vw, 2.6rem); }
+h2 { margin-top: 0; color: #0d4f43; }
+h3 { margin-bottom: .5rem; font-size: 1rem; }
+.panel { margin-top: 1.2rem; padding: 1.3rem; border: 1px solid #ded6c8; border-radius: .8rem; background: #fff; }
+.panel[hidden], [hidden] { display: none !important; }
+form { display: grid; gap: .6rem; max-width: 42rem; }
+label { font-weight: 600; }
+input, select, button { font: inherit; font-size: max(1rem, 1em); min-height: 3rem; }
+input[type="password"], select { width: 100%; padding: .65rem; border: 1px solid #66756f; border-radius: .45rem; background: white; }
+button { width: fit-content; padding: .6rem 1.15rem; border: 0; border-radius: .45rem; background: #126854; color: white; cursor: pointer; font-weight: 600; }
+button.secondary { margin-top: 1rem; background: #644d29; }
+button:disabled { opacity: .65; cursor: wait; }
+:focus-visible { outline: 3px solid #a25b09; outline-offset: 3px; }
+.hint { margin: 0 0 .4rem; color: #53635d; font-size: .9rem; }
+.question { min-height: 2rem; padding: .8rem; background: #f3fbf7; border-left: .25rem solid #24a47a; line-height: 1.45; }
+.ack-row { display: flex; align-items: flex-start; gap: .65rem; margin: .4rem 0; }
+.ack-row input { min-height: auto; width: 1.25rem; height: 1.25rem; margin: .2rem 0 0; accent-color: #126854; }
+.ack-row label { font-weight: 400; line-height: 1.45; }
+.result pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; line-height: 1.5; }
+.result dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .6rem; }
+.result dl div { padding: .6rem; background: #f3fbf7; }
+.result dt { color: #53635d; font-size: .85rem; }
+.result dd { margin: .2rem 0 0; font-weight: 600; }
+.result li { margin-bottom: .5rem; overflow-wrap: anywhere; }
+@media (max-width: 40rem) { .shell { margin: 0; min-height: 100vh; padding: .8rem; border-radius: 0; } .panel { padding: 1rem; } button { width: 100%; } }

@@ -1,0 +1,8 @@
+# Preserve bytes used by manifests, source recipes and experimental code hashes.
+# Existing legacy files keep their previous attributes and are not renormalized.
+data/rag_v2_candidates/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+data/raw/*.pdf -text
+docs/rag_v2/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+app/rag_v2/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/*rag_v2*.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/prepare_rag_v2*.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

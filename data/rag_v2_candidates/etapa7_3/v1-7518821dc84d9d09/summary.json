@@ -1,0 +1,28 @@
+{
+  "manifest_id": "7518821dc84d9d09a79e15dea7b093fa9557eb21a45a17a46174f155a8234346",
+  "baseline_manifest_id": "8b3c5c746c0add0d2782b6bdb0d98e4c0bc39c4f6ad5a74c7ce842b33e4c7b73",
+  "previous_candidates": 175,
+  "unchanged_candidates": 167,
+  "replaced_previous_candidates": 8,
+  "regenerated_candidates": 10,
+  "corrected_legal_parents": 4,
+  "candidates": 177,
+  "technical_statuses": {
+    "derived_explanation_not_primary": 49,
+    "rejected": 25,
+    "technically_valid_pending_legal": 80,
+    "historical_or_superseded": 21,
+    "blocked_document_integrity": 2
+  },
+  "prior_pending_findings": 12,
+  "pdf_corrected_findings": 8,
+  "literal_pdf_ellipsis_preserved": 1,
+  "prior_findings_still_pending": 3,
+  "additional_coverage_findings": 1,
+  "legal_reviews_pending": 177,
+  "ready_for_embedding": 0,
+  "automatic_legal_approvals": 0,
+  "remote_calls": 0,
+  "protected_files_verified": 45,
+  "rag_engine": "legacy"
+}

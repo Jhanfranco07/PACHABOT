@@ -1,0 +1,2 @@
+# Optional local PDF review dependency; not imported by the legacy runtime.
+PyMuPDF==2.2

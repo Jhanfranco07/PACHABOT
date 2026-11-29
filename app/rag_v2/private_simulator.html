@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>PachaBot | Laboratorio privado RAG v2</title>
+  <link rel="stylesheet" href="/experimental/assets/private_simulator.css">
+  <script src="/experimental/assets/private_simulator.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <p class="eyebrow">PachaBot · laboratorio local</p>
+      <h1>Simulador privado RAG v2</h1>
+      <p>Pruebas documentales de comercio ambulatorio. Las respuestas son experimentales y no constituyen orientación municipal aprobada.</p>
+      <p id="demo-banner" class="hint" hidden>DEMOSTRACIÓN SINTÉTICA: sin OpenAI, sin corpus jurídico real y sin conclusiones legales.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="access-title">
+      <h2 id="access-title">Acceso temporal</h2>
+      <form id="access-form" action="/experimental/cases" method="post">
+        <label for="token">Token local de acceso</label>
+        <input id="token" type="password" autocomplete="current-password" required minlength="32" aria-describedby="token-help">
+        <p id="token-help" class="hint">El token permanece en memoria de esta pestaña; no se guarda en el navegador.</p>
+        <button type="submit">Abrir casos autorizados</button>
+      </form>
+    </section>
+
+    <section class="panel" id="trial-panel" aria-labelledby="trial-title" hidden>
+      <h2 id="trial-title">Consulta de prueba</h2>
+      <form id="trial-form" action="/experimental/query" method="post">
+        <label for="case-id">Caso del plan experimental</label>
+        <select id="case-id" name="case_id" required></select>
+        <p id="question" class="question"></p>
+        <div class="ack-row">
+          <input id="cost-ack" name="acknowledge_cost" type="checkbox">
+          <label for="cost-ack">Entiendo que este caso puede generar cargos y cuento con autorización expresa para ejecutarlo.</label>
+        </div>
+        <button id="send" type="submit">Ejecutar consulta privada</button>
+      </form>
+      <button id="disable" class="secondary" type="button">Desactivar API privada</button>
+    </section>
+
+    <section class="panel result" aria-labelledby="result-title">
+      <h2 id="result-title">Resultado</h2>
+      <p id="status" role="status" aria-live="polite">La API permanece cerrada hasta validar el token.</p>
+      <p id="notice" class="hint"></p>
+      <dl id="details" hidden>
+        <div><dt>Caso</dt><dd id="result-case"></dd></div>
+        <div><dt>Estado</dt><dd id="result-state"></dd></div>
+        <div><dt>Motivo</dt><dd id="result-reason"></dd></div>
+        <div><dt>Costo reportado</dt><dd id="result-cost"></dd></div>
+      </dl>
+      <h3>Respuesta</h3>
+      <pre id="answer"></pre>
+      <h3>Referencias</h3>
+      <ul id="references"></ul>
+      <h3>Traza técnica</h3>
+      <p id="trace"></p>
+    </section>
+  </main>
+</body>
+</html>

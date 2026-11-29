@@ -1,0 +1,1691 @@
+[
+  {
+    "parent_id": "400a4049152bbe980794f12b568e76054f7e3477ab9dced0051fd8c150c6a6d1",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "preamble",
+    "start": 0,
+    "end": 280,
+    "body_tokens": 79,
+    "parts": 1,
+    "issues": [
+      "non_operative_context",
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "c0a58e24629da18f6e2d14df62ee4c6b7c56518020e89b9c36e65a2d34469d0a",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 280,
+    "end": 1090,
+    "body_tokens": 185,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "de97d4c46a1909ed66ee6df636ad30a5cef2acfd714f7cd4fa45f9de46e2d645",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 1090,
+    "end": 1952,
+    "body_tokens": 180,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "b9ce59d0cfdc976121835747482e635739f76b0cd002d8863b7d98ff578fe315",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 1952,
+    "end": 3034,
+    "body_tokens": 256,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "6ecca59cbb681abb103fee5a382353631a5b268304e2c0f19e67f8eb175edd7c",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 3034,
+    "end": 3807,
+    "body_tokens": 163,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "b469b6ea2ca60aabdd08c44afe7302ad14d4a0e7b69508a7daf43140ea0119eb",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 3807,
+    "end": 4804,
+    "body_tokens": 239,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "78cde23536ce03f9c1f17c61a6d92794dc82bb3d9f609bf2454dc45b5fd48de2",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 4804,
+    "end": 5440,
+    "body_tokens": 128,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "661f2b0b97560d8e02182a928a0e321e63c24d343d19f2f08de819ebd3860645",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 5440,
+    "end": 6364,
+    "body_tokens": 213,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "fa571f9513ced9596ad0afe7b79a77b8992f85f55d86e2321158431b312ed28f",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 6364,
+    "end": 7268,
+    "body_tokens": 202,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "9e9aa1f9e2a0ee518f21bbdde0184a50c2514af29cd68cfb48d70333ba0aa9da",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 7268,
+    "end": 8363,
+    "body_tokens": 275,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "b6e48ecb73d6bd8a625c2496d8b7506baa6a0cd121145ad024e587c149c67394",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 8363,
+    "end": 9063,
+    "body_tokens": 147,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "e13f29f53b34ef8843b0b1ba115fa49eb7ad04b2d05e9751494621b18481f97c",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 9063,
+    "end": 9887,
+    "body_tokens": 197,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "90ec4a76ed3a4786f8059ee1ad7edcca48f24e5cb8fda2b816bbc33db64e0fc0",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 9887,
+    "end": 10556,
+    "body_tokens": 135,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "a34bc8b5b79438481e5abdaa8221473cacdfbf94404723e951becda8e9680b67",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 10556,
+    "end": 11409,
+    "body_tokens": 193,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "090c743155a78ecb08170ffcaa7f9c9b325f1974acbcc5695546d81b6bfbd4e3",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 11409,
+    "end": 12273,
+    "body_tokens": 213,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "3efa8bbf8d3f01e7182e36c3a84b14603ab1f2dc8604c9182793441e7dbb21e8",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 12273,
+    "end": 12911,
+    "body_tokens": 158,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "ee925089f7cefb40da38398a56f95272f1d20b0919215a4df9a1ec59fd9d208a",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 12911,
+    "end": 14181,
+    "body_tokens": 348,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "cbfa1e56c6650e89b35812e537e847fca47e02b0ff01429baac7abc798c1ba94",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 14181,
+    "end": 15141,
+    "body_tokens": 238,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "c4f4387c67e2eb516ad4de6c4ae20186bd433650cf3cbf22c30e4e2c062ba3b7",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 15141,
+    "end": 15825,
+    "body_tokens": 163,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "0e8bfb16a870b717bff1d9b4327b464ecfc87eab0287661c5bee237c34c3131f",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 15825,
+    "end": 16479,
+    "body_tokens": 146,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "b9cb0e045b74e72b11567c0ec61980ec40a392b9cf1907d6d28d448165751ba8",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 16479,
+    "end": 17195,
+    "body_tokens": 171,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "82e911b9cab7c4c5b06319f47428dd33467af31caf53c20f5593c58d236d1da7",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 17195,
+    "end": 18562,
+    "body_tokens": 416,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "e9ef8566bc0e4e58f1fa1b2947b1c67e5f77fbef55ef18d59cb3c743dd6679ca",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 18562,
+    "end": 19695,
+    "body_tokens": 296,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "cde235974919ae0a5bcf5d25a8cb3e4a634f58ada6cd0b791a0808b289958060",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 19695,
+    "end": 20701,
+    "body_tokens": 229,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "b109a9a1d289a0e22fb55fb50eb09dcb30fd06c5cbc8704baecbc307350afd5a",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 20701,
+    "end": 21493,
+    "body_tokens": 183,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "b7cfee267317aaf314e260b35dc34c897e6247b8d504aeac1b7a53ecd50204f0",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 21493,
+    "end": 22182,
+    "body_tokens": 159,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "c6596ea13a4a8a24962775a7bef05073fd38a4300a1a8e4d9b0712f07b6e29bc",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 22182,
+    "end": 22839,
+    "body_tokens": 144,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "732442c8eb39a1010394bb30b69fc6ebc0681bf0e94f1aabeacb4a3d32a67285",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 22839,
+    "end": 23475,
+    "body_tokens": 137,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "45fc9e2b7cde3b4790067e442f7966ec3c6ac1df4b31e4dddab870bc754d8f54",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 23475,
+    "end": 24146,
+    "body_tokens": 149,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "bbc211f15e306e2d53f70d022bcbd9f734ed35d882e387217322bf0959480f03",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 24146,
+    "end": 24614,
+    "body_tokens": 101,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "72ec4f611c66cb2a3a74642962a9b03e256c2d903d7a6254f2be821bc64a820c",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 24614,
+    "end": 25200,
+    "body_tokens": 124,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "f62af8f6c7005a0d9c3898cdacdefd9d374afa5df8b81fe9b9808691e9425a65",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 25200,
+    "end": 25626,
+    "body_tokens": 79,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "e663d97c2697133774429b64b13e34f06357e02ebaecd59d2e0650de2971c38c",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 25626,
+    "end": 26010,
+    "body_tokens": 75,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "1e5ea668fc20c287c261bb2d2bf730aee2869ae485b019766eba4e501ac0167c",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 26010,
+    "end": 26443,
+    "body_tokens": 91,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "f0ad5b1f0dd013261b7251697a6467463d27b4832a4007d24e48e8e289ea2735",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 26443,
+    "end": 26947,
+    "body_tokens": 96,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "215d2abf9b4d8a831467dac3558624c6621c7cb5996f2733a5ded61f8c385387",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 26947,
+    "end": 27591,
+    "body_tokens": 132,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "b64ae5a0213475b7088d4f87c968c26a0024e1bd2a216ef1f90880e628585abe",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 27591,
+    "end": 28177,
+    "body_tokens": 117,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "94b87dd72529a635e4f59d513bd4be644eaa23f229dcf809940dcae2b64e1489",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 28177,
+    "end": 28817,
+    "body_tokens": 140,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "b0419ec9ff4d97fe32ea5a1189200a211d8f64aa80780b54ea6e2a868fe038a9",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 28817,
+    "end": 29384,
+    "body_tokens": 116,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "6c2c6ff0fcb1e3c0a96c9176a6592377af70af96eab4437ba12f42ffde6e8327",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 29384,
+    "end": 29986,
+    "body_tokens": 130,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "9e3fc7d00f90e4a0dd85af049d5bf024dce6c4a30c0ff9f3a9d4bcefc87499b9",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 29986,
+    "end": 30700,
+    "body_tokens": 159,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "0fb1cec41c1f85aa878c3aa03221244daf75247675b0480baa65326a9ef4805a",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 30700,
+    "end": 31222,
+    "body_tokens": 107,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "5909a9647e230aeeed1058914d123beece391a0198759823c847a3f1905747ad",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 31222,
+    "end": 32242,
+    "body_tokens": 244,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "2cf5468bf833ce788abb254968763b7ce1727cdef1ac706ef8f926a1ca69d3e0",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 32242,
+    "end": 33129,
+    "body_tokens": 219,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "d414e5e751affebfc2b92ca1bb1498fc9bbffb910680dd385ffec73d5e9f236a",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 33129,
+    "end": 36363,
+    "body_tokens": 745,
+    "parts": 2,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "879025719474ab4cde60f140ab3d0293222a957dcbc49039792feeaae8298835",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 36363,
+    "end": 37854,
+    "body_tokens": 367,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "45e670d2e216992e4622d6272c5cd82ccf9f9eaea645ac20d65052f4a4ea766b",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 37854,
+    "end": 38545,
+    "body_tokens": 163,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "36646f6e34c4abb32c6015facd38016545a6de23af2e2c41f9eacf6c9f3e7b7a",
+    "source_key": "base_conocimiento_comercio_ambulatorio_pachacamac",
+    "article_label": "",
+    "kind": "derived_explanation",
+    "start": 38545,
+    "end": 39389,
+    "body_tokens": 169,
+    "parts": 1,
+    "issues": [
+      "derived_explanation_needs_primary_alignment"
+    ]
+  },
+  {
+    "parent_id": "99e40f48c4dbc41e4085c5defc0700f7c5152993c945d1413cf9c4ff2ac246b9",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "",
+    "kind": "preamble",
+    "start": 0,
+    "end": 4567,
+    "body_tokens": 1359,
+    "parts": 4,
+    "issues": [
+      "non_operative_context"
+    ]
+  },
+  {
+    "parent_id": "52772e3a62e97a7ba6eb9319f9592c67e461e5512f5875776dfe5ddbc7501587",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "",
+    "kind": "section_context",
+    "start": 4567,
+    "end": 5474,
+    "body_tokens": 290,
+    "parts": 1,
+    "issues": [
+      "non_operative_context"
+    ]
+  },
+  {
+    "parent_id": "c284efe858e1c7cf53879e091a9cc95f8552bc1cf1b639a1930224de484901c8",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "1",
+    "kind": "article",
+    "start": 5474,
+    "end": 7857,
+    "body_tokens": 616,
+    "parts": 3,
+    "issues": []
+  },
+  {
+    "parent_id": "bab94e7048c1d1c61aa4279da2d5f7bcdad4e63695a61ff2d5076441b20371b1",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "2",
+    "kind": "article",
+    "start": 7857,
+    "end": 9884,
+    "body_tokens": 513,
+    "parts": 3,
+    "issues": [
+      "historical_or_amended_source_version"
+    ]
+  },
+  {
+    "parent_id": "1f379ae556af15ff689099c3456e261a184e7abdf3e7f9f73e656cc7a486adb2",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "",
+    "kind": "section_context",
+    "start": 9884,
+    "end": 9919,
+    "body_tokens": 14,
+    "parts": 1,
+    "issues": [
+      "non_operative_context"
+    ]
+  },
+  {
+    "parent_id": "b14c7139324607a503666b8b5415a2888b553efe74aa4bfd23d955e835ed6397",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "3",
+    "kind": "article",
+    "start": 9919,
+    "end": 10384,
+    "body_tokens": 112,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "564eeb25f6d7c61fac7349618e45b8b0c9ce90071998928afa48d76651d5e024",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "4",
+    "kind": "article",
+    "start": 10384,
+    "end": 10554,
+    "body_tokens": 48,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "374d9afe673af9e37be28311c34ee9dcd12fc097b296269eb445ea065485069f",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "5",
+    "kind": "article",
+    "start": 10554,
+    "end": 12057,
+    "body_tokens": 387,
+    "parts": 1,
+    "issues": [
+      "historical_or_amended_source_version"
+    ]
+  },
+  {
+    "parent_id": "f175a333ba4a8182764875277a86a7b2d633a47feb9f19e69326a174407a95f6",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "",
+    "kind": "section_context",
+    "start": 12057,
+    "end": 12098,
+    "body_tokens": 16,
+    "parts": 1,
+    "issues": [
+      "non_operative_context"
+    ]
+  },
+  {
+    "parent_id": "426241f1ea9e82b6a8d0bacbb1f5537f2e6cfb5a60d3c2982d191b44cae7a8d6",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "6",
+    "kind": "article",
+    "start": 12098,
+    "end": 12348,
+    "body_tokens": 65,
+    "parts": 1,
+    "issues": [
+      "historical_or_amended_source_version"
+    ]
+  },
+  {
+    "parent_id": "e9df6a84e04767ce7a9b5a4183883ccfa02098c41c7f81e0edef8427b71188a8",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "7",
+    "kind": "article",
+    "start": 12348,
+    "end": 12482,
+    "body_tokens": 30,
+    "parts": 1,
+    "issues": [
+      "historical_or_amended_source_version"
+    ]
+  },
+  {
+    "parent_id": "f875836c8595683b0d72b93cf9c57fbccf770f6397bf6f5e01db4000c473a968",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "8",
+    "kind": "article",
+    "start": 12482,
+    "end": 12621,
+    "body_tokens": 33,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "92e0778ca1be70077cffba490fc7a270d1c1036452b62cb3e1f8ddc6f19e4120",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "9",
+    "kind": "article",
+    "start": 12621,
+    "end": 14120,
+    "body_tokens": 439,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "e36988c173530d809c57c59701ac4fc70a1fd10be6814a1e768fc0cafc070007",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "",
+    "kind": "section_context",
+    "start": 14120,
+    "end": 14182,
+    "body_tokens": 23,
+    "parts": 1,
+    "issues": [
+      "non_operative_context"
+    ]
+  },
+  {
+    "parent_id": "c0d89a026219a04a995dab10e51e0008d967e18f619b2f93bfe02a0798e41fe8",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "10",
+    "kind": "article",
+    "start": 14182,
+    "end": 14841,
+    "body_tokens": 165,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "d5584690eb0f342b486629a3a8664527e4679f7d5f4b08a86133e90487885781",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "11",
+    "kind": "article",
+    "start": 14841,
+    "end": 15409,
+    "body_tokens": 151,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "e45ab5f4e0a04419fcb11abfe91d9c574cc9337ce89b54e79d07cb548550518c",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "12",
+    "kind": "article",
+    "start": 15409,
+    "end": 15775,
+    "body_tokens": 94,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "5414e6e5efe08a103b6814eaace9cf73d105d0bb0e30fd078b5469ac86f6ecc3",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "13",
+    "kind": "article",
+    "start": 15775,
+    "end": 17024,
+    "body_tokens": 342,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "ce96a8119445eb666112c3db274cdd2d037e847e1914bb13282b82c777b2df1c",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "14",
+    "kind": "article",
+    "start": 17024,
+    "end": 17271,
+    "body_tokens": 71,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "a615aa0194aee98810858f35a2ba98fd139a0c3c9c1bb2d9184f223678fe4ab8",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "15",
+    "kind": "article",
+    "start": 17271,
+    "end": 17680,
+    "body_tokens": 103,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "23a5509ad81b23294fbd845b9d334cae15db535fac5b8b72f4ea36ed09ed9d11",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "16",
+    "kind": "article",
+    "start": 17680,
+    "end": 17881,
+    "body_tokens": 58,
+    "parts": 1,
+    "issues": [
+      "historical_or_amended_source_version"
+    ]
+  },
+  {
+    "parent_id": "b135cc39f332e63671f61b32e5940c533d732b61b10fbffd76fc0c92c42368dd",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "17",
+    "kind": "article",
+    "start": 17881,
+    "end": 19616,
+    "body_tokens": 501,
+    "parts": 3,
+    "issues": [
+      "historical_or_amended_source_version"
+    ]
+  },
+  {
+    "parent_id": "958068112d348a956eb9d7e5842e20ab347d74026f7a584fdd6ce454bb321d4c",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "18",
+    "kind": "article",
+    "start": 19616,
+    "end": 19971,
+    "body_tokens": 92,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "1a09e0fae44b411239b7d92531e184f471e117add1b7bde86349a9f382344f9a",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "19",
+    "kind": "article",
+    "start": 19971,
+    "end": 20327,
+    "body_tokens": 89,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "f53ea2a250989fb45c01611867f088ddeb576f1ed5f5940afe83e5aa437e9252",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "20",
+    "kind": "article",
+    "start": 20327,
+    "end": 20547,
+    "body_tokens": 59,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "8ab7813b0187509e61e914bab1c9e188f09aadc0d22822e970b3ebcc602e34dc",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "",
+    "kind": "section_context",
+    "start": 20547,
+    "end": 20641,
+    "body_tokens": 33,
+    "parts": 1,
+    "issues": [
+      "non_operative_context"
+    ]
+  },
+  {
+    "parent_id": "131630bcffe2b7a3e28e3d84463288f6aded8af029abe01801061b5510c4f480",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "21",
+    "kind": "article",
+    "start": 20641,
+    "end": 21524,
+    "body_tokens": 336,
+    "parts": 1,
+    "issues": [
+      "historical_or_amended_source_version"
+    ]
+  },
+  {
+    "parent_id": "03cd0fc54378e03e41f57d97b2c9bd58fc574170b6e8f90fe1efb22855caac9d",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "22",
+    "kind": "article",
+    "start": 21524,
+    "end": 22275,
+    "body_tokens": 207,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "b9f74d702bcaa5023d0855e73d7a84aea6c949b8b32fae02013513925e55e85c",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "23",
+    "kind": "article",
+    "start": 22275,
+    "end": 22942,
+    "body_tokens": 180,
+    "parts": 1,
+    "issues": [
+      "historical_or_amended_source_version"
+    ]
+  },
+  {
+    "parent_id": "e67775d8da932260c279904a8f2aaf112b27140737d66cd39a119c604861b1d5",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "24",
+    "kind": "article",
+    "start": 22942,
+    "end": 23156,
+    "body_tokens": 59,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "d919ab7b2b942eb461b50f46400f598b22e3c21c665ada0b7aa3e24336073678",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "25",
+    "kind": "article",
+    "start": 23156,
+    "end": 23483,
+    "body_tokens": 85,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "149f28a1a740a2f91da5607a4e18502acbb148af2d6ee0dac5dbbabe11ffb29e",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "26",
+    "kind": "article",
+    "start": 23483,
+    "end": 23604,
+    "body_tokens": 30,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "ace3145d563dbd0e38433ab54c28de2d2bd33b745099dbe647995f21fd09ee1e",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "27",
+    "kind": "article",
+    "start": 23604,
+    "end": 24189,
+    "body_tokens": 153,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "9acce8218f3cc4a0d5a4a178a6b1e0f9b98f5ed4218af7d9b1bb0dd5d8f6f796",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "28",
+    "kind": "article",
+    "start": 24189,
+    "end": 24391,
+    "body_tokens": 62,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "5923051f0b73770f6a65cfbf65c03d01504fb98198ccdf212e364d87ec4af344",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "29",
+    "kind": "article",
+    "start": 24391,
+    "end": 24641,
+    "body_tokens": 63,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "c84846fce4d03ea976c8a0a2aa25a4a3527b4830d76d3c1a82020e4516827bc5",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "",
+    "kind": "section_context",
+    "start": 24641,
+    "end": 24681,
+    "body_tokens": 18,
+    "parts": 1,
+    "issues": [
+      "non_operative_context"
+    ]
+  },
+  {
+    "parent_id": "cde79f7e0c5a07bd0fd41d9e70ab33de40055acd88994c3eae69899a4da30803",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "30",
+    "kind": "article",
+    "start": 24681,
+    "end": 25601,
+    "body_tokens": 264,
+    "parts": 1,
+    "issues": [
+      "historical_or_amended_source_version"
+    ]
+  },
+  {
+    "parent_id": "1263e93f553ccc5d36ba11063a98322e29f5afb85d6e6a92e395ce2aa056c73f",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "31",
+    "kind": "article",
+    "start": 25601,
+    "end": 26177,
+    "body_tokens": 148,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "22ed68a3c2291db842dff65bee4f31f9a7e2cfee4aeeb6f3ef50f44093f9b3eb",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "32",
+    "kind": "article",
+    "start": 26177,
+    "end": 26480,
+    "body_tokens": 83,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "8392ed21465d6a3e8d8eed91433ecaa0c4e8dc8b0af2ce3a1f5ae8e667c65a12",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "33",
+    "kind": "article",
+    "start": 26480,
+    "end": 26698,
+    "body_tokens": 53,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "1b725d8cd4d98bb46be1d464dd099ad95d0094bc3a50466f6792e77132e82598",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "34",
+    "kind": "article",
+    "start": 26698,
+    "end": 26977,
+    "body_tokens": 77,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "adf5c8e039faa59d79b019317c7b1f414f62ca313b841332a6c5abec8f856677",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "35",
+    "kind": "article",
+    "start": 26977,
+    "end": 27224,
+    "body_tokens": 67,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "387ade7d9ba1adbe34ce1a6118bb543ad3b2fe207345ab63ee61c5441e0f935d",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "36",
+    "kind": "article",
+    "start": 27224,
+    "end": 27910,
+    "body_tokens": 186,
+    "parts": 1,
+    "issues": [
+      "historical_or_amended_source_version"
+    ]
+  },
+  {
+    "parent_id": "893d6c5a6c4b5d06085d5717314efd7ed7875a9bc9f8c72bb92eb9351e581c89",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "37",
+    "kind": "article",
+    "start": 27910,
+    "end": 28204,
+    "body_tokens": 72,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "9e82846cf89659758ed603eedf58468aa6fa7d0aa5810e5d1c53074e98c3c670",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "38",
+    "kind": "article",
+    "start": 28204,
+    "end": 28655,
+    "body_tokens": 120,
+    "parts": 1,
+    "issues": [
+      "historical_or_amended_source_version"
+    ]
+  },
+  {
+    "parent_id": "2de194bd07a436b37546483210a4ca230cdf5c0e745a6b4fa36b9b155cd9b3d1",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "39",
+    "kind": "article",
+    "start": 28655,
+    "end": 28897,
+    "body_tokens": 60,
+    "parts": 1,
+    "issues": [
+      "renewal_conflict_requires_legal_review"
+    ]
+  },
+  {
+    "parent_id": "5763310e65aa3245a47290dde3ec72af747c62d163a3523c29ea7e7a2c4eeb97",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "40",
+    "kind": "article",
+    "start": 28897,
+    "end": 29129,
+    "body_tokens": 61,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "b175c1b7710b013e8275473a2776da6b1d81fa5ecf4bfba0f40d9d699a165a92",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "",
+    "kind": "section_context",
+    "start": 29129,
+    "end": 29187,
+    "body_tokens": 20,
+    "parts": 1,
+    "issues": [
+      "non_operative_context"
+    ]
+  },
+  {
+    "parent_id": "3a4abbed285a13a0a647c9b0c746ae59d011a62babb5e600afb0a55b43bcc245",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "41",
+    "kind": "article",
+    "start": 29187,
+    "end": 29433,
+    "body_tokens": 59,
+    "parts": 1,
+    "issues": [
+      "historical_or_amended_source_version"
+    ]
+  },
+  {
+    "parent_id": "5f2ec56768232d8f94301c4427459003829d1af0f5f059cf7cd2ed9b4f4c1750",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "42",
+    "kind": "article",
+    "start": 29433,
+    "end": 29623,
+    "body_tokens": 52,
+    "parts": 1,
+    "issues": [
+      "historical_or_amended_source_version"
+    ]
+  },
+  {
+    "parent_id": "9f0f2ae16c8aa339fef8908806e2402ef204fcbc78de176a57d727ef2e715837",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "43",
+    "kind": "article",
+    "start": 29623,
+    "end": 30235,
+    "body_tokens": 190,
+    "parts": 1,
+    "issues": [
+      "historical_or_amended_source_version"
+    ]
+  },
+  {
+    "parent_id": "30e9b359a5b11de5d3e49b1c434f799a22ddbd6dded486f577446c66af65685a",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "44",
+    "kind": "article",
+    "start": 30235,
+    "end": 30411,
+    "body_tokens": 47,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "a01fd146f6c62d0066921b0402167857db044a348639664efa27dcbbc5f2a86c",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "45",
+    "kind": "article",
+    "start": 30411,
+    "end": 30800,
+    "body_tokens": 100,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "390b63c416b15bb82704d7c7d778917e829666f32764dc5fa8b040a3a831ebd9",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "46",
+    "kind": "article",
+    "start": 30800,
+    "end": 31046,
+    "body_tokens": 64,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "79b528e5bb322a0958f48993801e8ae14a0df1b7eb882644f153a530ac6bdc74",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "47",
+    "kind": "article",
+    "start": 31046,
+    "end": 31445,
+    "body_tokens": 108,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "cbc2a09e4da727d9a75c7b15124c2fc043f222f31c7e6ddc47a0dace28a99b5b",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "48",
+    "kind": "article",
+    "start": 31445,
+    "end": 32221,
+    "body_tokens": 199,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "12d3fcf0eff1ddec38649842a1171631411e3f6537eb63372ced009b0cb28645",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "",
+    "kind": "section_context",
+    "start": 32221,
+    "end": 32265,
+    "body_tokens": 15,
+    "parts": 1,
+    "issues": [
+      "non_operative_context"
+    ]
+  },
+  {
+    "parent_id": "a3e1a9f32a94d5b1675f490abced47bb55719bd00f24ce444e58a93f715e3757",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "49",
+    "kind": "article",
+    "start": 32265,
+    "end": 32628,
+    "body_tokens": 92,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "cd2bebc2c33e3510504a0b6a8b6c4c6cb2a6048622d161550fd94b369b643ef8",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "50",
+    "kind": "article",
+    "start": 32628,
+    "end": 33900,
+    "body_tokens": 343,
+    "parts": 1,
+    "issues": [
+      "historical_or_amended_source_version"
+    ]
+  },
+  {
+    "parent_id": "cb99b9a23aef9b710b2ac26a8d7c89ad3e36d3f080a5b813621b0ed2d66df93d",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "51",
+    "kind": "article",
+    "start": 33900,
+    "end": 34774,
+    "body_tokens": 229,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "49182804cece2ad7461dc94d5ab6efb2a0f7fe4d923855ae7157bd1c86509939",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "",
+    "kind": "section_context",
+    "start": 34774,
+    "end": 34805,
+    "body_tokens": 13,
+    "parts": 1,
+    "issues": [
+      "non_operative_context"
+    ]
+  },
+  {
+    "parent_id": "78dd9175f8c87cd059affeef60affcbe5aac9d4a3fc947781a1a83f18f953621",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "52",
+    "kind": "article",
+    "start": 34805,
+    "end": 35129,
+    "body_tokens": 87,
+    "parts": 1,
+    "issues": [
+      "historical_or_amended_source_version"
+    ]
+  },
+  {
+    "parent_id": "e3a448bd394dcf8490482553d8db0915cd2bbbf19d732e6344c975e5888934f7",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "53",
+    "kind": "article",
+    "start": 35129,
+    "end": 35792,
+    "body_tokens": 177,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "e755e776ca103c518d3fcabad32e496db78fe399ca7a19b9afc0f22d95a37e29",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "54",
+    "kind": "article",
+    "start": 35792,
+    "end": 36844,
+    "body_tokens": 300,
+    "parts": 1,
+    "issues": [
+      "historical_or_amended_source_version"
+    ]
+  },
+  {
+    "parent_id": "1ad3f640b4cc6088d972c5fd149055ce3cccebdd0aa98ce07f796020a010c7c4",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "55",
+    "kind": "article",
+    "start": 36844,
+    "end": 37326,
+    "body_tokens": 136,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "0d7759138fd161ba48c7f041b27bdab25b25d8d5ffd7cae5b86dea537a79b6ce",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "56",
+    "kind": "article",
+    "start": 37326,
+    "end": 37642,
+    "body_tokens": 82,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "67151934b0f82fbb9912858890e2a4cb64a13773c340ccf1b34f0e55d3b2d41c",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "",
+    "kind": "section_context",
+    "start": 37642,
+    "end": 37651,
+    "body_tokens": 5,
+    "parts": 1,
+    "issues": [
+      "non_operative_context"
+    ]
+  },
+  {
+    "parent_id": "99fe673abdf2c68868afb9de535ef7190dbdd4d452fca0424da30bae3af59763",
+    "source_key": "ordenanza_108_2012",
+    "article_label": "",
+    "kind": "section_context",
+    "start": 37651,
+    "end": 40267,
+    "body_tokens": 670,
+    "parts": 2,
+    "issues": [
+      "non_operative_context"
+    ]
+  },
+  {
+    "parent_id": "6ddadbbe62bd0d2f48f7b84cbaec206eb4670fd966e5a6800829c9ed033ae5a7",
+    "source_key": "ordenanza_227_2019",
+    "article_label": "",
+    "kind": "preamble",
+    "start": 0,
+    "end": 10520,
+    "body_tokens": 3007,
+    "parts": 8,
+    "issues": [
+      "non_operative_context",
+      "ellipsis_in_available_source"
+    ]
+  },
+  {
+    "parent_id": "672820633e92dc7174cb6d40cd0859802696f755fd553401c3806f8d34e1c4d7",
+    "source_key": "ordenanza_227_2019",
+    "article_label": "TITULO I",
+    "kind": "amending_provision",
+    "start": 10520,
+    "end": 11938,
+    "body_tokens": 464,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "e47e24037d51c4018d13c2fe3f0ee35b029171736d0747dc77aa70b5194101a1",
+    "source_key": "ordenanza_227_2019",
+    "article_label": "2",
+    "kind": "amending_provision",
+    "start": 11938,
+    "end": 16476,
+    "body_tokens": 1132,
+    "parts": 3,
+    "issues": [
+      "ellipsis_in_available_source"
+    ]
+  },
+  {
+    "parent_id": "90253768d742a08f72a064d4a2bf366a684887eb2928de4f6e2937e00d17211f",
+    "source_key": "ordenanza_227_2019",
+    "article_label": "5",
+    "kind": "amending_provision",
+    "start": 16476,
+    "end": 19323,
+    "body_tokens": 694,
+    "parts": 3,
+    "issues": [
+      "ellipsis_in_available_source"
+    ]
+  },
+  {
+    "parent_id": "ec39770ff568416b1b056e9bd4ea09919f29ebf4ec87b28af3cbe75b7c8da603",
+    "source_key": "ordenanza_227_2019",
+    "article_label": "6",
+    "kind": "amending_provision",
+    "start": 19323,
+    "end": 24142,
+    "body_tokens": 1204,
+    "parts": 4,
+    "issues": []
+  },
+  {
+    "parent_id": "73d69751860856a7b467d8b13a2331d0493bf8d1bcdf5c99b45b450ba5507482",
+    "source_key": "ordenanza_227_2019",
+    "article_label": "7",
+    "kind": "amending_provision",
+    "start": 24142,
+    "end": 26854,
+    "body_tokens": 652,
+    "parts": 3,
+    "issues": []
+  },
+  {
+    "parent_id": "4de565ba0b6f7e1b5d79966257f5aec2bc90cca3be1bb58cf7519e3631c87762",
+    "source_key": "ordenanza_227_2019",
+    "article_label": "7A",
+    "kind": "amending_provision",
+    "start": 26854,
+    "end": 27825,
+    "body_tokens": 256,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "a76db8cc8a2d49ff662469e5fac4b886be306832ceca9c52056f883e6abd7112",
+    "source_key": "ordenanza_227_2019",
+    "article_label": "8A",
+    "kind": "amending_provision",
+    "start": 27825,
+    "end": 28713,
+    "body_tokens": 226,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "690f9f41a6b89a42d859587b584ddb117faf3f4c4a78935ce42e372f42f42034",
+    "source_key": "ordenanza_227_2019",
+    "article_label": "16",
+    "kind": "amending_provision",
+    "start": 28713,
+    "end": 29284,
+    "body_tokens": 166,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "9a25a2e762c3a6a1980e199d4ba31bc559fbd5f8709bcda30a82bb35246e7d8b",
+    "source_key": "ordenanza_227_2019",
+    "article_label": "17.4",
+    "kind": "amending_provision",
+    "start": 29284,
+    "end": 29914,
+    "body_tokens": 205,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "bcdefb6ef732aead22b57643338759daeb1637c373226752037b99d1fb90bb7b",
+    "source_key": "ordenanza_227_2019",
+    "article_label": "21",
+    "kind": "amending_provision",
+    "start": 29914,
+    "end": 31406,
+    "body_tokens": 562,
+    "parts": 3,
+    "issues": []
+  },
+  {
+    "parent_id": "f112c442409b3d57f1752783396f2a83d1493afcad1d98aabb8c7b182f888d02",
+    "source_key": "ordenanza_227_2019",
+    "article_label": "23",
+    "kind": "amending_provision",
+    "start": 31406,
+    "end": 32217,
+    "body_tokens": 237,
+    "parts": 1,
+    "issues": [
+      "declared_23_5_not_present_as_numbered_text"
+    ]
+  },
+  {
+    "parent_id": "935cf8fce1f2609a1d77f26a6ed4cad559d6ec566df3ae7182cb613e186e8396",
+    "source_key": "ordenanza_227_2019",
+    "article_label": "30",
+    "kind": "amending_provision",
+    "start": 32217,
+    "end": 32799,
+    "body_tokens": 152,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "c3d108310564dbe12062185d90a72404eb6b876afc375a5a006a481b2c8e88f7",
+    "source_key": "ordenanza_227_2019",
+    "article_label": "36",
+    "kind": "amending_provision",
+    "start": 32799,
+    "end": 33339,
+    "body_tokens": 159,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "e1386ca97cdb7fc54cecb58a7d7213c3ffc498c88b5146a155b5494fc7036801",
+    "source_key": "ordenanza_227_2019",
+    "article_label": "38",
+    "kind": "amending_provision",
+    "start": 33339,
+    "end": 33919,
+    "body_tokens": 164,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "9a5e549f620e5e45c763eda0cbe1b760ccab6cd1135c1b8aa0c55b78fd4cc062",
+    "source_key": "ordenanza_227_2019",
+    "article_label": "41",
+    "kind": "amending_provision",
+    "start": 33919,
+    "end": 34320,
+    "body_tokens": 109,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "baa1d55a31b76b9530498261ba44044fbc93a7324d61c147c7e3c52194a48f33",
+    "source_key": "ordenanza_227_2019",
+    "article_label": "42",
+    "kind": "amending_provision",
+    "start": 34320,
+    "end": 34751,
+    "body_tokens": 126,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "c9a1bf195853e3c7530052dd31d2eea122e014d3038d8d7add798f158ca97123",
+    "source_key": "ordenanza_227_2019",
+    "article_label": "43",
+    "kind": "amending_provision",
+    "start": 34751,
+    "end": 35754,
+    "body_tokens": 301,
+    "parts": 1,
+    "issues": [
+      "ellipsis_in_available_source"
+    ]
+  },
+  {
+    "parent_id": "44cb833818925fd2f96248071ae8650ad6a4bd9345e5deeedfaf36f0ab1d4b7b",
+    "source_key": "ordenanza_227_2019",
+    "article_label": "50",
+    "kind": "amending_provision",
+    "start": 35754,
+    "end": 37078,
+    "body_tokens": 354,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "c303871b3c59417eea5c68ca8d44de94896f7f6c81f024108f28eb88e6b1f4ff",
+    "source_key": "ordenanza_227_2019",
+    "article_label": "52",
+    "kind": "amending_provision",
+    "start": 37078,
+    "end": 38111,
+    "body_tokens": 272,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "cb71118f2f8ac594827d5890867c67ad10b08eda0193927ce79a04acea90c773",
+    "source_key": "ordenanza_227_2019",
+    "article_label": "54",
+    "kind": "amending_provision",
+    "start": 38111,
+    "end": 38772,
+    "body_tokens": 192,
+    "parts": 1,
+    "issues": []
+  },
+  {
+    "parent_id": "5fb9d4e8e19b0b5afe0fc37f1770f3f37385d60e7bb8a20f2686bcbc80ffb6a7",
+    "source_key": "ordenanza_227_2019",
+    "article_label": "57",
+    "kind": "amending_provision",
+    "start": 38772,
+    "end": 40476,
+    "body_tokens": 438,
+    "parts": 1,
+    "issues": [
+      "ellipsis_in_available_source",
+      "truncated_article_57"
+    ]
+  }
+]

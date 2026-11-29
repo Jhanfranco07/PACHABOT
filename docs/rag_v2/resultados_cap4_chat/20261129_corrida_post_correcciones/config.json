@@ -1,0 +1,7 @@
+{
+  "runs": 5,
+  "budget_per_run_usd": 3.0,
+  "only": null,
+  "bank": "docs\\rag_v2\\banco_cap4_chat.json",
+  "started": "2026-11-29T17:11:36.237123"
+}
