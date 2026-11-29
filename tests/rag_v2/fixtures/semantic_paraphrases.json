@@ -1,0 +1,42 @@
+[
+  {"intent":"initial_authorization","anchors":["108:31","227:30","108:32"],"condition":"Presentar solicitud no autoriza vender.","unconfirmed":"Vigencia jurídica y TUPA actual.","variants":[
+    ["formal","¿Cuál es el trámite para obtener autorización de comercio ambulatorio?"],
+    ["colloquial","¿Cómo saco mi permiso para vender en la calle?"],
+    ["indirect","Quiero vender en la vía pública, ¿qué tendría que hacer?"],
+    ["typo","Como tramito mi autoriacion de comercio ambulatorio?"]]},
+  {"intent":"document_requirements","anchors":["227:30"],"condition":"No confundir documentos de solicitud con autorización emitida.","unconfirmed":"Requisitos adicionales del TUPA vigente.","variants":[
+    ["formal","¿Qué documentos debo presentar para la autorización ambulatoria?"],
+    ["colloquial","¿Qué papeles llevo para pedir el permiso de vendedor ambulante?"],
+    ["indirect","Antes de solicitar el permiso, ¿qué documentos preparo?"],
+    ["typo","Que documntos necesito para mi autorizacion ambulante?"]]},
+  {"intent":"renewal","anchors":["108:39","227:5"],"condition":"Los plazos requieren comparación y revisión humana.","unconfirmed":"Plazo aplicable hoy por posible conflicto.","variants":[
+    ["formal","¿Cuál es el procedimiento de renovación de la autorización?"],
+    ["colloquial","Mi permiso se vence, ¿cómo lo renuevo?"],
+    ["indirect","¿Qué hago antes de que caduque mi credencial?"],
+    ["typo","Como renuebo mi autoriacion ambulante?"]]},
+  {"intent":"commercial_giros","anchors":["227:21"],"condition":"La regla de golosinas no se extiende a todos los giros.","unconfirmed":"Aprobación de un giro concreto distinto de golosinas.","variants":[
+    ["formal","¿Qué exige el artículo 21 para el giro de golosinas?"],
+    ["colloquial","Si vendo golosinas, ¿necesito registro sanitario?"],
+    ["indirect","¿Puedo ofrecer dulces sin revisar fecha de vencimiento?"],
+    ["typo","Que pide el giro de golosina para venderlas?"]]},
+  {"intent":"rigid_zones","anchors":["227:17.4"],"condition":"Una mención de tramo no acredita ubicación actual del módulo.","unconfirmed":"Plano territorial y calificación vigente de una dirección concreta.","variants":[
+    ["formal","¿Qué tramo se indica como zona rígida en la ordenanza?"],
+    ["colloquial","¿En qué parte no puedo poner mi puesto?"],
+    ["indirect","¿La esquina de mi casa está prohibida para vender?"],
+    ["typo","Donde estan las zonas rigidas de Pachacamac?"]]},
+  {"intent":"sanctions","anchors":["227:63"],"condition":"El artículo 63 trata incumplimientos en feria.","unconfirmed":"Importe de multa o sanción aplicable fuera de feria.","variants":[
+    ["formal","¿Qué sanciones prevé el artículo 63 para una feria?"],
+    ["colloquial","Si incumplo en la feria, ¿me pueden cerrar el puesto?"],
+    ["indirect","¿Qué pasa si un stand ferial no cumple la ordenanza?"],
+    ["typo","Que multa hay por incuplir en la feria?"]]},
+  {"intent":"costs","anchors":["108:34"],"condition":"La tasa se remite al TUPA.","unconfirmed":"Monto vigente, sin TUPA verificado.","variants":[
+    ["formal","¿Cuál es la tasa TUPA por autorización de comercio ambulatorio?"],
+    ["colloquial","¿Cuánto pago por el permiso para vender?"],
+    ["indirect","¿Hay un importe que deba abonar antes de obtener autorización?"],
+    ["typo","Cuanto cuesta el permizo ambulante hoy?"]]},
+  {"intent":"public_space_conditions","anchors":["227:2","108:32"],"condition":"Solicitud presentada no equivale a permiso para ocupar la vía.","unconfirmed":"Autorización para una ubicación o producto concreto.","variants":[
+    ["formal","¿Qué condiciones regulan vender en espacios públicos?"],
+    ["colloquial","¿Puedo vender en la calle si ya entregué mis papeles?"],
+    ["indirect","Quiero poner un puesto afuera, ¿basta con haber solicitado permiso?"],
+    ["typo","Puedo vender en via publica con la solisitud presentada?"]]}
+]

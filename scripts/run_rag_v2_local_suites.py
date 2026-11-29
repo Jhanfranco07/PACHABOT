@@ -13,6 +13,12 @@ PORTABLE = (
     "test_evaluation_budget.py", "test_evaluation_results.py", "test_experimental_context_plan.py",
     "test_experimental_selection_local.py", "test_graph.py", "test_ingestion.py",
     "test_legacy_reconstruction_local.py", "test_post_real03_generation.py", "test_private_api.py",
+    "test_private_simulator.py", "test_private_demo.py", "test_original_simulator_private.py",
+    "test_persistent_private_budget.py",
+    "test_private_conversation.py", "test_private_citizen_generation.py", "test_private_hybrid.py",
+    "test_private_procedure_retrieval.py",
+    "test_semantic_robustness.py",
+    "test_private_repair.py",
     "test_published_snapshot.py", "test_semantic_evaluation.py", "test_tls_strict_probe.py",
     "test_vector_retrieval.py", "test_vector_retrieval_postgres_readonly.py",
 )
@@ -27,7 +33,7 @@ HISTORICAL_NODES = (
 INTEGRATION = (
     "tests/test_retrieval.py", "tests/test_document_service.py", "tests/test_web_simulator.py",
     "tests/test_assistant_conversation.py", "tests/rag_v2/test_local_entrypoint_isolation.py",
-    "tests/rag_v2/test_private_api.py",
+    "tests/rag_v2/test_private_api.py", "tests/rag_v2/test_private_simulator.py",
 )
 
 

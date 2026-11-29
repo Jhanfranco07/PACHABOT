@@ -3,8 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="pachabot-private" content="0">
+  <meta name="pachabot-demo" content="0">
   <title>PachaBot | Simulador ciudadano</title>
   <style>
+    [hidden] { display: none !important; }
     :root {
       --green-900: #0d4f43;
       --green-800: #126854;
@@ -367,6 +370,133 @@
       .message { max-width: 90%; }
       .topbar { align-items: flex-start; padding: 16px; flex-direction: column; }
     }
+    /* PachaBot studio layout: compact civic control rail, expansive document chat. */
+    :root {
+      --green-900: #123c32; --green-800: #155843; --green-700: #187152;
+      --green-500: #239269; --green-100: #dcf3e8; --green-050: #f0faf5;
+      --cream: #f5f8f5; --paper: #fff; --panel: #f9fbf8;
+      --line: #dfe8e1; --ink: #20352e; --muted: #5c7067;
+      --shadow: 0 18px 55px rgba(24, 60, 44, .1);
+    }
+    body { font-family: "Aptos", "Segoe UI Variable", "Segoe UI", Arial, sans-serif; background: #e8efea; }
+    body::after { display: none; }
+    .shell {
+      max-width: 1500px; height: calc(100vh - 32px); height: calc(100dvh - 32px);
+      min-height: 540px; margin: 16px auto;
+      grid-template-columns: minmax(228px, 260px) minmax(0, 1fr);
+      border: 1px solid #dae5dd; border-radius: 20px;
+    }
+    aside { background: var(--panel); scrollbar-gutter: stable; }
+    .brand { gap: 11px; padding: 19px 17px 16px; background: var(--panel); }
+    .logo { width: 43px; height: 43px; }
+    h1 { font-size: 21px; letter-spacing: -.035em; }
+    .tagline { margin: 16px 18px 0; padding: 0; border: 0; background: none; color: var(--muted); font-size: 12.5px; }
+    .settings { padding: 13px 16px 20px; }
+    .section-title { margin: 6px 0 12px; font-size: 14px; letter-spacing: 0; text-transform: none; }
+    .section-title::before { display: none; }
+    .field-card { padding: 13px; border-radius: 15px; background: white; box-shadow: none; }
+    .help { font-size: 12px; }
+    select, input[type="number"] { border-color: #94a99d; }
+    .apply, .reset { min-height: 46px; padding: 10px 13px; }
+    .apply { background: var(--green-800); box-shadow: none; }
+    .notice { margin-top: 11px; padding: 10px 12px; background: #eef4ef; }
+    main { min-width: 0; background: var(--cream); }
+    .topbar { min-height: 72px; padding: 0 28px; background: white; backdrop-filter: none; }
+    .avatar-small { width: 38px; height: 38px; border-radius: 13px; background: var(--green-800); box-shadow: none; }
+    #messages {
+      display: flex; flex-direction: column; scrollbar-gutter: stable; overscroll-behavior: contain;
+      padding: 28px clamp(20px, 6%, 76px); background: #f5f8f6; background-image: none;
+    }
+    .message { max-width: min(78%, 710px); min-width: 0; margin-bottom: 18px; line-height: 1.58; }
+    .bubble { padding: 15px 18px; border: 1px solid var(--line); box-shadow: 0 4px 14px rgba(21, 40, 34, .035); }
+    .bot .bubble { background: white; }
+    .user .bubble { background: #dcf3e7; border-color: #c4e3d0; }
+    .composer { background: white; }
+    .suggestions { padding: 12px 22px 4px; }
+    .chip { min-height: 40px; }
+    #chat-form {
+      margin: 10px 22px 16px; padding: 8px; gap: 8px;
+      border: 2px solid #bde6d1; border-radius: 20px; background: white;
+      box-shadow: 0 0 0 6px #eff9f2;
+    }
+    #chat-form textarea {
+      min-width: 0; min-height: 48px; max-height: 160px; padding: 12px 13px;
+      border: 0; border-radius: 13px; resize: vertical; font-size: max(1rem, 1em);
+    }
+    .send {
+      min-width: 94px; min-height: 48px; width: auto; height: auto; border-radius: 12px;
+      background: var(--green-800); box-shadow: none; font-size: 14px; font-weight: 750;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    }
+    .send:disabled { opacity: .55; cursor: wait; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    .tech-panel, .prototype-info { margin-top: 11px; border: 1px solid var(--line); border-radius: 14px; background: white; }
+    .tech-panel > summary, .prototype-info > summary { cursor: pointer; min-height: 46px; padding: 12px 13px; color: var(--green-900); font-weight: 700; font-size: 12.5px; }
+    .tech-panel > summary span { display: block; color: var(--muted); font-size: 11px; font-weight: 400; margin-top: 2px; }
+    .tech-panel > .field-card, .tech-panel > .button-row { margin: 0 10px 10px; }
+    .tech-panel > .field-card { box-shadow: none; }
+    .prototype-info p { margin: 0; padding: 0 13px 14px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .new-chat { margin-top: 12px; }
+    #real-controls { display: grid; gap: 10px; }
+    #real-controls strong { color: var(--green-900); font-size: 13px; }
+    #real-controls label { font-size: 12px; line-height: 1.45; display: flex; align-items: flex-start; gap: 7px; }
+    #real-controls input { accent-color: var(--green-800); margin-top: 2px; }
+    #real-budget { padding-top: 8px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+    .welcome-message { max-width: min(100%, 550px); margin: auto; text-align: center; }
+    .welcome-message .bubble { padding: 0; background: transparent; border: 0; box-shadow: none; display: grid; justify-items: center; gap: 13px; }
+    .welcome-message strong { font-size: clamp(23px, 3vw, 34px); letter-spacing: -.04em; line-height: 1.13; color: var(--green-900); }
+    .welcome-message span:last-child { max-width: 46ch; color: var(--muted); line-height: 1.5; }
+    .welcome-mark { display: grid; place-items: center; width: 76px; height: 76px; border: 8px solid #d9f5e5; border-radius: 25px; background: var(--green-800); color: white; font-size: 40px; font-weight: 800; box-shadow: 0 0 0 1px #afd7be; }
+    .source-list { margin: 8px 0 0; border: 1px solid #cfdfd5; border-radius: 12px; background: white; font-size: 12px; }
+    .source-list summary { cursor: pointer; padding: 11px 13px; color: var(--green-800); font-weight: 700; }
+    .source-list ul { margin: 0; padding: 0 13px 12px 30px; color: var(--ink); line-height: 1.5; }
+    .source-list li + li { margin-top: 7px; }
+    .source-list blockquote { margin: 8px 0 0; padding: 9px 12px; border-left: 3px solid #91c9a8; border-radius: 0 8px 8px 0; background: #f4faf6; color: var(--ink); line-height: 1.55; white-space: pre-wrap; }
+    #chat-feedback { margin: 0; padding: 0 24px; color: var(--danger); font-size: 13px; line-height: 1.45; }
+    #chat-feedback:empty { display: none; }
+    #chat-feedback:not(:empty) { padding-top: 10px; }
+    #chat-form:focus-within { border-color: var(--green-700); box-shadow: 0 0 0 6px #e7f7ed; }
+    button:focus-visible, summary:focus-visible, textarea:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #16745e; outline-offset: 2px; }
+    button:disabled { cursor: not-allowed; opacity: .6; }
+    .avatar-small svg, .welcome-mark svg { width: 74%; height: 74%; }
+    .welcome-mark svg { width: 60px; height: 60px; }
+    .logo, .welcome-mark { animation: logo-enter .55s ease-out both; }
+    .message:not(.welcome-message) { animation: message-enter .2s ease-out both; }
+    .source-list[open] li { animation: message-enter .18s ease-out both; }
+    .usage-details { margin-top: 8px; font-size: 12px; color: var(--muted); }
+    .usage-details summary { cursor: pointer; min-height: 32px; padding-block: 7px; }
+    .usage-details .help { padding: 3px 0 8px; line-height: 1.5; }
+    .tech-panel, .source-list, .prototype-info { transition: border-color .18s ease, background-color .18s ease; }
+    .tech-panel[open], .source-list[open] { border-color: #a9d4bc; }
+    .send, .apply, .reset, .chip { transition: transform .15s ease, background-color .15s ease, box-shadow .15s ease; }
+    .send:hover:not(:disabled), .apply:hover:not(:disabled) { transform: translateY(-1px); }
+    .message.waiting .bubble::after { content: ""; display: inline-block; width: 5px; height: 5px; margin-left: 5px; border-radius: 50%; background: currentColor; animation: typing 1s infinite alternate; }
+    @keyframes message-enter { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes logo-enter { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+    @keyframes typing { from { opacity: .25; } to { opacity: 1; } }
+    @media (max-width: 800px) {
+      body { overflow: hidden; background: var(--paper); }
+      .shell { height: 100vh; height: 100dvh; min-height: 0; margin: 0; border-radius: 0; display: flex; flex-direction: column; }
+      aside { border-right: 0; border-bottom: 1px solid var(--line); max-height: 40dvh; }
+      .brand { padding: 10px 16px; }
+      .tagline { display: none; }
+      .settings { padding: 8px 16px 12px; }
+      #real-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 7px; padding: 10px; }
+      #real-controls > strong, #real-controls > .help, #real-controls > label { grid-column: 1 / -1; }
+      #real-controls .apply, #real-controls .reset { min-height: 44px; padding: 7px 4px; font-size: 11.5px; line-height: 1.25; }
+      main { flex: 1; min-height: 0; }
+      .message { max-width: 92%; }
+      .topbar { min-height: 58px; padding: 9px 16px; }
+      .top-actions { justify-content: flex-start; }
+      .badge { padding: 5px 8px; font-size: 11px; }
+      #messages { padding: 18px 16px; }
+      .suggestions { flex-wrap: nowrap; overflow-x: auto; padding-inline: 14px; }
+      .chip { white-space: nowrap; flex: 0 0 auto; }
+      #chat-form { margin: 8px 14px calc(12px + env(safe-area-inset-bottom)); }
+      .send { min-width: 48px; }
+      .send span:last-child { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
   </style>
 </head>
 <body>
@@ -380,28 +510,43 @@
               <stop offset="1" stop-color="#126854"/>
             </linearGradient>
           </defs>
-          <rect width="64" height="64" rx="20" fill="url(#logoGradient)"/>
-          <path d="M18 40c3-10 9-18 18-24 2 8 6 14 12 19-8 1-15 4-21 10-3-1-6-3-9-5Z" fill="#fff7df" opacity=".96"/>
-          <circle cx="23" cy="22" r="3" fill="#d8a84f"/>
-          <text x="32" y="43" text-anchor="middle" font-size="22" fill="white">P</text>
+          <rect width="64" height="64" rx="19" fill="url(#logoGradient)"/>
+          <path d="M15 26c0-8 7-14 16-14h4c9 0 16 6 16 14v9c0 8-7 14-16 14h-6l-9 6v-9c-3-3-5-6-5-11Z" fill="#fffdf8"/>
+          <path d="M23 32h16M31 24v16" stroke="#157155" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="47" cy="18" r="5" fill="#d8a84f"/>
         </svg>
         <div>
           <h1>PachaBot</h1>
-          <div class="sub">Asistente virtual municipal para orientación ciudadana</div>
+          <div class="sub">Orientación sobre comercio ambulatorio</div>
         </div>
       </div>
       <div class="tagline">
-        <strong>Prototipo LLM + RAG documental</strong>
-        Consulta trámites, requisitos, zonas, giros y fuentes normativas de comercio ambulatorio.
+        Consulta trámites, zonas y ordenanzas con referencias documentales.
       </div>
       <section class="settings">
-        <div class="section-title">Configuración del asistente</div>
+        <div class="section-title">Tu sesión</div>
+        <div class="field-card" id="real-controls" hidden>
+          <strong>Motor documental privado</strong>
+          <div class="help">Los saludos son gratuitos. Las respuestas con IA y las consultas documentales pueden consumir créditos.</div>
+          <label><input id="real-confirm" type="checkbox"> Confirmo que quiero habilitar consultas facturables en esta sesión.</label>
+          <button id="real-activate" class="apply" type="button">Activar RAG v2 real</button>
+          <button id="real-deactivate" class="reset" type="button">Desactivar RAG v2 real</button>
+          <div id="real-budget" class="help" role="status" aria-live="polite">Presupuesto: pendiente de verificar.</div>
+          <details class="usage-details"><summary>Consumo y límites</summary><div id="real-usage" class="help"></div></details>
+        </div>
 
+        <details class="tech-panel" id="tech-panel">
+          <summary>Configuración técnica <span>Modelo y parámetros</span></summary>
+        <div id="private-settings" class="field-card" hidden>
+          <strong>RAG v2 real privado</strong>
+          <p class="help">Generación: <span id="private-model">modelo fijado en el servidor</span>. Embeddings: text-embedding-3-small.</p>
+          <p class="help">Presupuesto y conexión: configurados únicamente en el servidor local. Los parámetros de generación están fijados por el plan verificado.</p>
+        </div>
         <div class="field-card">
           <div class="label-row">
             <span>Modelo LLM</span>
           </div>
-          <div class="help">Motor que redacta la respuesta final usando la evidencia recuperada. OpenAI responde en la nube; Ollama es local si se activa.</div>
+          <div class="help">Modelo de generación del asistente.</div>
           <select id="model"></select>
         </div>
 
@@ -409,15 +554,15 @@
           <div class="label-row">
             <span>Modo de respuesta</span>
           </div>
-          <div class="help">Controla si el asistente prioriza rapidez o razonamiento extendido. Para exposición, usa Veloz.</div>
+          <div class="help">Preferencia de respuesta cuando el proveedor lo permite.</div>
           <div class="presets">
             <button class="preset active" data-think="false" type="button">
               <strong>Veloz</strong>
-              <span>Menor espera. Ideal para demo y atención ciudadana.</span>
+              <span>Respuesta más rápida.</span>
             </button>
             <button class="preset" data-think="true" type="button">
               <strong>Pensamiento</strong>
-              <span>Más análisis. Útil solo con modelos que lo soportan.</span>
+              <span>Si el modelo lo permite.</span>
             </button>
           </div>
         </div>
@@ -426,70 +571,74 @@
           <div class="label-row">
             <span>Parámetros</span>
           </div>
-          <div class="help">Ajustes de generación. No cambian la evidencia RAG, solo el estilo y longitud de la respuesta.</div>
+          <div class="help">No modifican la evidencia documental.</div>
           <div class="advanced">
             <div class="mini-field">
               <label for="temperature">Temperatura</label>
               <input id="temperature" type="number" min="0" max="2" step="0.1" value="0.2" title="Temperatura">
-              <div class="help">Creatividad. 0.2 = más preciso y estable.</div>
             </div>
             <div class="mini-field">
               <label for="tokens">Máx. tokens</label>
               <input id="tokens" type="number" min="32" max="2048" step="10" value="400" title="Tokens máximos">
-              <div class="help">Límite de longitud. 400 suele bastar.</div>
             </div>
           </div>
         </div>
 
         <div class="button-row">
           <button id="apply" class="apply" type="button">Aplicar configuración</button>
-          <button id="reset" class="reset" type="button">Nueva conversación</button>
         </div>
+        </details>
+        <button id="reset" class="reset new-chat" type="button">Nueva conversación</button>
 
         <div class="notice status-card" id="config-status-wrap">
           <span class="status-dot"></span>
           <span id="config-status">Cargando configuración del proveedor LLM...</span>
         </div>
-        <div class="notice">
-          <strong>Nota de demo:</strong> PachaBot usa documentos locales y un índice de búsqueda. Con OpenAI activo, Ollama no se consulta ni se inicia.
-        </div>
+        <div class="notice" id="runtime-note">PachaBot usa documentación municipal para responder consultas.</div>
+        <details class="prototype-info" id="prototype-info" hidden>
+          <summary>Acerca de esta versión</summary>
+          <p>Este es un prototipo privado. La documentación y las respuestas aún requieren revisión jurídica. Verifica los procedimientos vigentes con la municipalidad.</p>
+        </details>
       </section>
     </aside>
 
     <main>
       <header class="topbar">
         <div class="contact">
-          <div class="avatar-small">P</div>
+          <div class="avatar-small" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M15 26c0-8 7-14 16-14h4c9 0 16 6 16 14v9c0 8-7 14-16 14h-6l-9 6v-9c-3-3-5-6-5-11Z" fill="white"/><path d="M23 32h16M31 24v16" stroke="#157155" stroke-width="3" stroke-linecap="round"/><circle cx="47" cy="18" r="5" fill="#d8a84f"/></svg></div>
           <div>
-            <strong>Asistente municipal</strong>
+            <strong>PachaBot</strong>
             <div class="online" id="runtime">Conectando con el proveedor LLM...</div>
           </div>
         </div>
         <div class="top-actions">
-          <div class="badge soft">RAG documental</div>
+          <div class="badge soft" id="legal-notice" hidden>PachaBot | Versión de pruebas</div>
           <div class="badge" id="mode-badge">VELOZ</div>
         </div>
       </header>
 
       <section id="messages">
-        <div class="message bot">
+        <div class="message bot welcome-message" id="welcome">
           <div class="bubble">
-            <span class="origin system">Interfaz</span><br>
-            ¡Hola! Soy PachaBot 😊 Puedes escribirme con tus propias palabras para consultar sobre comercio ambulatorio, requisitos, giros, zonas o renovación.
+            <span class="welcome-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M15 26c0-8 7-14 16-14h4c9 0 16 6 16 14v9c0 8-7 14-16 14h-6l-9 6v-9c-3-3-5-6-5-11Z" fill="white"/><path d="M23 32h16M31 24v16" stroke="#157155" stroke-width="3" stroke-linecap="round"/><circle cx="47" cy="18" r="5" fill="#d8a84f"/></svg></span>
+            <strong>Tu consulta comienza aquí</strong>
+            <span>Escribe con tus palabras. Puedo ayudarte a revisar documentación sobre comercio ambulatorio en Pachacámac.</span>
           </div>
         </div>
       </section>
 
       <div class="composer">
+        <p id="chat-feedback" role="status" aria-live="polite"></p>
         <div class="suggestions">
           <button class="chip" type="button">¿Qué requisitos necesito para vender en la vía pública?</button>
           <button class="chip" type="button">¿Cuántos giros permitidos existen?</button>
           <button class="chip" type="button">¿Puedo vender en una zona rígida?</button>
           <button class="chip" type="button">¿Cuánto cuesta este trámite?</button>
         </div>
-        <form id="chat-form">
-          <textarea id="message-input" rows="1" placeholder="Escribe una consulta ciudadana..." required></textarea>
-          <button class="send" id="send" type="submit" aria-label="Enviar">➤</button>
+        <form id="chat-form" action="/chat" method="post" aria-label="Enviar mensaje">
+          <label class="visually-hidden" for="message-input">Tu mensaje para PachaBot</label>
+          <textarea id="message-input" name="text" rows="2" placeholder="Escribe tu consulta..." required enterkeyhint="send"></textarea>
+          <button class="send" id="send" type="submit"><span aria-hidden="true">➤</span><span>Enviar</span></button>
         </form>
       </div>
     </main>
@@ -500,6 +649,53 @@
     sessionStorage.setItem("pachabot-session", sessionId);
     const byId = (id) => document.getElementById(id);
     let think = false;
+    const privateMode = document.querySelector('meta[name="pachabot-private"]')?.content === "1";
+    const demoMode = privateMode && document.querySelector('meta[name="pachabot-demo"]')?.content === "1";
+    let privateReady = demoMode;
+    let sending = false;
+
+    function setFeedback(message) {
+      byId("chat-feedback").textContent = message;
+    }
+
+    function appendReferences(wrapper, references, citations = []) {
+      if (!references.length) return;
+      const details = document.createElement("details");
+      details.className = "source-list";
+      const summary = document.createElement("summary");
+      summary.textContent = `Ver ${references.length} ${references.length === 1 ? "referencia" : "referencias"}`;
+      details.appendChild(summary);
+      const list = document.createElement("ul");
+      for (const ref of references) {
+        const item = document.createElement("li");
+        item.textContent = [ref.title, ref.article_label && `Artículo ${ref.article_label}`, ref.section_title]
+          .filter(Boolean).join(" · ");
+        for (const citation of citations.filter((entry) => entry.source_id === ref.source_id)) {
+          const quote = document.createElement("blockquote");
+          quote.textContent = citation.quote;
+          item.appendChild(quote);
+        }
+        list.appendChild(item);
+      }
+      details.appendChild(list);
+      wrapper.appendChild(details);
+    }
+
+    function showBudget(data) {
+      if (!data?.budget) return;
+      byId("real-budget").textContent = `Presupuesto privado: USD ${data.budget.limit_usd} · consumo reportado: USD ${data.budget.reported_usage_cost_usd}`;
+      byId("real-usage").textContent = `Reserva acumulada: USD ${data.budget.reserved_upper_bound_usd} · consultas documentales: ${data.questions_used ?? 0}. El límite se configura en el servidor local. Los cargos reales dependen de OpenAI.`;
+    }
+
+    async function refreshRealStatus() {
+      const response = await fetch("/experimental/real/status", {cache: "no-store", credentials: "same-origin"});
+      if (!response.ok) throw new Error("Preflight real no disponible");
+      const data = await response.json();
+      privateReady = Boolean(data.active);
+      showBudget(data);
+      byId("runtime").textContent = privateReady ? "RAG v2 · REAL PRIVADO" : "RAG v2 real · desactivado";
+      return data;
+    }
 
     function setStatus(text, error = false) {
       byId("config-status").textContent = text;
@@ -577,6 +773,30 @@
       return wrapper;
     }
     async function loadConfig() {
+      if (privateMode) {
+        document.title = "PachaBot | Simulador privado RAG v2";
+        byId("real-controls").hidden = demoMode;
+        byId("legal-notice").hidden = false;
+        byId("prototype-info").hidden = false;
+        byId("runtime").textContent = demoMode ? "RAG v2 · SIMULACIÓN LOCAL" : "RAG v2 privado: acceso pendiente";
+        byId("mode-badge").textContent = "PRIVADO";
+        byId("runtime-note").textContent = demoMode
+          ? "Las respuestas de esta demostración son sintéticas."
+          : "Consultas con referencias recuperadas y costo controlado por sesión.";
+        byId("config-status").textContent = demoMode
+          ? "Demostración gratuita lista."
+          : "Saludos gratuitos. Activa el motor para preguntas con IA o consultas documentales.";
+        for (const id of ["model", "temperature", "tokens", "apply"]) byId(id).disabled = true;
+        document.querySelectorAll(".preset").forEach((button) => button.disabled = true);
+        document.querySelectorAll("#tech-panel > .field-card:not(#private-settings), #tech-panel > .button-row").forEach((section) => section.hidden = true);
+        byId("private-settings").hidden = false;
+        byId("private-model").textContent = demoMode ? "sin proveedor" : "gpt-5.4-mini-2026-03-17";
+        if (!demoMode) {
+          try { await refreshRealStatus(); }
+          catch { setStatus("Preflight privado no disponible. El motor real sigue cerrado.", true); }
+        }
+        return;
+      }
       try {
         const response = await fetch("/ollama/config");
         const config = await response.json();
@@ -606,6 +826,7 @@
       }
     }
     async function applyConfig() {
+      if (privateMode) return;
       const payload = {
         model: byId("model").value,
         think,
@@ -624,24 +845,57 @@
       setStatus(`Activo: ${providerLabel} | ${result.active_model} | ${result.think ? "pensamiento" : "veloz"} | máximo ${result.max_tokens} tokens.`);
     }
     async function sendMessage(text) {
-      appendMessage(text, "user", new Date().toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}));
+      if (sending) return false;
+      sending = true;
       byId("send").disabled = true;
-      const waiting = appendMessage("Consultando documentos y preparando una respuesta ciudadana...", "bot", "", {kind: "system", label: "Procesando"});
+      byId("chat-form").setAttribute("aria-busy", "true");
+      setFeedback("");
+      const waiting = appendMessage("PachaBot está escribiendo", "bot", "", {kind: "system", label: "Procesando"});
+      waiting.classList.add("waiting");
       try {
-        await applyConfig();
-        const response = await fetch("/chat", {
+        if (!privateMode) await applyConfig();
+        const response = await fetch(privateMode ? "/experimental/free-chat" : "/chat", {
           method: "POST",
-          headers: {"Content-Type": "application/json"},
-          body: JSON.stringify({
+          headers: {"Content-Type": "application/json", ...(privateMode && !demoMode ? {"X-Pachabot-Private": "1"} : {})},
+          body: JSON.stringify(privateMode ? {text} : {
             channel: "web",
             session_id: sessionId,
             user_id: "web-user",
             text
-          })
+          }), cache: "no-store", credentials: privateMode && !demoMode ? "same-origin" : "omit"
         });
         const data = await response.json();
-        if (!response.ok) throw new Error(data.detail || "Error al consultar el asistente.");
+        if (!response.ok) {
+          if (response.status === 409) throw new Error("Activa RAG v2 real para consultar documentos. Tu pregunta sigue en el campo de texto.");
+          if (response.status === 401 || response.status === 403) throw new Error("La sesión privada no está disponible. Recarga la página y comprueba la activación.");
+          if (response.status === 402) throw new Error("Se alcanzó el presupuesto privado o un límite técnico de solicitudes. No se enviará otra consulta facturable.");
+          if (response.status === 422) throw new Error("La consulta no es válida o excede la longitud permitida. Revísala y vuelve a intentar.");
+          throw new Error("No se pudo completar la consulta. Revisa el estado del servidor antes de volver a enviarla.");
+        }
         waiting.remove();
+        byId("welcome")?.remove();
+        if (byId("message-input").value.trim() === text) byId("message-input").value = "";
+        appendMessage(text, "user", new Date().toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}));
+        if (privateMode) {
+          const refs = data.references || [];
+          const local = !data.simulated && data.reason === "local_conversation";
+          const general = !data.simulated && data.intent === "general_knowledge";
+          const metadata = local
+            ? "Conversación local · sin costo"
+            : data.simulated ? "Simulación local · sin costo"
+              : general ? `Respuesta con IA · costo de esta consulta: USD ${data.question_cost_usd ?? "no disponible"}`
+              : data.status === "clarification" ? "Solicitud de aclaración"
+              : data.status === "answered" ? `Respuesta documental · ${refs.length} ${refs.length === 1 ? "fuente" : "fuentes"}`
+                : data.status === "error" ? "No se pudo completar la consulta" : "Sin evidencia documental suficiente";
+          const wrapper = appendMessage(data.answer,
+            "bot", metadata, {kind: data.status === "abstained" ? "guard" : "system", label: data.simulated ? "Respuesta simulada" : "PachaBot"});
+          appendReferences(wrapper, refs, data.citations || []);
+          if (!demoMode) {
+            try { await refreshRealStatus(); }
+            catch { setStatus("Respuesta recibida; no se pudo actualizar el contador de consumo.", true); }
+          }
+          return true;
+        }
         let origin;
         if (data.response_origin === "llm_conversation") {
           origin = {kind: "llm", label: `Conversación con LLM (${data.model_used})`};
@@ -659,20 +913,69 @@
           runtime += " | LLM no invocado o sin evidencia suficiente";
         }
         appendMessage(data.answer, "bot", runtime, origin);
+        return true;
       } catch (error) {
         waiting.remove();
-        appendMessage(`No se pudo responder: ${error.message}`, "bot", "", {kind: "fallback", label: "Error de ejecución"});
+        if (!byId("message-input").value.trim()) byId("message-input").value = text;
+        setFeedback(error.message);
+        setStatus(error.message, true);
+        return false;
       } finally {
+        sending = false;
         byId("send").disabled = false;
+        byId("chat-form").removeAttribute("aria-busy");
         byId("message-input").focus();
       }
     }
     document.querySelectorAll(".preset").forEach((button) => button.addEventListener("click", () => setThink(button.dataset.think === "true")));
+    byId("real-activate").addEventListener("click", async () => {
+      if (!byId("real-confirm").checked) {
+        setStatus("Confirma expresamente el posible costo antes de activar RAG v2 real.", true);
+        return;
+      }
+      try {
+        const response = await fetch("/experimental/real/activate", {
+          method: "POST", headers: {"Content-Type": "application/json", "X-Pachabot-Private": "1"},
+          body: JSON.stringify({confirm_cost: true}), credentials: "same-origin", cache: "no-store"
+        });
+        if (!response.ok) throw new Error("Activación rechazada");
+        await refreshRealStatus();
+        setStatus("RAG v2 real activo en esta sesión privada. Cada pregunta puede generar costo.");
+      } catch { privateReady = false; setStatus("No se pudo activar RAG v2 real. Revisa el preflight y el presupuesto.", true); }
+    });
+    byId("real-deactivate").addEventListener("click", async () => {
+      try {
+        await fetch("/experimental/real/deactivate", {
+          method: "POST", headers: {"X-Pachabot-Private": "1"},
+          credentials: "same-origin", cache: "no-store"
+        });
+      } finally {
+        privateReady = false;
+        byId("real-confirm").checked = false;
+        byId("runtime").textContent = "RAG v2 real · desactivado";
+        setStatus("RAG v2 real desactivado para esta sesión.");
+        try { await refreshRealStatus(); } catch { /* The backend may already be stopped. */ }
+      }
+    });
     document.querySelectorAll(".chip").forEach((chip) => chip.addEventListener("click", () => sendMessage(chip.textContent)));
     byId("apply").addEventListener("click", async () => {
       try { await applyConfig(); } catch (error) { setStatus(error.message, true); }
     });
     byId("reset").addEventListener("click", async () => {
+      if (privateMode) {
+        if (!demoMode) {
+          try {
+            const response = await fetch("/experimental/real/reset", {
+              method: "POST", headers: {"X-Pachabot-Private": "1"},
+              credentials: "same-origin", cache: "no-store"
+            });
+            if (!response.ok) throw new Error("No se pudo reiniciar el contexto privado.");
+          } catch (error) { setFeedback(error.message); return; }
+        }
+        byId("messages").innerHTML = "";
+        appendMessage("Nueva conversación experimental. Puedes escribir otra pregunta libre.", "bot", "", {kind: "system", label: "Interfaz"});
+        return;
+      }
       await fetch("/chat/reset", {
         method: "POST",
         headers: {"Content-Type": "application/json"},
@@ -685,11 +988,13 @@
       event.preventDefault();
       const input = byId("message-input");
       const text = input.value.trim();
-      if (text) { input.value = ""; sendMessage(text); }
+      if (text) sendMessage(text);
     });
+    byId("message-input").addEventListener("input", () => setFeedback(""));
     byId("message-input").addEventListener("keydown", (event) => {
       if (event.key === "Enter" && !event.shiftKey) {
         event.preventDefault();
+        if (event.isComposing || event.keyCode === 229) return;
         byId("chat-form").requestSubmit();
       }
     });

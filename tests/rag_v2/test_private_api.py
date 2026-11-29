@@ -12,7 +12,10 @@ class StubExperiment:
     def __init__(self):
         self.calls = []
 
-    def answer(self, case_id):
+    def list_cases(self):
+        return [{"case_id": "CA02", "question": "Consulta sintética", "may_incur_cost": False}]
+
+    def answer(self, case_id, *, acknowledge_cost=False):
         self.calls.append(case_id)
         return {"status": "abstained", "answer": "Sin evidencia suficiente", "references": [],
                 "notice": "EXPERIMENTO", "cost_usd": "0"}
@@ -42,6 +45,9 @@ def test_private_api_explicit_enablement_validation_and_kill_switch(monkeypatch)
     client = TestClient(create_private_app(lambda: service))
     auth = {"Authorization": f"Bearer {TOKEN}"}
     assert client.get("/openapi.json").status_code == 404
+    assert client.get("/experimental/simulator").status_code == 200
+    assert client.get("/experimental/cases").status_code == 401
+    assert client.get("/experimental/cases", headers=auth).json()[0]["case_id"] == "CA02"
     assert client.post("/experimental/query", json={"case_id": "CA99"}, headers=auth).status_code == 422
     assert client.post("/experimental/query", json={"case_id": "CA01", "question": "inject"},
                        headers=auth).status_code == 422
@@ -73,11 +79,35 @@ def test_fixed_nonconclusive_case_abstains_without_provider_and_cannot_repeat():
     service.budget = type("BudgetStub", (), {"actual": 0, "halted": False})()
     service.graph = None
     answer = service.answer("CA02")
-    assert answer["status"] == "abstained" and answer["references"] == []
+    assert answer["case_id"] == "CA02" and answer["status"] == "abstained"
+    assert answer["reason"] == "controlled_case_non_conclusive"
+    assert answer["trace"] == ["validate", "abstain"] and answer["references"] == []
     assert service.graph is None and service.seen == {"CA02"}
     import pytest
     with pytest.raises(ValueError):
         service.answer("CA02")
+
+
+def test_conclusive_case_requires_explicit_cost_acknowledgment():
+    service = object.__new__(PrivateExperiment)
+    service.cases = {"CA04": {"conclusive": True}}
+    service.seen = set()
+    import pytest
+    with pytest.raises(ValueError, match="cost acknowledgment"):
+        service.answer("CA04")
+    assert service.seen == set()
+
+
+def test_halted_budget_rejects_conclusive_case_before_provider():
+    service = object.__new__(PrivateExperiment)
+    service.cases = {"CA04": {"conclusive": True}}
+    service.seen = set()
+    service.budget = type("BudgetStub", (), {"actual": 0, "halted": True})()
+    service.graph = None
+    import pytest
+    with pytest.raises(ValueError, match="budget halted"):
+        service.answer("CA04", acknowledge_cost=True)
+    assert service.graph is None and service.seen == {"CA04"}
 
 
 def test_tampered_plan_export_rejected_before_provider(tmp_path, monkeypatch):
@@ -94,3 +124,17 @@ def test_tampered_plan_export_rejected_before_provider(tmp_path, monkeypatch):
     import pytest
     with pytest.raises(ValueError, match="checksum mismatch"):
         PrivateExperiment()
+
+
+def test_new_process_would_start_a_new_budget_without_provider_calls():
+    import json
+    from app.config import BASE_DIR
+    from app.rag_v2.evaluation.budget import RunBudget
+    from app.rag_v2.private_api import PLAN_FILE
+    plan = json.loads((BASE_DIR / PLAN_FILE).read_text(encoding="utf-8"))
+    first = RunBudget(plan, "0.10")
+    first.reserve("embedding", 100)
+    restarted = RunBudget(plan, "0.10")
+    assert first.calls["embedding"] == 1
+    assert restarted.calls == {"embedding": 0, "llm": 0}
+    assert str(restarted.reserved) == "0"
