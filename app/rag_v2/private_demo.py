@@ -58,6 +58,20 @@ class DemoChat:
             return {**base, "status": "abstained", "reason": "demo_insufficient_evidence",
                     "answer": "[SIMULACIÓN] Me abstengo porque no hay evidencia documental suficiente en esta demostración.",
                     "references": []}
+        if "pasos" in text.casefold():
+            # Shows how a validated procedure is presented; the steps are fictitious.
+            steps = ["Paso ficticio de demostración: presentar un formulario sintético.",
+                     "Paso ficticio de demostración: revisar el formulario sintético.",
+                     "Paso ficticio de demostración: recibir una respuesta sintética."]
+            return {**base, "status": "answered", "reason": "demo_synthetic_evidence", "answer_type": "procedure",
+                    "steps": steps, "unconfirmed": ["No pude confirmar el costo (dato de demostración)."],
+                    "answer": ("[SIMULACIÓN] Así se muestra un trámite por pasos:\n"
+                               + "\n".join(f"{n}. {step}" for n, step in enumerate(steps, 1))
+                               + "\n\nLo que no pude confirmar en los documentos:\n"
+                               "- No pude confirmar el costo (dato de demostración)."),
+                    "references": [{"source_id": "DEMO-SYNTHETIC-001",
+                                    "title": "DOCUMENTO SINTÉTICO DE PRUEBA — NO ES ORDENANZA",
+                                    "article_label": "EJEMPLO-1", "section_title": "Sección ficticia de demostración"}]}
         return {**base, "status": "answered", "reason": "demo_synthetic_evidence",
                 "answer": "[SIMULACIÓN] Recibí tu pregunta libre. Esta respuesta demuestra el recorrido del chat; "
                           "no describe un trámite ni una norma municipal real.",

@@ -7,12 +7,30 @@ import os
 from pathlib import Path
 import tempfile
 from threading import RLock
+import time
 
 from app.rag_v2.evaluation.budget import RunBudget
 
 
+# Raised by the guarded resources for any provider exception after a
+# reservation: timeouts, connection resets, 5xx. The reservation is kept (the
+# call may have been billed), but they are not budget faults.
+TRANSIENT_FAILURES = frozenset({"chat_request_failed_or_uncertain", "embedding_request_failed_or_uncertain"})
+FAILURES_BEFORE_COOLDOWN = 3
+COOLDOWN_SECONDS = 60
+MAX_EVENTS = 100
+
+
+class ProviderCooldown(ValueError):
+    """Temporary provider circuit breaker; not a budget exhaustion."""
+
+
 class PersistentRunBudget(RunBudget):
-    def __init__(self, plan, limit, path: Path, *, max_limit=Decimal("0.10")):
+    def __init__(self, plan, limit, path: Path, *, max_limit=Decimal("0.10"),
+                 legacy_plan_ids=frozenset(), clock=time.monotonic):
+        self.clock = clock
+        self.transient_failures = 0
+        self.cooldown_until = None
         chosen = Decimal(limit)
         if not chosen.is_finite() or not 0 < chosen <= Decimal(max_limit):
             raise ValueError("Invalid private budget")
@@ -23,17 +41,28 @@ class PersistentRunBudget(RunBudget):
         self.max_limit = Decimal(max_limit)
         self._disk_lock = RLock()
         if self.path.exists():
-            self._load()
-            if self.limit != self._loaded_limit or self.halted:
+            previous_id = self._load(accepted_ids={self.plan_id} | set(legacy_plan_ids))
+            if previous_id != self.plan_id:
+                self._audit({"reason": "ledger_identity_migrated", "previous_plan_id": previous_id,
+                             "plan_id": self.plan_id, "previous_reserved_usd": str(self.reserved),
+                             "previous_actual_usd": str(self.actual)})
+            if self.limit != self._loaded_limit or self.halted or previous_id != self.plan_id:
                 self._write()
         else:
             self._write()
 
-    def _load(self):
+    def _audit(self, event):
+        audit = self.path.with_name("rag_v2_real_budget_recoveries.jsonl")
+        with audit.open("a", encoding="utf-8") as stream:
+            stream.write(json.dumps(event, sort_keys=True) + "\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+
+    def _load(self, accepted_ids=None):
         data = json.loads(self.path.read_text(encoding="utf-8"))
         if (set(data) != {"version", "plan_id", "limit_usd", "reserved_usd", "actual_usd",
                           "calls", "tokens", "reported_tokens", "halted", "failure"}
-                or data["version"] != 1 or data["plan_id"] != self.plan_id
+                or data["version"] != 1 or data["plan_id"] not in (accepted_ids or {self.plan_id})
                 or set(data["calls"]) != set(self.calls)
                 or set(data["tokens"]) != set(self.tokens)
                 or set(data["reported_tokens"]) != set(self.reported_tokens)):
@@ -58,6 +87,7 @@ class PersistentRunBudget(RunBudget):
             self.halted, self.failure = data["halted"], data["failure"]
         self.reserved, self.actual = reserved, actual
         self.calls, self.tokens, self.reported_tokens = data["calls"], data["tokens"], data["reported_tokens"]
+        return data["plan_id"]
 
     def _write(self):
         self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -71,13 +101,23 @@ class PersistentRunBudget(RunBudget):
                 json.dump(data, stream, sort_keys=True)
                 stream.flush()
                 os.fsync(stream.fileno())
-            os.replace(name, self.path)
+            for attempt in range(5):
+                try:
+                    os.replace(name, self.path)
+                    break
+                except PermissionError:
+                    # Windows: an indexer or antivirus may hold the ledger for a moment.
+                    if attempt == 4:
+                        raise
+                    time.sleep(0.05 * (attempt + 1))
         finally:
             if os.path.exists(name):
                 os.unlink(name)
 
     def reserve(self, kind, input_tokens, output_tokens=0):
         with self._disk_lock:
+            if self.cooldown_until is not None and self.clock() < self.cooldown_until:
+                raise ProviderCooldown("Provider temporarily unavailable; retry later")
             self._load()
             try:
                 ticket = super().reserve(kind, input_tokens, output_tokens)
@@ -98,7 +138,8 @@ class PersistentRunBudget(RunBudget):
                     + Decimal(output_tokens) * (self.rates["chat_output"] if kind == "llm" else Decimal(0))) / Decimal(1_000_000)
             amounts = {"embedding": input_tokens} if kind == "embedding" else {
                 "chat_input": input_tokens, "chat_output": output_tokens}
-            return (not self.halted and self.calls[kind] < self.caps[kind]
+            cooling = self.cooldown_until is not None and self.clock() < self.cooldown_until
+            return (not self.halted and not cooling and self.calls[kind] < self.caps[kind]
                     and self.reserved + cost <= self.limit
                     and all(self.tokens[key] + amount <= self.token_caps[key]
                             for key, amount in amounts.items()))
@@ -121,13 +162,41 @@ class PersistentRunBudget(RunBudget):
             self.tokens["embedding" if kind == "embedding" else "chat_input"] -= unused_input
             if kind == "llm":
                 self.tokens["chat_output"] -= unused_output
+            self.transient_failures, self.cooldown_until = 0, None
             self._write()
             return result
 
     def halt(self, reason):
         with self._disk_lock:
+            if reason in TRANSIENT_FAILURES and not self.halted and self.failure is None:
+                # Keep the reservation, count the failure, open a short cooldown
+                # after repeated failures; never lock the chat permanently.
+                self.transient_failures += 1
+                if self.transient_failures >= FAILURES_BEFORE_COOLDOWN:
+                    self.cooldown_until = self.clock() + COOLDOWN_SECONDS
+                return
             super().halt(reason)
             self._write()
+
+    def record_event(self, kind, **kwargs):
+        super().record_event(kind, **kwargs)
+        with self._lock:
+            del self.events[:-MAX_EVENTS]
+
+    def recover_transient_halt(self):
+        """Unlock only a halt left by a transient provider failure, keeping every reservation."""
+        with self._disk_lock:
+            self._load()
+            if not (self.halted and self.failure in TRANSIENT_FAILURES):
+                return False
+            original = self.path.read_bytes()
+            self._audit({"reason": "transient_provider_failure_halt",
+                         "previous_ledger_sha256": sha256(original).hexdigest(),
+                         "previous_failure": self.failure, "previous_reserved_usd": str(self.reserved),
+                         "previous_actual_usd": str(self.actual)})
+            self.halted, self.failure = False, None
+            self._write()
+            return True
 
     def report(self):
         with self._disk_lock:

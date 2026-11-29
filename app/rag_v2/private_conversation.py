@@ -45,7 +45,8 @@ def is_followup(text: str) -> bool:
     return bool(re.match(r"^(y |y que |que hay de |y para |y cuanto |y como )", normalized)
                 or re.search(r"\b(eso|esa autorizacion|ese tramite|lo mismo|tramitarlo|solicitarlo)\b", normalized)
                 or normalized in {"cuanto cuesta", "como se solicita", "como lo solicito",
-                                  "donde puedo tramitarlo", "cuanto demora", "cual es el plazo"})
+                                  "donde puedo tramitarlo", "cuanto demora", "cual es el plazo",
+                                  "cuanto", "donde", "cuando", "hasta cuando"})
 
 
 def is_simplification_request(text: str) -> bool:

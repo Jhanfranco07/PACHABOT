@@ -14,7 +14,9 @@ from app.rag_v2.private_hybrid import HybridConversation, remember, route
 
 @pytest.fixture(autouse=True)
 def isolated_hybrid_log(tmp_path, monkeypatch):
+    import app.rag_v2.private_api as api
     monkeypatch.setattr(hybrid, "BASE_DIR", tmp_path)
+    monkeypatch.setattr(api, "RUNTIME_ROOT", tmp_path)
 
 
 @pytest.mark.parametrize("text", ["hola", "¿Cómo estás?", "gracias", "¿Qué puedes hacer?"])
@@ -183,7 +185,7 @@ def test_postres_conversation_routes_general_then_documentary_with_sanitized_tra
     assert second["documentary"] is True and second["status"] == "abstained"
     assert calls == ["¿Se pueden vender postres en la vía pública?"]
     assert guard.return_value.create.call_count == 2
-    rows = [json.loads(line) for line in (tmp_path / ".venv/rag_v2_hybrid_queries.jsonl").read_text().splitlines()]
+    rows = [json.loads(line) for line in (tmp_path / "data/runtime/rag_v2/rag_v2_hybrid_queries.jsonl").read_text().splitlines()]
     assert [row["model_route"] for row in rows] == ["general_knowledge", "municipal_documentary"]
     assert rows[1]["history_turns"] == 2 and rows[1]["document_request_id"] == "mock-document"
     assert "postres" not in json.dumps(rows, ensure_ascii=False)
@@ -203,7 +205,7 @@ def test_anaphoric_municipal_query_without_resolved_referent_does_not_retrieve()
 
 
 def test_web_metadata_distinguishes_general_llm_from_free_local_reply():
-    source = (BASE_DIR / "app/web/index.html").read_text(encoding="utf-8")
+    source = (BASE_DIR / "app/rag_v2/private_citizen.html").read_text(encoding="utf-8")
     assert 'data.reason === "local_conversation"' in source
     assert 'data.intent === "general_knowledge"' in source
     assert 'data.documentary === false' not in source

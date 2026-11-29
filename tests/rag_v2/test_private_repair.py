@@ -119,10 +119,15 @@ def test_repair_transport_failure_is_not_retried_or_accepted():
     assert calls == {"generate": 1, "repair": 1}
 
 
-def test_valid_plus_invalid_requires_full_repair_not_partial_answer():
+def test_repair_that_changes_claim_count_keeps_only_the_validated_claim_and_says_so():
+    # Policy v3: a partial answer shows only validated claims and states the omission.
     graph, state, calls = graph_with_draft(draft(GOOD, BAD_MODAL), draft(GOOD))
     result = graph._generate(state)
-    assert "answer" not in result and result["errors"]
+    assert result["status"] == "answered" and result["citations"] == [{"source_id": "S1", "quote": SOURCE}]
+    assert BAD_MODAL["statement"] not in result["answer"]
+    assert "Lo que no pude confirmar" in result["answer"] and result["unconfirmed"]
+    assert graph.generator.repair_result == "source_or_claim_changed"
+    assert graph.generator.dropped_claim_indices == [1]
     assert calls["repair"] == 1
 
 
@@ -148,3 +153,33 @@ def test_repair_cannot_drop_a_quoted_negative_condition():
     assert "answer" not in result and result["errors"][-1] == "paraphrase_unsupported"
     assert graph.generator.repair_result == "condition_omitted"
     assert calls["repair"] == 1
+
+
+RENEWAL = "La autorizacion tendra una vigencia de un (01) año, renovable a solicitud del interesado."
+RENEWAL_CONTEXT = json.dumps([{"source_id": "S1", "content": RENEWAL}], ensure_ascii=False)
+
+
+def test_omitted_condition_is_repaired_once_and_must_restore_the_condition():
+    dropped = {"statement": "La autorizacion tiene una vigencia de un año y se renueva para el interesado.",
+               "source_id": "S1", "quote": RENEWAL}
+    restored = {**dropped, "statement": "La autorizacion dura un año y se renueva si el interesado lo solicita."}
+    graph, state, calls = graph_with_draft(draft(dropped), draft(restored), context=RENEWAL_CONTEXT,
+                                          question="¿Cuanto dura la autorizacion y como se renueva?")
+    result = graph._generate(state)
+    assert result["status"] == "answered" and result["calls"]["llm"] == 2
+    assert graph.generator.rejection_details == ["condition_omitted"]
+    assert graph.generator.repair_result == "accepted"
+    graph, state, calls = graph_with_draft(draft(dropped), draft(dropped), context=RENEWAL_CONTEXT,
+                                          question="¿Cuanto dura la autorizacion y como se renueva?")
+    result = graph._generate(state)
+    assert "answer" not in result and graph.generator.repair_result == "condition_omitted"
+    assert calls["repair"] == 1
+
+
+def test_off_topic_quote_reports_relevance_not_permission_scope():
+    graph, state, calls = graph_with_draft(draft(BAD_MODAL), draft(GOOD),
+                                          question="¿Cuanto cuesta la renovacion?")
+    result = graph._generate(state)
+    assert result["errors"][-1] == "citation_not_directly_relevant"
+    assert graph.generator.last_validation_codes == ["citation_not_directly_relevant", "claim_index:0"]
+    assert calls["repair"] == 0

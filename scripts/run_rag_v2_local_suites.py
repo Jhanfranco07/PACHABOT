@@ -18,7 +18,9 @@ PORTABLE = (
     "test_private_conversation.py", "test_private_citizen_generation.py", "test_private_hybrid.py",
     "test_private_procedure_retrieval.py",
     "test_semantic_robustness.py",
-    "test_private_repair.py",
+    "test_private_repair.py", "test_private_claim_golden.py", "test_private_multiturn.py",
+    "test_private_chat_runtime.py", "test_private_answers.py", "test_private_citizen_page.py",
+    "test_private_cap4_fixes.py",
     "test_published_snapshot.py", "test_semantic_evaluation.py", "test_tls_strict_probe.py",
     "test_vector_retrieval.py", "test_vector_retrieval_postgres_readonly.py",
 )

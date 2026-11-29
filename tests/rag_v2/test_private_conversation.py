@@ -14,6 +14,7 @@ from app.rag_v2.private_conversation import is_simplification_request, local_rep
 def chat(tmp_path, monkeypatch):
     import app.rag_v2.private_api as api
     monkeypatch.setattr(api, "BASE_DIR", tmp_path)
+    monkeypatch.setattr(api, "RUNTIME_ROOT", tmp_path)
     (tmp_path / ".venv").mkdir()
     service = object.__new__(PrivateFreeChat)
     service.plan = json.loads((BASE_DIR / PLAN_FILE).read_text(encoding="utf-8"))
@@ -113,7 +114,7 @@ def test_abstention_log_keeps_selected_article_metadata_without_source_text(chat
                     "references": [], "evidence": [hit], "context": "[]"}
     service._graph = lambda: NoEvidenceGraph()
     service.answer("¿Cómo tramitar la autorización?")
-    record = json.loads((tmp_path / ".venv/rag_v2_real_queries.jsonl").read_text(encoding="utf-8").splitlines()[-1])
+    record = json.loads((tmp_path / "data/runtime/rag_v2/rag_v2_real_queries.jsonl").read_text(encoding="utf-8").splitlines()[-1])
     assert record["diagnostic"]["selected_evidence"] == [{"candidate_id": "candidate-31",
         "document": "Ordenanza de prueba", "article": "31", "section": "Trámites", "similarity": 0.49}]
     assert "No dispongo" not in json.dumps(record, ensure_ascii=False)
@@ -131,7 +132,7 @@ def test_generation_failure_is_a_technical_error_with_sanitized_local_trace(chat
     question = "¿Qué es comercio ambulatorio?"
     result = service.answer(question)
     assert result["status"] == "error" and "problema técnico" in result["answer"]
-    record = json.loads((tmp_path / ".venv/rag_v2_real_queries.jsonl").read_text(encoding="utf-8").splitlines()[-1])
+    record = json.loads((tmp_path / "data/runtime/rag_v2/rag_v2_real_queries.jsonl").read_text(encoding="utf-8").splitlines()[-1])
     assert record["request_id"] == result["request_id"]
     assert record["diagnostic"]["errors"] == ["generation_failed"]
     assert record["diagnostic"]["retrieval_status"] == "ok"

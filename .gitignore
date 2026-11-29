@@ -70,3 +70,6 @@ wa-chatbot-master/
 whatsapp-chatgpt-bot-master/
 referencias-chatbots/
 free-llm-api-resources-main/
+
+# Cap. 4 chat evaluation: keep transcripts/metrics, drop per-run runtime caches.
+docs/rag_v2/resultados_cap4_chat/*/run_*/data/

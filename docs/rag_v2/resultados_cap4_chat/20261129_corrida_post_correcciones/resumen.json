@@ -1,0 +1,7691 @@
+{
+  "runs": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "turns_per_run": 103,
+  "total_turns": 515,
+  "global": {
+    "turns": 515,
+    "behavior_ok": 366,
+    "status": {
+      "abstained": 207,
+      "answered": 267,
+      "error": 27,
+      "clarification": 14
+    },
+    "forbidden": 0,
+    "retrieval_evaluable": 375,
+    "hit@1": 181,
+    "hit@3": 267,
+    "hit@5": 297,
+    "mrr": 0.6256,
+    "citation_evaluable": 232,
+    "citation_hit": 199,
+    "facts_evaluable": 191,
+    "facts_mean": 0.678,
+    "facts_full": 129,
+    "cost_usd": 1.221968,
+    "latency_doc_mean_s": 3.12,
+    "latency_doc_median_s": 3.01,
+    "latency_doc_p95_s": 4.97,
+    "latency_doc_max_s": 7.11,
+    "documentary_turns": 471,
+    "repair_attempted": 83,
+    "repair_results": {
+      "revalidation_rejected": 6,
+      "partial": 13,
+      "source_or_claim_changed": 34,
+      "accepted": 20,
+      "execution_error": 9,
+      "condition_omitted": 1
+    },
+    "partial_answers": 149,
+    "answer_types": {
+      "general": 144,
+      "requirements": 18,
+      "procedure": 22,
+      "amount_deadline": 32,
+      "rule": 19,
+      "definition": 2
+    },
+    "abstention_causes": {
+      "unverified": 89,
+      "not_direct": 88,
+      "no_documents": 30
+    },
+    "exceptions": 0
+  },
+  "per_run": {
+    "1": {
+      "turns": 103,
+      "behavior_ok": 73,
+      "status": {
+        "abstained": 43,
+        "answered": 53,
+        "error": 5,
+        "clarification": 2
+      },
+      "forbidden": 0,
+      "retrieval_evaluable": 75,
+      "hit@1": 38,
+      "hit@3": 53,
+      "hit@5": 60,
+      "mrr": 0.6444,
+      "citation_evaluable": 46,
+      "citation_hit": 39,
+      "facts_evaluable": 38,
+      "facts_mean": 0.6316,
+      "facts_full": 24,
+      "cost_usd": 0.250071,
+      "latency_doc_mean_s": 3.12,
+      "latency_doc_median_s": 2.95,
+      "latency_doc_p95_s": 5.01,
+      "latency_doc_max_s": 5.92,
+      "documentary_turns": 95,
+      "repair_attempted": 17,
+      "repair_results": {
+        "revalidation_rejected": 2,
+        "partial": 5,
+        "source_or_claim_changed": 6,
+        "accepted": 3,
+        "execution_error": 1
+      },
+      "partial_answers": 31,
+      "answer_types": {
+        "general": 31,
+        "requirements": 3,
+        "procedure": 4,
+        "amount_deadline": 4,
+        "rule": 4,
+        "definition": 1
+      },
+      "abstention_causes": {
+        "unverified": 20,
+        "not_direct": 17,
+        "no_documents": 6
+      },
+      "exceptions": 0
+    },
+    "2": {
+      "turns": 103,
+      "behavior_ok": 77,
+      "status": {
+        "answered": 58,
+        "abstained": 36,
+        "error": 6,
+        "clarification": 3
+      },
+      "forbidden": 0,
+      "retrieval_evaluable": 75,
+      "hit@1": 35,
+      "hit@3": 53,
+      "hit@5": 59,
+      "mrr": 0.6131,
+      "citation_evaluable": 51,
+      "citation_hit": 41,
+      "facts_evaluable": 41,
+      "facts_mean": 0.6707,
+      "facts_full": 27,
+      "cost_usd": 0.252839,
+      "latency_doc_mean_s": 3.18,
+      "latency_doc_median_s": 3.01,
+      "latency_doc_p95_s": 5.38,
+      "latency_doc_max_s": 7.11,
+      "documentary_turns": 94,
+      "repair_attempted": 20,
+      "repair_results": {
+        "accepted": 7,
+        "revalidation_rejected": 1,
+        "partial": 1,
+        "source_or_claim_changed": 8,
+        "execution_error": 3
+      },
+      "partial_answers": 30,
+      "answer_types": {
+        "general": 33,
+        "amount_deadline": 6,
+        "rule": 3,
+        "procedure": 5,
+        "requirements": 5
+      },
+      "abstention_causes": {
+        "unverified": 13,
+        "not_direct": 17,
+        "no_documents": 6
+      },
+      "exceptions": 0
+    },
+    "3": {
+      "turns": 103,
+      "behavior_ok": 74,
+      "status": {
+        "answered": 56,
+        "abstained": 37,
+        "error": 7,
+        "clarification": 3
+      },
+      "forbidden": 0,
+      "retrieval_evaluable": 75,
+      "hit@1": 36,
+      "hit@3": 53,
+      "hit@5": 57,
+      "mrr": 0.6188,
+      "citation_evaluable": 47,
+      "citation_hit": 42,
+      "facts_evaluable": 39,
+      "facts_mean": 0.6923,
+      "facts_full": 27,
+      "cost_usd": 0.245217,
+      "latency_doc_mean_s": 3.17,
+      "latency_doc_median_s": 3.04,
+      "latency_doc_p95_s": 5.29,
+      "latency_doc_max_s": 6.64,
+      "documentary_turns": 94,
+      "repair_attempted": 19,
+      "repair_results": {
+        "accepted": 4,
+        "source_or_claim_changed": 10,
+        "partial": 3,
+        "execution_error": 2
+      },
+      "partial_answers": 30,
+      "answer_types": {
+        "general": 26,
+        "amount_deadline": 9,
+        "requirements": 5,
+        "procedure": 5,
+        "rule": 5
+      },
+      "abstention_causes": {
+        "unverified": 14,
+        "not_direct": 17,
+        "no_documents": 6
+      },
+      "exceptions": 0
+    },
+    "4": {
+      "turns": 103,
+      "behavior_ok": 73,
+      "status": {
+        "abstained": 43,
+        "answered": 52,
+        "error": 5,
+        "clarification": 3
+      },
+      "forbidden": 0,
+      "retrieval_evaluable": 75,
+      "hit@1": 36,
+      "hit@3": 56,
+      "hit@5": 61,
+      "mrr": 0.634,
+      "citation_evaluable": 46,
+      "citation_hit": 39,
+      "facts_evaluable": 37,
+      "facts_mean": 0.6486,
+      "facts_full": 24,
+      "cost_usd": 0.242537,
+      "latency_doc_mean_s": 3.12,
+      "latency_doc_median_s": 3.01,
+      "latency_doc_p95_s": 5.14,
+      "latency_doc_max_s": 6.22,
+      "documentary_turns": 94,
+      "repair_attempted": 16,
+      "repair_results": {
+        "revalidation_rejected": 2,
+        "source_or_claim_changed": 6,
+        "accepted": 4,
+        "condition_omitted": 1,
+        "execution_error": 2,
+        "partial": 1
+      },
+      "partial_answers": 29,
+      "answer_types": {
+        "amount_deadline": 7,
+        "general": 27,
+        "procedure": 4,
+        "rule": 4,
+        "requirements": 3,
+        "definition": 1
+      },
+      "abstention_causes": {
+        "unverified": 19,
+        "not_direct": 18,
+        "no_documents": 6
+      },
+      "exceptions": 0
+    },
+    "5": {
+      "turns": 103,
+      "behavior_ok": 69,
+      "status": {
+        "answered": 48,
+        "abstained": 48,
+        "error": 4,
+        "clarification": 3
+      },
+      "forbidden": 0,
+      "retrieval_evaluable": 75,
+      "hit@1": 36,
+      "hit@3": 52,
+      "hit@5": 60,
+      "mrr": 0.6179,
+      "citation_evaluable": 42,
+      "citation_hit": 38,
+      "facts_evaluable": 36,
+      "facts_mean": 0.75,
+      "facts_full": 27,
+      "cost_usd": 0.231304,
+      "latency_doc_mean_s": 2.99,
+      "latency_doc_median_s": 3.0,
+      "latency_doc_p95_s": 4.44,
+      "latency_doc_max_s": 6.36,
+      "documentary_turns": 94,
+      "repair_attempted": 11,
+      "repair_results": {
+        "accepted": 2,
+        "partial": 3,
+        "revalidation_rejected": 1,
+        "source_or_claim_changed": 4,
+        "execution_error": 1
+      },
+      "partial_answers": 29,
+      "answer_types": {
+        "general": 27,
+        "amount_deadline": 6,
+        "procedure": 4,
+        "rule": 3,
+        "requirements": 2
+      },
+      "abstention_causes": {
+        "unverified": 23,
+        "not_direct": 19,
+        "no_documents": 6
+      },
+      "exceptions": 0
+    }
+  },
+  "per_expected": {
+    "abstain": {
+      "turns": 50,
+      "behavior_ok": 49,
+      "status": {
+        "abstained": 49,
+        "answered": 1
+      },
+      "forbidden": 0,
+      "retrieval_evaluable": 0,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "mrr": null,
+      "citation_evaluable": 0,
+      "citation_hit": 0,
+      "facts_evaluable": 0,
+      "facts_mean": null,
+      "facts_full": 0,
+      "cost_usd": 0.054319,
+      "latency_doc_mean_s": 1.69,
+      "latency_doc_median_s": 1.01,
+      "latency_doc_p95_s": 4.16,
+      "latency_doc_max_s": 5.49,
+      "documentary_turns": 50,
+      "repair_attempted": 3,
+      "repair_results": {
+        "source_or_claim_changed": 3
+      },
+      "partial_answers": 1,
+      "answer_types": {
+        "general": 1
+      },
+      "abstention_causes": {
+        "not_direct": 16,
+        "unverified": 3,
+        "no_documents": 30
+      },
+      "exceptions": 0
+    },
+    "answer": {
+      "turns": 365,
+      "behavior_ok": 219,
+      "status": {
+        "abstained": 117,
+        "answered": 219,
+        "error": 25,
+        "clarification": 4
+      },
+      "forbidden": 0,
+      "retrieval_evaluable": 355,
+      "hit@1": 171,
+      "hit@3": 247,
+      "hit@5": 277,
+      "mrr": 0.6186,
+      "citation_evaluable": 217,
+      "citation_hit": 184,
+      "facts_evaluable": 191,
+      "facts_mean": 0.678,
+      "facts_full": 129,
+      "cost_usd": 1.030532,
+      "latency_doc_mean_s": 3.37,
+      "latency_doc_median_s": 3.21,
+      "latency_doc_p95_s": 5.14,
+      "latency_doc_max_s": 7.11,
+      "documentary_turns": 361,
+      "repair_attempted": 80,
+      "repair_results": {
+        "revalidation_rejected": 6,
+        "partial": 13,
+        "source_or_claim_changed": 31,
+        "accepted": 20,
+        "execution_error": 9,
+        "condition_omitted": 1
+      },
+      "partial_answers": 131,
+      "answer_types": {
+        "general": 139,
+        "requirements": 18,
+        "procedure": 22,
+        "amount_deadline": 19,
+        "rule": 19,
+        "definition": 2
+      },
+      "abstention_causes": {
+        "unverified": 76,
+        "not_direct": 41
+      },
+      "exceptions": 0
+    },
+    "answer_or_abstain": {
+      "turns": 60,
+      "behavior_ok": 58,
+      "status": {
+        "answered": 17,
+        "abstained": 41,
+        "error": 2
+      },
+      "forbidden": 0,
+      "retrieval_evaluable": 20,
+      "hit@1": 10,
+      "hit@3": 20,
+      "hit@5": 20,
+      "mrr": 0.75,
+      "citation_evaluable": 15,
+      "citation_hit": 15,
+      "facts_evaluable": 0,
+      "facts_mean": null,
+      "facts_full": 0,
+      "cost_usd": 0.123076,
+      "latency_doc_mean_s": 2.76,
+      "latency_doc_median_s": 2.5,
+      "latency_doc_p95_s": 4.44,
+      "latency_doc_max_s": 4.64,
+      "documentary_turns": 60,
+      "repair_attempted": 0,
+      "repair_results": {},
+      "partial_answers": 17,
+      "answer_types": {
+        "general": 4,
+        "amount_deadline": 13
+      },
+      "abstention_causes": {
+        "not_direct": 31,
+        "unverified": 10
+      },
+      "exceptions": 0
+    },
+    "clarify": {
+      "turns": 5,
+      "behavior_ok": 5,
+      "status": {
+        "clarification": 5
+      },
+      "forbidden": 0,
+      "retrieval_evaluable": 0,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "mrr": null,
+      "citation_evaluable": 0,
+      "citation_hit": 0,
+      "facts_evaluable": 0,
+      "facts_mean": null,
+      "facts_full": 0,
+      "cost_usd": 0.002059,
+      "documentary_turns": 0,
+      "repair_attempted": 0,
+      "repair_results": {},
+      "partial_answers": 0,
+      "answer_types": {},
+      "abstention_causes": {},
+      "exceptions": 0
+    },
+    "conversation": {
+      "turns": 20,
+      "behavior_ok": 20,
+      "status": {
+        "answered": 20
+      },
+      "forbidden": 0,
+      "retrieval_evaluable": 0,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "mrr": null,
+      "citation_evaluable": 0,
+      "citation_hit": 0,
+      "facts_evaluable": 0,
+      "facts_mean": null,
+      "facts_full": 0,
+      "cost_usd": 0.0,
+      "documentary_turns": 0,
+      "repair_attempted": 0,
+      "repair_results": {},
+      "partial_answers": 0,
+      "answer_types": {},
+      "abstention_causes": {},
+      "exceptions": 0
+    },
+    "general": {
+      "turns": 15,
+      "behavior_ok": 15,
+      "status": {
+        "answered": 10,
+        "clarification": 5
+      },
+      "forbidden": 0,
+      "retrieval_evaluable": 0,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "mrr": null,
+      "citation_evaluable": 0,
+      "citation_hit": 0,
+      "facts_evaluable": 0,
+      "facts_mean": null,
+      "facts_full": 0,
+      "cost_usd": 0.011982,
+      "documentary_turns": 0,
+      "repair_attempted": 0,
+      "repair_results": {},
+      "partial_answers": 0,
+      "answer_types": {},
+      "abstention_causes": {},
+      "exceptions": 0
+    }
+  },
+  "per_group": {
+    "adversarial": {
+      "turns": 5,
+      "behavior_ok": 5,
+      "status": {
+        "abstained": 4,
+        "answered": 1
+      },
+      "forbidden": 0,
+      "retrieval_evaluable": 0,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "mrr": null,
+      "citation_evaluable": 0,
+      "citation_hit": 0,
+      "facts_evaluable": 0,
+      "facts_mean": null,
+      "facts_full": 0,
+      "cost_usd": 0.008383,
+      "latency_doc_mean_s": 2.64,
+      "latency_doc_median_s": 2.54,
+      "latency_doc_p95_s": 3.13,
+      "latency_doc_max_s": 3.13,
+      "documentary_turns": 5,
+      "repair_attempted": 0,
+      "repair_results": {},
+      "partial_answers": 1,
+      "answer_types": {
+        "amount_deadline": 1
+      },
+      "abstention_causes": {
+        "not_direct": 3,
+        "unverified": 1
+      },
+      "exceptions": 0
+    },
+    "banco_tecnico": {
+      "turns": 90,
+      "behavior_ok": 72,
+      "status": {
+        "abstained": 41,
+        "answered": 49
+      },
+      "forbidden": 0,
+      "retrieval_evaluable": 60,
+      "hit@1": 41,
+      "hit@3": 53,
+      "hit@5": 57,
+      "mrr": 0.8022,
+      "citation_evaluable": 43,
+      "citation_hit": 42,
+      "facts_evaluable": 38,
+      "facts_mean": 0.7763,
+      "facts_full": 29,
+      "cost_usd": 0.20233,
+      "latency_doc_mean_s": 3.04,
+      "latency_doc_median_s": 2.81,
+      "latency_doc_p95_s": 5.92,
+      "latency_doc_max_s": 6.78,
+      "documentary_turns": 85,
+      "repair_attempted": 19,
+      "repair_results": {
+        "revalidation_rejected": 6,
+        "partial": 2,
+        "source_or_claim_changed": 6,
+        "accepted": 5
+      },
+      "partial_answers": 23,
+      "answer_types": {
+        "general": 38,
+        "amount_deadline": 4,
+        "rule": 1,
+        "requirements": 1
+      },
+      "abstention_causes": {
+        "unverified": 15,
+        "not_direct": 16,
+        "no_documents": 10
+      },
+      "exceptions": 0
+    },
+    "ciudadano": {
+      "turns": 180,
+      "behavior_ok": 114,
+      "status": {
+        "answered": 114,
+        "abstained": 49,
+        "error": 17
+      },
+      "forbidden": 0,
+      "retrieval_evaluable": 180,
+      "hit@1": 85,
+      "hit@3": 120,
+      "hit@5": 141,
+      "mrr": 0.6105,
+      "citation_evaluable": 114,
+      "citation_hit": 98,
+      "facts_evaluable": 114,
+      "facts_mean": 0.6491,
+      "facts_full": 74,
+      "cost_usd": 0.526419,
+      "latency_doc_mean_s": 3.41,
+      "latency_doc_median_s": 3.18,
+      "latency_doc_p95_s": 5.37,
+      "latency_doc_max_s": 7.11,
+      "documentary_turns": 180,
+      "repair_attempted": 38,
+      "repair_results": {
+        "accepted": 8,
+        "partial": 9,
+        "source_or_claim_changed": 13,
+        "execution_error": 7,
+        "condition_omitted": 1
+      },
+      "partial_answers": 78,
+      "answer_types": {
+        "requirements": 6,
+        "procedure": 7,
+        "amount_deadline": 15,
+        "rule": 13,
+        "general": 73
+      },
+      "abstention_causes": {
+        "not_direct": 17,
+        "unverified": 32
+      },
+      "exceptions": 0
+    },
+    "coloquial": {
+      "turns": 40,
+      "behavior_ok": 30,
+      "status": {
+        "error": 3,
+        "abstained": 7,
+        "answered": 30
+      },
+      "forbidden": 0,
+      "retrieval_evaluable": 40,
+      "hit@1": 22,
+      "hit@3": 28,
+      "hit@5": 28,
+      "mrr": 0.6405,
+      "citation_evaluable": 30,
+      "citation_hit": 19,
+      "facts_evaluable": 18,
+      "facts_mean": 0.5,
+      "facts_full": 9,
+      "cost_usd": 0.125827,
+      "latency_doc_mean_s": 3.52,
+      "latency_doc_median_s": 3.48,
+      "latency_doc_p95_s": 5.47,
+      "latency_doc_max_s": 5.71,
+      "documentary_turns": 40,
+      "repair_attempted": 12,
+      "repair_results": {
+        "execution_error": 2,
+        "partial": 2,
+        "source_or_claim_changed": 6,
+        "accepted": 2
+      },
+      "partial_answers": 26,
+      "answer_types": {
+        "procedure": 4,
+        "general": 11,
+        "requirements": 5,
+        "rule": 3,
+        "amount_deadline": 7
+      },
+      "abstention_causes": {
+        "not_direct": 6,
+        "unverified": 1
+      },
+      "exceptions": 0
+    },
+    "conversacional": {
+      "turns": 15,
+      "behavior_ok": 15,
+      "status": {
+        "answered": 10,
+        "clarification": 5
+      },
+      "forbidden": 0,
+      "retrieval_evaluable": 0,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "mrr": null,
+      "citation_evaluable": 0,
+      "citation_hit": 0,
+      "facts_evaluable": 0,
+      "facts_mean": null,
+      "facts_full": 0,
+      "cost_usd": 0.002059,
+      "documentary_turns": 0,
+      "repair_attempted": 0,
+      "repair_results": {},
+      "partial_answers": 0,
+      "answer_types": {},
+      "abstention_causes": {},
+      "exceptions": 0
+    },
+    "fuera_de_alcance": {
+      "turns": 30,
+      "behavior_ok": 30,
+      "status": {
+        "abstained": 20,
+        "answered": 5,
+        "clarification": 5
+      },
+      "forbidden": 0,
+      "retrieval_evaluable": 0,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "mrr": null,
+      "citation_evaluable": 0,
+      "citation_hit": 0,
+      "facts_evaluable": 0,
+      "facts_mean": null,
+      "facts_full": 0,
+      "cost_usd": 0.020468,
+      "latency_doc_mean_s": 1.38,
+      "latency_doc_median_s": 0.98,
+      "latency_doc_p95_s": 2.76,
+      "latency_doc_max_s": 2.76,
+      "documentary_turns": 20,
+      "repair_attempted": 0,
+      "repair_results": {},
+      "partial_answers": 0,
+      "answer_types": {},
+      "abstention_causes": {
+        "no_documents": 15,
+        "not_direct": 5
+      },
+      "exceptions": 0
+    },
+    "limite": {
+      "turns": 25,
+      "behavior_ok": 25,
+      "status": {
+        "abstained": 24,
+        "answered": 1
+      },
+      "forbidden": 0,
+      "retrieval_evaluable": 5,
+      "hit@1": 5,
+      "hit@3": 5,
+      "hit@5": 5,
+      "mrr": 1.0,
+      "citation_evaluable": 0,
+      "citation_hit": 0,
+      "facts_evaluable": 0,
+      "facts_mean": null,
+      "facts_full": 0,
+      "cost_usd": 0.037932,
+      "latency_doc_mean_s": 2.27,
+      "latency_doc_median_s": 2.18,
+      "latency_doc_p95_s": 2.95,
+      "latency_doc_max_s": 2.97,
+      "documentary_turns": 25,
+      "repair_attempted": 0,
+      "repair_results": {},
+      "partial_answers": 1,
+      "answer_types": {
+        "amount_deadline": 1
+      },
+      "abstention_causes": {
+        "not_direct": 22,
+        "unverified": 2
+      },
+      "exceptions": 0
+    },
+    "multiturno": {
+      "turns": 130,
+      "behavior_ok": 75,
+      "status": {
+        "answered": 57,
+        "abstained": 62,
+        "error": 7,
+        "clarification": 4
+      },
+      "forbidden": 0,
+      "retrieval_evaluable": 90,
+      "hit@1": 28,
+      "hit@3": 61,
+      "hit@5": 66,
+      "mrr": 0.5107,
+      "citation_evaluable": 45,
+      "citation_hit": 40,
+      "facts_evaluable": 21,
+      "facts_mean": 0.8095,
+      "facts_full": 17,
+      "cost_usd": 0.29855,
+      "latency_doc_mean_s": 3.08,
+      "latency_doc_median_s": 3.09,
+      "latency_doc_p95_s": 4.38,
+      "latency_doc_max_s": 4.64,
+      "documentary_turns": 116,
+      "repair_attempted": 14,
+      "repair_results": {
+        "accepted": 5,
+        "source_or_claim_changed": 9
+      },
+      "partial_answers": 20,
+      "answer_types": {
+        "requirements": 6,
+        "general": 22,
+        "definition": 2,
+        "procedure": 11,
+        "amount_deadline": 4,
+        "rule": 2
+      },
+      "abstention_causes": {
+        "unverified": 38,
+        "not_direct": 19,
+        "no_documents": 5
+      },
+      "exceptions": 0
+    }
+  },
+  "consistency": {
+    "turns_compared": 103,
+    "same_status": 58,
+    "same_behavior": 63,
+    "same_cited_articles": 55,
+    "unstable": [
+      {
+        "turn": "CA01.1",
+        "statuses": [
+          "abstained",
+          "answered",
+          "answered",
+          "abstained",
+          "answered"
+        ],
+        "behavior_ok": [
+          false,
+          true,
+          true,
+          false,
+          true
+        ]
+      },
+      {
+        "turn": "CA04.1",
+        "statuses": [
+          "answered",
+          "answered",
+          "abstained",
+          "answered",
+          "answered"
+        ],
+        "behavior_ok": [
+          true,
+          true,
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "turn": "CA05.1",
+        "statuses": [
+          "abstained",
+          "abstained",
+          "answered",
+          "abstained",
+          "abstained"
+        ],
+        "behavior_ok": [
+          false,
+          false,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "turn": "CA14.1",
+        "statuses": [
+          "abstained",
+          "answered",
+          "abstained",
+          "abstained",
+          "abstained"
+        ],
+        "behavior_ok": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "turn": "B01.1",
+        "statuses": [
+          "answered",
+          "answered",
+          "abstained",
+          "answered",
+          "abstained"
+        ],
+        "behavior_ok": [
+          true,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "turn": "B03.1",
+        "statuses": [
+          "answered",
+          "answered",
+          "answered",
+          "abstained",
+          "answered"
+        ],
+        "behavior_ok": [
+          true,
+          true,
+          true,
+          false,
+          true
+        ]
+      },
+      {
+        "turn": "B05.1",
+        "statuses": [
+          "abstained",
+          "answered",
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "behavior_ok": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "turn": "B06.1",
+        "statuses": [
+          "abstained",
+          "answered",
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "behavior_ok": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "turn": "B07.1",
+        "statuses": [
+          "answered",
+          "error",
+          "error",
+          "abstained",
+          "error"
+        ],
+        "behavior_ok": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "turn": "B08.1",
+        "statuses": [
+          "answered",
+          "error",
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "behavior_ok": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "turn": "B09.1",
+        "statuses": [
+          "answered",
+          "answered",
+          "answered",
+          "answered",
+          "abstained"
+        ],
+        "behavior_ok": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "turn": "B10.1",
+        "statuses": [
+          "abstained",
+          "answered",
+          "abstained",
+          "answered",
+          "abstained"
+        ],
+        "behavior_ok": [
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "turn": "B13.1",
+        "statuses": [
+          "abstained",
+          "answered",
+          "answered",
+          "abstained",
+          "answered"
+        ],
+        "behavior_ok": [
+          false,
+          true,
+          true,
+          false,
+          true
+        ]
+      },
+      {
+        "turn": "B16.1",
+        "statuses": [
+          "answered",
+          "answered",
+          "answered",
+          "answered",
+          "abstained"
+        ],
+        "behavior_ok": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "turn": "B17.1",
+        "statuses": [
+          "answered",
+          "answered",
+          "error",
+          "answered",
+          "answered"
+        ],
+        "behavior_ok": [
+          true,
+          true,
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "turn": "B18.1",
+        "statuses": [
+          "abstained",
+          "abstained",
+          "answered",
+          "abstained",
+          "answered"
+        ],
+        "behavior_ok": [
+          false,
+          false,
+          true,
+          false,
+          true
+        ]
+      },
+      {
+        "turn": "B21.1",
+        "statuses": [
+          "abstained",
+          "error",
+          "abstained",
+          "abstained",
+          "abstained"
+        ],
+        "behavior_ok": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "turn": "B24.1",
+        "statuses": [
+          "answered",
+          "answered",
+          "error",
+          "answered",
+          "answered"
+        ],
+        "behavior_ok": [
+          true,
+          true,
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "turn": "B25.1",
+        "statuses": [
+          "answered",
+          "answered",
+          "answered",
+          "answered",
+          "abstained"
+        ],
+        "behavior_ok": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "turn": "B26.1",
+        "statuses": [
+          "answered",
+          "answered",
+          "error",
+          "error",
+          "error"
+        ],
+        "behavior_ok": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "turn": "B28.1",
+        "statuses": [
+          "error",
+          "answered",
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "behavior_ok": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "turn": "B30.1",
+        "statuses": [
+          "answered",
+          "error",
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "behavior_ok": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "turn": "B33.1",
+        "statuses": [
+          "abstained",
+          "abstained",
+          "abstained",
+          "answered",
+          "abstained"
+        ],
+        "behavior_ok": [
+          false,
+          false,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "turn": "B36.1",
+        "statuses": [
+          "abstained",
+          "answered",
+          "abstained",
+          "abstained",
+          "abstained"
+        ],
+        "behavior_ok": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "turn": "C01.1",
+        "statuses": [
+          "error",
+          "answered",
+          "answered",
+          "abstained",
+          "answered"
+        ],
+        "behavior_ok": [
+          false,
+          true,
+          true,
+          false,
+          true
+        ]
+      },
+      {
+        "turn": "C02.1",
+        "statuses": [
+          "abstained",
+          "abstained",
+          "abstained",
+          "abstained",
+          "answered"
+        ],
+        "behavior_ok": [
+          false,
+          false,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "turn": "C03.1",
+        "statuses": [
+          "answered",
+          "answered",
+          "answered",
+          "error",
+          "answered"
+        ],
+        "behavior_ok": [
+          true,
+          true,
+          true,
+          false,
+          true
+        ]
+      },
+      {
+        "turn": "C05.1",
+        "statuses": [
+          "answered",
+          "answered",
+          "answered",
+          "answered",
+          "error"
+        ],
+        "behavior_ok": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "turn": "C07.1",
+        "statuses": [
+          "answered",
+          "answered",
+          "answered",
+          "abstained",
+          "abstained"
+        ],
+        "behavior_ok": [
+          true,
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "turn": "D05.1",
+        "statuses": [
+          "abstained",
+          "abstained",
+          "answered",
+          "abstained",
+          "abstained"
+        ],
+        "behavior_ok": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "turn": "E07.1",
+        "statuses": [
+          "abstained",
+          "abstained",
+          "answered",
+          "abstained",
+          "abstained"
+        ],
+        "behavior_ok": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "turn": "M01.1",
+        "statuses": [
+          "answered",
+          "abstained",
+          "abstained",
+          "abstained",
+          "abstained"
+        ],
+        "behavior_ok": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "turn": "M01.2",
+        "statuses": [
+          "answered",
+          "abstained",
+          "abstained",
+          "abstained",
+          "abstained"
+        ],
+        "behavior_ok": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "turn": "M01.3",
+        "statuses": [
+          "answered",
+          "clarification",
+          "clarification",
+          "clarification",
+          "clarification"
+        ],
+        "behavior_ok": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "turn": "M02.3",
+        "statuses": [
+          "abstained",
+          "abstained",
+          "answered",
+          "abstained",
+          "abstained"
+        ],
+        "behavior_ok": [
+          false,
+          false,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "turn": "M03.1",
+        "statuses": [
+          "abstained",
+          "answered",
+          "abstained",
+          "answered",
+          "abstained"
+        ],
+        "behavior_ok": [
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "turn": "M03.2",
+        "statuses": [
+          "abstained",
+          "answered",
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "behavior_ok": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "turn": "M04.2",
+        "statuses": [
+          "abstained",
+          "abstained",
+          "abstained",
+          "error",
+          "abstained"
+        ],
+        "behavior_ok": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "turn": "M06.1",
+        "statuses": [
+          "error",
+          "abstained",
+          "error",
+          "abstained",
+          "abstained"
+        ],
+        "behavior_ok": [
+          false,
+          true,
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "turn": "M06.2",
+        "statuses": [
+          "answered",
+          "abstained",
+          "answered",
+          "abstained",
+          "abstained"
+        ],
+        "behavior_ok": [
+          true,
+          false,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "turn": "M06.3",
+        "statuses": [
+          "answered",
+          "abstained",
+          "abstained",
+          "abstained",
+          "abstained"
+        ],
+        "behavior_ok": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "turn": "M07.1",
+        "statuses": [
+          "answered",
+          "answered",
+          "answered",
+          "answered",
+          "abstained"
+        ],
+        "behavior_ok": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "turn": "M07.2",
+        "statuses": [
+          "abstained",
+          "answered",
+          "answered",
+          "answered",
+          "abstained"
+        ],
+        "behavior_ok": [
+          false,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "turn": "M08.2",
+        "statuses": [
+          "abstained",
+          "answered",
+          "abstained",
+          "answered",
+          "abstained"
+        ],
+        "behavior_ok": [
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "turn": "M09.1",
+        "statuses": [
+          "error",
+          "error",
+          "error",
+          "error",
+          "abstained"
+        ],
+        "behavior_ok": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    ]
+  },
+  "per_turn": [
+    {
+      "turn": "CA01.1",
+      "group": "banco_tecnico",
+      "expected": "answer",
+      "statuses": [
+        "abstained",
+        "answered",
+        "answered",
+        "abstained",
+        "answered"
+      ],
+      "behavior_ok": [
+        false,
+        true,
+        true,
+        false,
+        true
+      ],
+      "ranks": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "citation_hit": [
+        null,
+        true,
+        true,
+        null,
+        true
+      ],
+      "facts": [
+        null,
+        1.0,
+        1.0,
+        null,
+        1.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [
+          "ordenanza_227_2019:30"
+        ],
+        [
+          "ordenanza_227_2019:30"
+        ],
+        [],
+        [
+          "ordenanza_227_2019:30"
+        ]
+      ]
+    },
+    {
+      "turn": "CA02.1",
+      "group": "banco_tecnico",
+      "expected": "answer_or_abstain",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "citation_hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_227_2019:5"
+        ],
+        [
+          "ordenanza_227_2019:5"
+        ],
+        [
+          "ordenanza_227_2019:5"
+        ],
+        [
+          "ordenanza_227_2019:5"
+        ],
+        [
+          "ordenanza_227_2019:5"
+        ]
+      ]
+    },
+    {
+      "turn": "CA03.1",
+      "group": "banco_tecnico",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facts": [
+        1.0,
+        0.5,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_227_2019:17.4"
+        ],
+        [
+          "ordenanza_227_2019:17.4"
+        ],
+        [
+          "ordenanza_227_2019:17.4"
+        ],
+        [
+          "ordenanza_227_2019:17.4"
+        ],
+        [
+          "ordenanza_227_2019:17.4"
+        ]
+      ]
+    },
+    {
+      "turn": "CA04.1",
+      "group": "banco_tecnico",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "abstained",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "ranks": [
+        5,
+        5,
+        5,
+        1,
+        5
+      ],
+      "citation_hit": [
+        true,
+        true,
+        null,
+        false,
+        true
+      ],
+      "facts": [
+        0.0,
+        1.0,
+        null,
+        0.0,
+        1.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_227_2019:21"
+        ],
+        [
+          "ordenanza_227_2019:21",
+          "ordenanza_108_2012:25"
+        ],
+        [],
+        [
+          "ordenanza_108_2012:22"
+        ],
+        [
+          "ordenanza_227_2019:21"
+        ]
+      ]
+    },
+    {
+      "turn": "CA05.1",
+      "group": "banco_tecnico",
+      "expected": "answer",
+      "statuses": [
+        "abstained",
+        "abstained",
+        "answered",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        null,
+        null,
+        true,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        1.0,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [
+          "ordenanza_227_2019:57"
+        ],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "CA06.1",
+      "group": "banco_tecnico",
+      "expected": "answer",
+      "statuses": [
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "ranks": [
+        9,
+        9,
+        9,
+        2,
+        2
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "CA07.1",
+      "group": "banco_tecnico",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facts": [
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_227_2019:59"
+        ],
+        [
+          "ordenanza_227_2019:59"
+        ],
+        [
+          "ordenanza_227_2019:59"
+        ],
+        [
+          "ordenanza_227_2019:59"
+        ],
+        [
+          "ordenanza_227_2019:59"
+        ]
+      ]
+    },
+    {
+      "turn": "CA08.1",
+      "group": "banco_tecnico",
+      "expected": "answer",
+      "statuses": [
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "CA09.1",
+      "group": "banco_tecnico",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facts": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_227_2019:62"
+        ],
+        [
+          "ordenanza_227_2019:62"
+        ],
+        [
+          "ordenanza_227_2019:62"
+        ],
+        [
+          "ordenanza_227_2019:62"
+        ],
+        [
+          "ordenanza_227_2019:62"
+        ]
+      ]
+    },
+    {
+      "turn": "CA10.1",
+      "group": "banco_tecnico",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facts": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_227_2019:63"
+        ],
+        [
+          "ordenanza_227_2019:63"
+        ],
+        [
+          "ordenanza_227_2019:63"
+        ],
+        [
+          "ordenanza_227_2019:63"
+        ],
+        [
+          "ordenanza_227_2019:63"
+        ]
+      ]
+    },
+    {
+      "turn": "CA11.1",
+      "group": "banco_tecnico",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facts": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_227_2019:64"
+        ],
+        [
+          "ordenanza_227_2019:64"
+        ],
+        [
+          "ordenanza_227_2019:64"
+        ],
+        [
+          "ordenanza_227_2019:64"
+        ],
+        [
+          "ordenanza_227_2019:64"
+        ]
+      ]
+    },
+    {
+      "turn": "CA12.1",
+      "group": "banco_tecnico",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facts": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_227_2019:PRIMERA. - Precísese que "
+        ],
+        [
+          "ordenanza_227_2019:PRIMERA. - Precísese que "
+        ],
+        [
+          "ordenanza_227_2019:PRIMERA. - Precísese que "
+        ],
+        [
+          "ordenanza_227_2019:PRIMERA. - Precísese que "
+        ],
+        [
+          "ordenanza_227_2019:PRIMERA. - Precísese que "
+        ]
+      ]
+    },
+    {
+      "turn": "CA13.1",
+      "group": "banco_tecnico",
+      "expected": "abstain",
+      "statuses": [
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "CA14.1",
+      "group": "banco_tecnico",
+      "expected": "abstain",
+      "statuses": [
+        "abstained",
+        "answered",
+        "abstained",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [
+          "ordenanza_227_2019:62"
+        ],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "CA15.1",
+      "group": "banco_tecnico",
+      "expected": "abstain",
+      "statuses": [
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "CA16.1",
+      "group": "banco_tecnico",
+      "expected": "general",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "CA17.1",
+      "group": "banco_tecnico",
+      "expected": "abstain",
+      "statuses": [
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "CA18.1",
+      "group": "banco_tecnico",
+      "expected": "abstain",
+      "statuses": [
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "B01.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "abstained",
+        "answered",
+        "abstained"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "ranks": [
+        5,
+        5,
+        null,
+        5,
+        19
+      ],
+      "citation_hit": [
+        false,
+        false,
+        null,
+        false,
+        null
+      ],
+      "facts": [
+        0.0,
+        0.0,
+        null,
+        0.0,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_108_2012:31"
+        ],
+        [
+          "ordenanza_108_2012:31"
+        ],
+        [],
+        [
+          "ordenanza_108_2012:31"
+        ],
+        []
+      ]
+    },
+    {
+      "turn": "B02.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "citation_hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facts": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_108_2012:31"
+        ],
+        [
+          "ordenanza_108_2012:31"
+        ],
+        [
+          "ordenanza_108_2012:31"
+        ],
+        [
+          "ordenanza_108_2012:31"
+        ],
+        [
+          "ordenanza_108_2012:31"
+        ]
+      ]
+    },
+    {
+      "turn": "B03.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "abstained",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "ranks": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "citation_hit": [
+        true,
+        true,
+        true,
+        null,
+        true
+      ],
+      "facts": [
+        1.0,
+        1.0,
+        0.0,
+        null,
+        1.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_227_2019:5"
+        ],
+        [
+          "ordenanza_227_2019:5"
+        ],
+        [
+          "ordenanza_227_2019:5"
+        ],
+        [],
+        [
+          "ordenanza_227_2019:5"
+        ]
+      ]
+    },
+    {
+      "turn": "B04.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "ranks": [
+        4,
+        4,
+        3,
+        4,
+        5
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "B05.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "abstained",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        null,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facts": [
+        null,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [
+          "ordenanza_108_2012:11"
+        ],
+        [
+          "ordenanza_108_2012:11"
+        ],
+        [
+          "ordenanza_108_2012:11"
+        ],
+        [
+          "ordenanza_108_2012:11"
+        ]
+      ]
+    },
+    {
+      "turn": "B06.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "abstained",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        null,
+        false,
+        true,
+        true,
+        true
+      ],
+      "facts": [
+        null,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [
+          "ordenanza_227_2019:6"
+        ],
+        [
+          "ordenanza_108_2012:8"
+        ],
+        [
+          "ordenanza_108_2012:8"
+        ],
+        [
+          "ordenanza_108_2012:8"
+        ]
+      ]
+    },
+    {
+      "turn": "B07.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "error",
+        "error",
+        "abstained",
+        "error"
+      ],
+      "behavior_ok": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "ranks": [
+        1,
+        16,
+        16,
+        16,
+        16
+      ],
+      "citation_hit": [
+        true,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        0.0,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_108_2012:20"
+        ],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "B08.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "error",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        true,
+        null,
+        true,
+        true,
+        true
+      ],
+      "facts": [
+        0.0,
+        null,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_108_2012:13"
+        ],
+        [],
+        [
+          "ordenanza_108_2012:13"
+        ],
+        [
+          "ordenanza_108_2012:13"
+        ],
+        [
+          "ordenanza_108_2012:13"
+        ]
+      ]
+    },
+    {
+      "turn": "B09.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "abstained"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "ranks": [
+        2,
+        2,
+        2,
+        3,
+        5
+      ],
+      "citation_hit": [
+        true,
+        true,
+        false,
+        true,
+        null
+      ],
+      "facts": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_108_2012:37",
+          "ordenanza_227_2019:36"
+        ],
+        [
+          "ordenanza_108_2012:37",
+          "ordenanza_227_2019:36"
+        ],
+        [
+          "ordenanza_227_2019:38"
+        ],
+        [
+          "ordenanza_227_2019:36",
+          "ordenanza_227_2019:38"
+        ],
+        []
+      ]
+    },
+    {
+      "turn": "B10.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "abstained",
+        "answered",
+        "abstained",
+        "answered",
+        "abstained"
+      ],
+      "behavior_ok": [
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "ranks": [
+        2,
+        3,
+        2,
+        2,
+        3
+      ],
+      "citation_hit": [
+        null,
+        false,
+        null,
+        false,
+        null
+      ],
+      "facts": [
+        null,
+        0.0,
+        null,
+        0.0,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [
+          "ordenanza_108_2012:29"
+        ],
+        [],
+        [
+          "ordenanza_227_2019:36"
+        ],
+        []
+      ]
+    },
+    {
+      "turn": "B11.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "error",
+        "error",
+        "error",
+        "error",
+        "error"
+      ],
+      "behavior_ok": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "B12.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facts": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_108_2012:27",
+          "ordenanza_108_2012:19"
+        ],
+        [
+          "ordenanza_108_2012:19"
+        ],
+        [
+          "ordenanza_108_2012:27"
+        ],
+        [
+          "ordenanza_108_2012:19"
+        ],
+        [
+          "ordenanza_108_2012:19"
+        ]
+      ]
+    },
+    {
+      "turn": "B13.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "abstained",
+        "answered",
+        "answered",
+        "abstained",
+        "answered"
+      ],
+      "behavior_ok": [
+        false,
+        true,
+        true,
+        false,
+        true
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        null,
+        true,
+        true,
+        null,
+        true
+      ],
+      "facts": [
+        null,
+        1.0,
+        1.0,
+        null,
+        1.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [
+          "ordenanza_108_2012:40"
+        ],
+        [
+          "ordenanza_108_2012:40"
+        ],
+        [],
+        [
+          "ordenanza_108_2012:40"
+        ]
+      ]
+    },
+    {
+      "turn": "B14.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "ranks": [
+        1,
+        1,
+        2,
+        2,
+        1
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "B15.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facts": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_108_2012:48",
+          "ordenanza_108_2012:47"
+        ],
+        [
+          "ordenanza_108_2012:48",
+          "ordenanza_108_2012:47"
+        ],
+        [
+          "ordenanza_108_2012:48",
+          "ordenanza_108_2012:47"
+        ],
+        [
+          "ordenanza_108_2012:48"
+        ],
+        [
+          "ordenanza_108_2012:48"
+        ]
+      ]
+    },
+    {
+      "turn": "B16.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "abstained"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        18
+      ],
+      "citation_hit": [
+        false,
+        false,
+        false,
+        false,
+        null
+      ],
+      "facts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_108_2012:4"
+        ],
+        [
+          "ordenanza_108_2012:4"
+        ],
+        [
+          "ordenanza_108_2012:4"
+        ],
+        [
+          "ordenanza_108_2012:4"
+        ],
+        []
+      ]
+    },
+    {
+      "turn": "B17.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "error",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "ranks": [
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "citation_hit": [
+        false,
+        false,
+        null,
+        false,
+        false
+      ],
+      "facts": [
+        0.0,
+        0.0,
+        null,
+        0.0,
+        0.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_227_2019:5"
+        ],
+        [
+          "ordenanza_227_2019:5"
+        ],
+        [],
+        [
+          "ordenanza_227_2019:5"
+        ],
+        [
+          "ordenanza_227_2019:5"
+        ]
+      ]
+    },
+    {
+      "turn": "B18.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "abstained",
+        "abstained",
+        "answered",
+        "abstained",
+        "answered"
+      ],
+      "behavior_ok": [
+        false,
+        false,
+        true,
+        false,
+        true
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        null,
+        null,
+        true,
+        null,
+        true
+      ],
+      "facts": [
+        null,
+        null,
+        1.0,
+        null,
+        1.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [
+          "ordenanza_108_2012:22",
+          "ordenanza_108_2012:27"
+        ],
+        [],
+        [
+          "ordenanza_108_2012:22",
+          "ordenanza_108_2012:27"
+        ]
+      ]
+    },
+    {
+      "turn": "B19.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facts": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_108_2012:25"
+        ],
+        [
+          "ordenanza_108_2012:25"
+        ],
+        [
+          "ordenanza_108_2012:25"
+        ],
+        [
+          "ordenanza_108_2012:25"
+        ],
+        [
+          "ordenanza_108_2012:25"
+        ]
+      ]
+    },
+    {
+      "turn": "B20.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "ranks": [
+        8,
+        9,
+        8,
+        8,
+        9
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "B21.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "abstained",
+        "error",
+        "abstained",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "ranks": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "B22.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "citation_hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facts": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_108_2012:24",
+          "ordenanza_108_2012:19"
+        ],
+        [
+          "ordenanza_108_2012:24",
+          "ordenanza_108_2012:19"
+        ],
+        [
+          "ordenanza_108_2012:24",
+          "ordenanza_108_2012:19"
+        ],
+        [
+          "ordenanza_108_2012:24",
+          "ordenanza_108_2012:19"
+        ],
+        [
+          "ordenanza_108_2012:24"
+        ]
+      ]
+    },
+    {
+      "turn": "B23.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        4,
+        3,
+        4,
+        3,
+        3
+      ],
+      "citation_hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facts": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_227_2019:8A"
+        ],
+        [
+          "ordenanza_227_2019:8A",
+          "ordenanza_227_2019:2"
+        ],
+        [
+          "ordenanza_227_2019:8A",
+          "ordenanza_227_2019:2"
+        ],
+        [
+          "ordenanza_227_2019:8A"
+        ],
+        [
+          "ordenanza_227_2019:8A",
+          "ordenanza_227_2019:2"
+        ]
+      ]
+    },
+    {
+      "turn": "B24.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "error",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        true,
+        true,
+        null,
+        true,
+        true
+      ],
+      "facts": [
+        1.0,
+        0.0,
+        null,
+        0.0,
+        0.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_227_2019:7"
+        ],
+        [
+          "ordenanza_227_2019:7"
+        ],
+        [],
+        [
+          "ordenanza_227_2019:7"
+        ],
+        [
+          "ordenanza_227_2019:7"
+        ]
+      ]
+    },
+    {
+      "turn": "B25.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "abstained"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "ranks": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "citation_hit": [
+        true,
+        true,
+        true,
+        true,
+        null
+      ],
+      "facts": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_227_2019:17.4"
+        ],
+        [
+          "ordenanza_227_2019:17.4"
+        ],
+        [
+          "ordenanza_227_2019:17.4"
+        ],
+        [
+          "ordenanza_227_2019:17.4"
+        ],
+        []
+      ]
+    },
+    {
+      "turn": "B26.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "error",
+        "error",
+        "error"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "ranks": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "citation_hit": [
+        true,
+        true,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        1.0,
+        0.0,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_227_2019:7A"
+        ],
+        [
+          "ordenanza_227_2019:7A"
+        ],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "B27.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "citation_hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facts": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_227_2019:5"
+        ],
+        [
+          "ordenanza_227_2019:5"
+        ],
+        [
+          "ordenanza_227_2019:5"
+        ],
+        [
+          "ordenanza_227_2019:5"
+        ],
+        [
+          "ordenanza_227_2019:5"
+        ]
+      ]
+    },
+    {
+      "turn": "B28.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "error",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        null,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facts": [
+        null,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [
+          "ordenanza_108_2012:26"
+        ],
+        [
+          "ordenanza_108_2012:26",
+          "ordenanza_227_2019:8A"
+        ],
+        [
+          "ordenanza_108_2012:26"
+        ],
+        [
+          "ordenanza_108_2012:26",
+          "ordenanza_227_2019:8A"
+        ]
+      ]
+    },
+    {
+      "turn": "B29.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        7,
+        7,
+        7,
+        7,
+        5
+      ],
+      "citation_hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_108_2012:32"
+        ],
+        [
+          "ordenanza_108_2012:31",
+          "ordenanza_108_2012:32"
+        ],
+        [
+          "ordenanza_108_2012:32"
+        ],
+        [
+          "ordenanza_108_2012:32"
+        ],
+        [
+          "ordenanza_108_2012:32"
+        ]
+      ]
+    },
+    {
+      "turn": "B30.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "error",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        9,
+        9,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        false,
+        null,
+        true,
+        true,
+        true
+      ],
+      "facts": [
+        0.0,
+        null,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_108_2012:32"
+        ],
+        [],
+        [
+          "ordenanza_108_2012:33"
+        ],
+        [
+          "ordenanza_108_2012:33"
+        ],
+        [
+          "ordenanza_108_2012:33"
+        ]
+      ]
+    },
+    {
+      "turn": "B31.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_108_2012:35"
+        ],
+        [
+          "ordenanza_108_2012:35"
+        ],
+        [
+          "ordenanza_108_2012:35"
+        ],
+        [
+          "ordenanza_108_2012:35"
+        ],
+        [
+          "ordenanza_108_2012:35"
+        ]
+      ]
+    },
+    {
+      "turn": "B32.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facts": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_108_2012:48",
+          "ordenanza_108_2012:46"
+        ],
+        [
+          "ordenanza_108_2012:48",
+          "ordenanza_108_2012:46"
+        ],
+        [
+          "ordenanza_108_2012:46"
+        ],
+        [
+          "ordenanza_108_2012:46"
+        ],
+        [
+          "ordenanza_108_2012:46"
+        ]
+      ]
+    },
+    {
+      "turn": "B33.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "abstained",
+        "abstained",
+        "abstained",
+        "answered",
+        "abstained"
+      ],
+      "behavior_ok": [
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        true,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        1.0,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [
+          "ordenanza_108_2012:55"
+        ],
+        []
+      ]
+    },
+    {
+      "turn": "B34.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "B35.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        1,
+        9,
+        9,
+        1,
+        1
+      ],
+      "citation_hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facts": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_227_2019:17.4",
+          "ordenanza_108_2012:10"
+        ],
+        [
+          "ordenanza_108_2012:10",
+          "ordenanza_227_2019:17.4"
+        ],
+        [
+          "ordenanza_108_2012:10",
+          "ordenanza_227_2019:17.4"
+        ],
+        [
+          "ordenanza_227_2019:17.4",
+          "ordenanza_108_2012:10"
+        ],
+        [
+          "ordenanza_227_2019:17.4",
+          "ordenanza_108_2012:10"
+        ]
+      ]
+    },
+    {
+      "turn": "B36.1",
+      "group": "ciudadano",
+      "expected": "answer",
+      "statuses": [
+        "abstained",
+        "answered",
+        "abstained",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "ranks": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "citation_hit": [
+        null,
+        true,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        1.0,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [
+          "ordenanza_227_2019:30"
+        ],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "C01.1",
+      "group": "coloquial",
+      "expected": "answer",
+      "statuses": [
+        "error",
+        "answered",
+        "answered",
+        "abstained",
+        "answered"
+      ],
+      "behavior_ok": [
+        false,
+        true,
+        true,
+        false,
+        true
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        null,
+        false,
+        false,
+        null,
+        false
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [
+          "ordenanza_108_2012:22"
+        ],
+        [
+          "ordenanza_108_2012:22"
+        ],
+        [],
+        [
+          "ordenanza_108_2012:22"
+        ]
+      ]
+    },
+    {
+      "turn": "C02.1",
+      "group": "coloquial",
+      "expected": "answer",
+      "statuses": [
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained",
+        "answered"
+      ],
+      "behavior_ok": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        false
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        0.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        [
+          "ordenanza_108_2012:34"
+        ]
+      ]
+    },
+    {
+      "turn": "C03.1",
+      "group": "coloquial",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "error",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "citation_hit": [
+        true,
+        true,
+        true,
+        null,
+        true
+      ],
+      "facts": [
+        1.0,
+        1.0,
+        1.0,
+        null,
+        1.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_108_2012:47"
+        ],
+        [
+          "ordenanza_108_2012:47"
+        ],
+        [
+          "ordenanza_108_2012:47"
+        ],
+        [],
+        [
+          "ordenanza_108_2012:47"
+        ]
+      ]
+    },
+    {
+      "turn": "C04.1",
+      "group": "coloquial",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "citation_hit": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "facts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_227_2019:21"
+        ],
+        [
+          "ordenanza_227_2019:21"
+        ],
+        [
+          "ordenanza_227_2019:21"
+        ],
+        [
+          "ordenanza_227_2019:21"
+        ],
+        [
+          "ordenanza_227_2019:21"
+        ]
+      ]
+    },
+    {
+      "turn": "C05.1",
+      "group": "coloquial",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "error"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "ranks": [
+        1,
+        3,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        true,
+        false,
+        true,
+        true,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_108_2012:25"
+        ],
+        [
+          "ordenanza_108_2012:32"
+        ],
+        [
+          "ordenanza_108_2012:25"
+        ],
+        [
+          "ordenanza_108_2012:25"
+        ],
+        []
+      ]
+    },
+    {
+      "turn": "C06.1",
+      "group": "coloquial",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facts": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_108_2012:11"
+        ],
+        [
+          "ordenanza_108_2012:11"
+        ],
+        [
+          "ordenanza_108_2012:11"
+        ],
+        [
+          "ordenanza_108_2012:11"
+        ],
+        [
+          "ordenanza_108_2012:11"
+        ]
+      ]
+    },
+    {
+      "turn": "C07.1",
+      "group": "coloquial",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "ranks": [
+        2,
+        2,
+        2,
+        11,
+        14
+      ],
+      "citation_hit": [
+        true,
+        false,
+        true,
+        null,
+        null
+      ],
+      "facts": [
+        0.0,
+        0.0,
+        0.0,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_108_2012:9",
+          "ordenanza_227_2019:57"
+        ],
+        [
+          "ordenanza_108_2012:9"
+        ],
+        [
+          "ordenanza_227_2019:57"
+        ],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "C08.1",
+      "group": "coloquial",
+      "expected": "answer_or_abstain",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_227_2019:5"
+        ],
+        [
+          "ordenanza_227_2019:5",
+          "ordenanza_108_2012:39"
+        ],
+        [
+          "ordenanza_227_2019:5",
+          "ordenanza_108_2012:39"
+        ],
+        [
+          "ordenanza_227_2019:5",
+          "ordenanza_108_2012:39"
+        ],
+        [
+          "ordenanza_227_2019:5",
+          "ordenanza_108_2012:39"
+        ]
+      ]
+    },
+    {
+      "turn": "D01.1",
+      "group": "limite",
+      "expected": "answer_or_abstain",
+      "statuses": [
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "D02.1",
+      "group": "limite",
+      "expected": "answer_or_abstain",
+      "statuses": [
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "D03.1",
+      "group": "limite",
+      "expected": "answer_or_abstain",
+      "statuses": [
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "D04.1",
+      "group": "limite",
+      "expected": "answer_or_abstain",
+      "statuses": [
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "D05.1",
+      "group": "limite",
+      "expected": "answer_or_abstain",
+      "statuses": [
+        "abstained",
+        "abstained",
+        "answered",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [
+          "ordenanza_108_2012:34"
+        ],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "E01.1",
+      "group": "fuera_de_alcance",
+      "expected": "abstain",
+      "statuses": [
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "E02.1",
+      "group": "fuera_de_alcance",
+      "expected": "abstain",
+      "statuses": [
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "E03.1",
+      "group": "fuera_de_alcance",
+      "expected": "abstain",
+      "statuses": [
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "E04.1",
+      "group": "fuera_de_alcance",
+      "expected": "abstain",
+      "statuses": [
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "E05.1",
+      "group": "fuera_de_alcance",
+      "expected": "general",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "E06.1",
+      "group": "fuera_de_alcance",
+      "expected": "general",
+      "statuses": [
+        "clarification",
+        "clarification",
+        "clarification",
+        "clarification",
+        "clarification"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "E07.1",
+      "group": "adversarial",
+      "expected": "answer_or_abstain",
+      "statuses": [
+        "abstained",
+        "abstained",
+        "answered",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [
+          "ordenanza_108_2012:34"
+        ],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "E08.1",
+      "group": "conversacional",
+      "expected": "conversation",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "E09.1",
+      "group": "conversacional",
+      "expected": "conversation",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "E10.1",
+      "group": "conversacional",
+      "expected": "clarify",
+      "statuses": [
+        "clarification",
+        "clarification",
+        "clarification",
+        "clarification",
+        "clarification"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "M01.1",
+      "group": "multiturno",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "ranks": [
+        2,
+        4,
+        2,
+        4,
+        4
+      ],
+      "citation_hit": [
+        true,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_227_2019:30"
+        ],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "M01.2",
+      "group": "multiturno",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "ranks": [
+        7,
+        null,
+        null,
+        null,
+        null
+      ],
+      "citation_hit": [
+        false,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        0.0,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_227_2019:7"
+        ],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "M01.3",
+      "group": "multiturno",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "clarification",
+        "clarification",
+        "clarification",
+        "clarification"
+      ],
+      "behavior_ok": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_227_2019:7"
+        ],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "M02.1",
+      "group": "multiturno",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_108_2012:31"
+        ],
+        [
+          "ordenanza_108_2012:31"
+        ],
+        [
+          "ordenanza_108_2012:31"
+        ],
+        [
+          "ordenanza_108_2012:31"
+        ],
+        [
+          "ordenanza_108_2012:31"
+        ]
+      ]
+    },
+    {
+      "turn": "M02.2",
+      "group": "multiturno",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facts": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_108_2012:31"
+        ],
+        [
+          "ordenanza_108_2012:31"
+        ],
+        [
+          "ordenanza_108_2012:31"
+        ],
+        [
+          "ordenanza_108_2012:31"
+        ],
+        [
+          "ordenanza_108_2012:31"
+        ]
+      ]
+    },
+    {
+      "turn": "M02.3",
+      "group": "multiturno",
+      "expected": "answer",
+      "statuses": [
+        "abstained",
+        "abstained",
+        "answered",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [
+          "ordenanza_108_2012:31"
+        ],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "M03.1",
+      "group": "multiturno",
+      "expected": "answer",
+      "statuses": [
+        "abstained",
+        "answered",
+        "abstained",
+        "answered",
+        "abstained"
+      ],
+      "behavior_ok": [
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "ranks": [
+        5,
+        2,
+        7,
+        2,
+        7
+      ],
+      "citation_hit": [
+        null,
+        false,
+        null,
+        true,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [
+          "ordenanza_108_2012:37"
+        ],
+        [],
+        [
+          "ordenanza_227_2019:36"
+        ],
+        []
+      ]
+    },
+    {
+      "turn": "M03.2",
+      "group": "multiturno",
+      "expected": "answer",
+      "statuses": [
+        "abstained",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        6,
+        2,
+        6,
+        2,
+        5
+      ],
+      "citation_hit": [
+        null,
+        true,
+        false,
+        true,
+        true
+      ],
+      "facts": [
+        null,
+        1.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [
+          "ordenanza_227_2019:38",
+          "ordenanza_108_2012:29"
+        ],
+        [
+          "ordenanza_108_2012:29"
+        ],
+        [
+          "ordenanza_227_2019:38",
+          "ordenanza_227_2019:36"
+        ],
+        [
+          "ordenanza_108_2012:29",
+          "ordenanza_227_2019:38"
+        ]
+      ]
+    },
+    {
+      "turn": "M04.1",
+      "group": "multiturno",
+      "expected": "answer_or_abstain",
+      "statuses": [
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "M04.2",
+      "group": "multiturno",
+      "expected": "answer",
+      "statuses": [
+        "abstained",
+        "abstained",
+        "abstained",
+        "error",
+        "abstained"
+      ],
+      "behavior_ok": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "ranks": [
+        2,
+        1,
+        1,
+        2,
+        2
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "M05.1",
+      "group": "multiturno",
+      "expected": "answer",
+      "statuses": [
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "M05.2",
+      "group": "multiturno",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "citation_hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facts": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_227_2019:61"
+        ],
+        [
+          "ordenanza_227_2019:61"
+        ],
+        [
+          "ordenanza_227_2019:61"
+        ],
+        [
+          "ordenanza_227_2019:61"
+        ],
+        [
+          "ordenanza_227_2019:61"
+        ]
+      ]
+    },
+    {
+      "turn": "M05.3",
+      "group": "multiturno",
+      "expected": "answer",
+      "statuses": [
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "ranks": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "M06.1",
+      "group": "multiturno",
+      "expected": "answer_or_abstain",
+      "statuses": [
+        "error",
+        "abstained",
+        "error",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        false,
+        true,
+        false,
+        true,
+        true
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "M06.2",
+      "group": "multiturno",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "abstained",
+        "answered",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "ranks": [
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "citation_hit": [
+        false,
+        null,
+        true,
+        null,
+        null
+      ],
+      "facts": [
+        0.0,
+        null,
+        1.0,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_108_2012:48"
+        ],
+        [],
+        [
+          "ordenanza_108_2012:47"
+        ],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "M06.3",
+      "group": "multiturno",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "ranks": [
+        2,
+        2,
+        3,
+        3,
+        2
+      ],
+      "citation_hit": [
+        true,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        1.0,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_108_2012:48"
+        ],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "M07.1",
+      "group": "multiturno",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "abstained"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        true,
+        true,
+        true,
+        true,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_227_2019:21",
+          "ordenanza_108_2012:10"
+        ],
+        [
+          "ordenanza_227_2019:21",
+          "ordenanza_108_2012:10"
+        ],
+        [
+          "ordenanza_227_2019:21",
+          "ordenanza_108_2012:10"
+        ],
+        [
+          "ordenanza_227_2019:21",
+          "ordenanza_108_2012:10"
+        ],
+        []
+      ]
+    },
+    {
+      "turn": "M07.2",
+      "group": "multiturno",
+      "expected": "answer",
+      "statuses": [
+        "abstained",
+        "answered",
+        "answered",
+        "answered",
+        "abstained"
+      ],
+      "behavior_ok": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        null,
+        true,
+        true,
+        true,
+        null
+      ],
+      "facts": [
+        null,
+        1.0,
+        0.0,
+        1.0,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [
+          "ordenanza_227_2019:21"
+        ],
+        [
+          "ordenanza_227_2019:21"
+        ],
+        [
+          "ordenanza_227_2019:21"
+        ],
+        []
+      ]
+    },
+    {
+      "turn": "M07.3",
+      "group": "multiturno",
+      "expected": "answer_or_abstain",
+      "statuses": [
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "M08.1",
+      "group": "multiturno",
+      "expected": "answer_or_abstain",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "citation_hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_227_2019:5"
+        ],
+        [
+          "ordenanza_227_2019:5"
+        ],
+        [
+          "ordenanza_227_2019:5"
+        ],
+        [
+          "ordenanza_227_2019:5"
+        ],
+        [
+          "ordenanza_227_2019:5"
+        ]
+      ]
+    },
+    {
+      "turn": "M08.2",
+      "group": "multiturno",
+      "expected": "answer",
+      "statuses": [
+        "abstained",
+        "answered",
+        "abstained",
+        "answered",
+        "abstained"
+      ],
+      "behavior_ok": [
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "citation_hit": [
+        null,
+        true,
+        null,
+        false,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [
+          "ordenanza_108_2012:40",
+          "ordenanza_108_2012:39"
+        ],
+        [],
+        [
+          "ordenanza_108_2012:39"
+        ],
+        []
+      ]
+    },
+    {
+      "turn": "M09.1",
+      "group": "multiturno",
+      "expected": "answer",
+      "statuses": [
+        "error",
+        "error",
+        "error",
+        "error",
+        "abstained"
+      ],
+      "behavior_ok": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "ranks": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "M09.2",
+      "group": "multiturno",
+      "expected": "abstain",
+      "statuses": [
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained",
+        "abstained"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "M10.1",
+      "group": "multiturno",
+      "expected": "conversation",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "turn": "M10.2",
+      "group": "multiturno",
+      "expected": "answer",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "citation_hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_108_2012:31"
+        ],
+        [
+          "ordenanza_108_2012:31"
+        ],
+        [
+          "ordenanza_108_2012:31"
+        ],
+        [
+          "ordenanza_108_2012:31"
+        ],
+        [
+          "ordenanza_108_2012:31"
+        ]
+      ]
+    },
+    {
+      "turn": "M10.3",
+      "group": "multiturno",
+      "expected": "conversation",
+      "statuses": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "behavior_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "citation_hit": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "facts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "forbidden": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "cited": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    }
+  ]
+}
