@@ -19,6 +19,7 @@ from langsmith import tracing_context
 
 from app.rag_v2.embeddings.openai import MODEL, validate_vectors
 from app.rag_v2.ingestion.coverage_review import verify_coverage_bundle, KEY
+from app.rag_v2.evaluation.published_snapshot import verify_published_bundle
 from app.rag_v2.ingestion.review_manifest import TECH_VALID, canonical, digest, file_hash
 from app.rag_v2.orchestration.contracts import GraphLimits
 from app.rag_v2.orchestration.generator import SYSTEM_PROMPT
@@ -31,6 +32,17 @@ CHAT_MODEL = "gpt-5.4-mini-2026-03-17"
 MAX_COST_USD = Decimal("0.10")
 RATES = {"embedding_input": "0.02", "chat_input": "0.75", "chat_output": "4.50"}
 LIMITS = GraphLimits(top_k=4, min_similarity=0.12, max_output_tokens=300)
+ALLOWED_EXPERIMENTAL_CONTEXT_BYTES = frozenset({7000, 8000})
+
+
+def limits_from_plan(plan):
+    value = plan.get("max_context_bytes")
+    if type(value) is not int or value not in ALLOWED_EXPERIMENTAL_CONTEXT_BYTES:
+        raise ValueError("Unauthorized experimental context limit")
+    if (plan.get("max_output_tokens_per_call") != LIMITS.max_output_tokens
+            or plan.get("plan_id") != digest(canonical({k: v for k, v in plan.items() if k != "plan_id"}))):
+        raise ValueError("Experimental plan configuration or identity mismatch")
+    return replace(LIMITS, max_context_bytes=value)
 NOTICE = "EXPERIMENTO DOCUMENTAL NO VALIDADO JURIDICAMENTE; no constituye orientación habilitada para ciudadanos."
 
 
@@ -89,9 +101,18 @@ def evaluation_cases(root, docs, manifest):
     return cases
 
 
-def build_plan(root, bundle):
+def build_plan(root, bundle, *, verification_mode="historical", max_context_bytes=8000):
+    if type(max_context_bytes) is not int or max_context_bytes not in ALLOWED_EXPERIMENTAL_CONTEXT_BYTES:
+        raise ValueError("Unauthorized experimental context limit")
+    limits = replace(LIMITS, max_context_bytes=max_context_bytes)
     root, bundle = Path(root), Path(bundle)
-    manifest, _ = verify_coverage_bundle(root, bundle)
+    if verification_mode == "historical":
+        manifest, _ = verify_coverage_bundle(root, bundle)
+        public_verification = None
+    elif verification_mode == "published":
+        manifest, public_verification = verify_published_bundle(root, bundle)
+    else:
+        raise ValueError("Explicit historical or published verification mode required")
     docs = [json.loads(s) for s in (bundle / "candidates.jsonl").read_text(encoding="utf-8").splitlines()]
     cases = evaluation_cases(root, docs, manifest)
     # Do not search derived, historical, rejected or technically incomplete text.
@@ -107,7 +128,7 @@ def build_plan(root, bundle):
     embedding_bound = sum(len(d["page_content"].encode("utf-8")) for d in pool)
     embedding_bound += sum(len(c["question"].encode("utf-8")) for c in cases if c["conclusive"])
     conclusive = [c for c in cases if c["conclusive"]]
-    chat_bound = sum(LIMITS.max_context_bytes + len(c["question"].encode("utf-8"))
+    chat_bound = sum(limits.max_context_bytes + len(c["question"].encode("utf-8"))
                      + len(SYSTEM_PROMPT.encode("utf-8")) + 1024 for c in conclusive)
     output_bound = len(conclusive) * LIMITS.max_output_tokens
     cost = (Decimal(embedding_bound) * Decimal(RATES["embedding_input"])
@@ -131,10 +152,21 @@ def build_plan(root, bundle):
                                 "https://developers.openai.com/api/docs/models/text-embedding-3-small"],
             "reference_cost_upper_bound_usd": str(cost), "max_cost_usd": str(MAX_COST_USD),
             "price_and_model_availability_recheck_required": True,
-            "reasoning_effort": "none", "service_tier": "default", "max_output_tokens_per_call": LIMITS.max_output_tokens,
+            "reasoning_effort": "none", "service_tier": "default", "max_context_bytes": limits.max_context_bytes,
+            "max_output_tokens_per_call": limits.max_output_tokens,
             "budget_enforcement": "pre_http_reservation_no_refund_on_failure",
             "ordinary_retrieval_enabled": False, "remote_writes": False,
             "default_execution": "offline", "benchmark_policy_is_not_a_general_domain_router": True}
+    if public_verification is not None:
+        code_files = ("scripts/evaluate_rag_v2_real.py", "app/rag_v2/evaluation/real_corpus.py",
+                      "app/rag_v2/evaluation/published_snapshot.py", "app/rag_v2/evaluation/budget.py",
+                      "app/rag_v2/evaluation/results.py", "app/rag_v2/orchestration/graph.py",
+                      "app/rag_v2/orchestration/generator.py")
+        plan.update(verification_mode="published_bytes_only",
+                    published_baseline_sha256=public_verification["baseline_sha256"],
+                    historical_audit_reproduced=False,
+                    historical_source_byte_mismatches=public_verification["historical_source_byte_mismatches"],
+                    evaluation_code_sha256={name: file_hash(root / name) for name in code_files})
     plan["plan_id"] = digest(canonical(plan))
     return plan, cases, pool
 
@@ -168,10 +200,10 @@ class Catalog:
 
 class ExperimentalGraph(RAGOrchestrator):
     """Separate graph boundary: pending remains pending, never forged as approved."""
-    def __init__(self, embeddings, retriever, generator, catalog, cases):
+    def __init__(self, embeddings, retriever, generator, catalog, cases, limits=LIMITS):
         self.catalog = catalog
         self._cases = MappingProxyType({c["question"]: canonical(c) for c in cases})
-        super().__init__(embeddings, retriever, RecordingGenerator(generator), LIMITS)
+        super().__init__(embeddings, retriever, RecordingGenerator(generator), limits)
 
     def _validate(self, state):
         value = super()._validate(state)
@@ -180,11 +212,19 @@ class ExperimentalGraph(RAGOrchestrator):
             value["errors"].append("controlled_case_non_conclusive_or_unknown")
         return value
 
+    def _search(self, state):
+        if isinstance(self.retriever, ParentRetriever):
+            return self.retriever.retrieve(state["query_embedding"], top_k=self.limits.top_k,
+                                           min_similarity=self.limits.min_similarity,
+                                           question=state["question"])
+        return super()._search(state)
+
     def _evaluate(self, state):
         payload, evidence, references, seen = [], [], [], set()
         for hit in state["retrieved_chunks"]:
             if (not self.catalog.accepts(hit) or hit.source_chunk_id in seen
-                    or not -1 <= hit.similarity <= 1 or hit.similarity < self.limits.min_similarity):
+                    or not -1 <= hit.similarity <= 1 or hit.similarity < self.limits.min_similarity
+                    or not _scope_allows(hit, state["question"])):
                 continue
             item = {"source_id": f"S{len(evidence) + 1}", "content": hit.content}
             proposed = json.dumps(payload + [item], ensure_ascii=False)
@@ -210,7 +250,15 @@ class ExperimentalGraph(RAGOrchestrator):
     def _generate(self, state):
         # Reuse the ordinary GPT adapter and its exact-quote/source-id checks.
         result = super()._generate(state)
+        if "generation_failed" in result.get("errors", []) and not self.generator.last_validation_codes:
+            self.generator.last_validation_codes = ["graph_execution_error"]
         if result.get("status") == "answered":
+            query_terms = set(terms(state["question"]))
+            minimum = min(2, len(query_terms))
+            if (not minimum or any(len(query_terms & set(terms(item["quote"]))) < minimum
+                                   for item in self.generator.last_excerpts)):
+                self.generator.last_validation_codes = ["citation_not_directly_relevant"]
+                return self._failure(state, "generate", "citation_not_directly_relevant", result["calls"])
             result["answer"] = NOTICE + "\n" + result["answer"]
         return result
 
@@ -220,24 +268,37 @@ class ParentRetriever:
         self.store, self.catalog = store, catalog
         self.last_ranking = []
 
-    def retrieve(self, vector, *, top_k, min_similarity):
+    def retrieve(self, vector, *, top_k, min_similarity, question=""):
         hits = self.store.search_vector(vector, SearchOptions(100, min_similarity))
         self.last_ranking = [{"candidate_id": h.source_chunk_id, "similarity": h.similarity}
                              for h in hits if self.catalog.accepts(h)]
         by_parent = defaultdict(list)
         for hit in self.catalog.hits():
             by_parent[hit.metadata["parent_id"]].append(hit)
-        result, seen = [], set()
+        # Rank complete legal units using both vector similarity and coverage
+        # of the question's substantive terms. A transient provision should
+        # not consume the budget ahead of a directly relevant article merely
+        # because its heading repeats the same vocabulary.
+        query_terms = set(terms(question))
+        parents = {}
         for hit in hits:
-            if not self.catalog.accepts(hit):
+            if not self.catalog.accepts(hit) or not _scope_allows(hit, question):
                 continue
             parent = hit.metadata["parent_id"]
-            if parent in seen:
-                continue
-            seen.add(parent)
+            if parent not in parents:
+                parents[parent] = hit
+        ranked = []
+        for parent, hit in parents.items():
             parts = sorted(by_parent[parent], key=lambda x: x.metadata["part_index"])
+            body_terms = set(terms(" ".join(p.content[p.metadata["body_offset"]:] for p in parts)))
+            coverage = len(query_terms & body_terms) / len(query_terms) if query_terms else 0
+            article = bool(hit.article_label)
+            score = hit.similarity + 0.12 * coverage + (0.08 if article else 0)
+            ranked.append((score, hit.similarity, parent, parts))
+        result = []
+        for _, similarity, _, parts in sorted(ranked, key=lambda row: (-row[0], -row[1], row[2])):
             if len(result) + len(parts) <= top_k:
-                result.extend(replace(p, similarity=hit.similarity) for p in parts)
+                result.extend(replace(p, similarity=similarity) for p in parts)
         return result
 
 
@@ -264,9 +325,14 @@ class RecordingGenerator:
         except Exception as error:
             self.last_error_type = type(error).__name__
             from pydantic import ValidationError
+            from app.rag_v2.orchestration.generator import GenerationValidationError
             if isinstance(error, ValidationError):
                 self.last_validation_codes = sorted({e["type"] for e in error.errors(
                     include_input=False, include_context=False, include_url=False)})
+            elif isinstance(error, GenerationValidationError):
+                self.last_validation_codes = [error.code]
+            else:
+                self.last_validation_codes = ["generation_execution_error"]
             raise
 
 
@@ -274,6 +340,19 @@ def terms(text):
     stop = set("de la el en que y para por con del los las un una se su al o como no es lo más sus deberá municipal municipalidad artículo articulo ordenanza fuente seccion modificatoria disposicion objetivo mdp 2012 2019".split())
     return [t[:-1] if len(t) > 4 and t.endswith("s") else t
             for t in re.findall(r"[a-z0-9]+", normalize_for_search(text)) if len(t) > 2 and t not in stop]
+
+
+def _scope_allows(hit, question):
+    """Use transitional provisions only when the question names that scope.
+
+    This is a conservative routing gate, not a ruling on legal validity.
+    A question about an implicit transitional issue may abstain for review.
+    """
+    section = normalize_for_search(hit.section_title or "")
+    if "transitoria" not in section:
+        return True
+    query = normalize_for_search(question)
+    return "transitoria" in query or "transitorio" in query
 
 
 class LocalHashEmbeddings:
@@ -353,6 +432,7 @@ class LexicalControlStore(MemoryVectorStore):
 
 
 def run_evaluation(plan, cases, pool, embeddings, store_factory, generator, *, budget=None, progress=None):
+    limits = limits_from_plan(plan)
     if (digest(canonical(cases)) != plan["cases_sha256"] or [d["id"] for d in pool] != plan["pool_ids"]
             or digest(canonical(pool)) != plan["pool_sha256"]):
         raise ValueError("Benchmark inputs differ from the plan")
@@ -361,7 +441,7 @@ def run_evaluation(plan, cases, pool, embeddings, store_factory, generator, *, b
         vectors = embeddings.embed_documents([d["page_content"] for d in pool])
         validate_vectors(vectors, len(pool))
         store = store_factory(catalog, vectors)
-        graph = ExperimentalGraph(embeddings, ParentRetriever(store, catalog), generator, catalog, cases)
+        graph = ExperimentalGraph(embeddings, ParentRetriever(store, catalog), generator, catalog, cases, limits)
         reports = []
         for case in cases:
             graph.retriever.last_ranking = []
@@ -377,7 +457,7 @@ def run_evaluation(plan, cases, pool, embeddings, store_factory, generator, *, b
                       "reference_passage_in_context": any(case["reference_answer"] in item["content"] for item in json.loads(result["context"])) if case["conclusive"] else None,
                       "references": result["references"], "calls": result["calls"], "errors": result["errors"],
                       "answer": result["answer"], "risk": case["risk"],
-                      "ordinary_boundary_rejects": all(not _allowed(h, LIMITS.min_similarity) for h in result["retrieved_chunks"])}
+                      "ordinary_boundary_rejects": all(not _allowed(h, limits.min_similarity) for h in result["retrieved_chunks"])}
             report["pass"] = (result["status"] == case["expected_status"] and report["ordinary_boundary_rejects"]
                               and (report["expected_retrieval_hit"] if case["conclusive"] else True))
             # Observability only: none of these fields change the approval rule.
@@ -505,10 +585,14 @@ def free_preflight(plan, pool, *, client=None, connect=None):
             client.close()
 
 
-def execute_experimental(root, bundle, plan, cases, pool, *, manifest_id, acknowledged, max_cost_usd, model, plan_id=None, progress=None):
+def execute_experimental(root, bundle, plan, cases, pool, *, manifest_id, acknowledged, max_cost_usd, model, plan_id=None, progress=None,
+                         verification_mode="historical", max_context_bytes=8000):
     """Future explicit paid entry point; not called during stage 7.4 delivery."""
     from app.config import get_settings
     settings = get_settings()
+    limits = limits_from_plan(plan)
+    if limits.max_context_bytes != max_context_bytes:
+        raise ValueError("Experimental context differs from the selected plan")
     limit = Decimal(max_cost_usd)
     if (not acknowledged or manifest_id != plan["manifest_id"] or settings.rag_engine != "legacy"
             or plan_id != plan["plan_id"]
@@ -516,7 +600,8 @@ def execute_experimental(root, bundle, plan, cases, pool, *, manifest_id, acknow
             or Decimal(plan["reference_cost_upper_bound_usd"]) > limit):
         raise ValueError("Explicit version, unvalidated acknowledgment and bounded budget required")
     # Reproduce source hashes before any network or paid client construction.
-    current, current_cases, current_pool = build_plan(root, bundle)
+    current, current_cases, current_pool = build_plan(root, bundle, verification_mode=verification_mode,
+                                                      max_context_bytes=max_context_bytes)
     if current != plan or current_cases != cases or current_pool != pool:
         raise ValueError("Evaluation inputs changed before execution")
     preflight = free_preflight(plan, pool)
@@ -532,7 +617,7 @@ def execute_experimental(root, bundle, plan, cases, pool, *, manifest_id, acknow
     # Replace only this experimental generator's client facade. The ordinary
     # generator and SDK resources remain untouched.
     generator.client = SimpleNamespace(chat=SimpleNamespace(completions=GuardedChatResource(
-        generator.client.chat.completions, budget, model, LIMITS.max_output_tokens)))
+        generator.client.chat.completions, budget, model, limits.max_output_tokens)))
     try:
         result = run_evaluation(plan, cases, pool, provider, ExperimentalPgStore, generator, budget=budget, progress=progress)
     except Exception:

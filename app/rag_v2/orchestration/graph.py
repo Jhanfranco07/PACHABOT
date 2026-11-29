@@ -95,14 +95,17 @@ class RAGOrchestrator:
             return self._failure(state, "retrieve", "retrieval_budget")
         calls = {**state["calls"], "retrieval": 1}
         try:
-            hits = self.retriever.retrieve(state["query_embedding"], top_k=self.limits.top_k,
-                                           min_similarity=self.limits.min_similarity)
+            hits = self._search(state)
             if not isinstance(hits, list) or len(hits) > self.limits.top_k:
                 raise ValueError("Retriever violated result bound")
             return {"retrieved_chunks": hits, "calls": calls,
                     "retrieval_status": "ok" if hits else "empty", "trace": state["trace"] + ["retrieve"]}
         except Exception:
             return self._failure(state, "retrieve", "retrieval_failed", calls)
+
+    def _search(self, state):
+        return self.retriever.retrieve(state["query_embedding"], top_k=self.limits.top_k,
+                                       min_similarity=self.limits.min_similarity)
 
     def _evaluate(self, state):
         evidence, references, payload, seen = [], [], [], set()

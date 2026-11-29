@@ -40,6 +40,8 @@ def export_plan(root, plan, cases, report):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bundle", required=True)
+    parser.add_argument("--verification-mode", choices=("historical", "published"), default="historical",
+                        help="Historical rebuild or the explicitly separate published-byte snapshot")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--offline", action="store_true")
     mode.add_argument("--export-plan", action="store_true")
@@ -50,6 +52,8 @@ def main(argv=None):
     parser.add_argument("--manifest-id")
     parser.add_argument("--plan-id")
     parser.add_argument("--max-cost-usd", default="0.10")
+    parser.add_argument("--max-context-bytes", type=int, choices=(7000, 8000), default=8000,
+                        help="Explicit experimental context limit; must match the selected plan")
     parser.add_argument("--chat-model", default=CHAT_MODEL)
     args = parser.parse_args(argv)
     if get_settings().rag_engine != "legacy":
@@ -61,7 +65,10 @@ def main(argv=None):
         path = BASE_DIR / path
     writer = None
     try:
-        plan, cases, pool = build_plan(BASE_DIR, path)
+        mode_kwargs = {"verification_mode": "published"} if args.verification_mode == "published" else {}
+        if args.max_context_bytes != 8000:
+            mode_kwargs["max_context_bytes"] = args.max_context_bytes
+        plan, cases, pool = build_plan(BASE_DIR, path, **mode_kwargs)
         if args.dry_run:
             report = plan
         elif args.preflight_only:
@@ -71,7 +78,8 @@ def main(argv=None):
             writer = ResultsWriter(BASE_DIR, plan, cases, "paid_experimental")
             report = execute_experimental(BASE_DIR, path, plan, cases, pool,
                 manifest_id=args.manifest_id, acknowledged=args.acknowledge_unvalidated,
-                max_cost_usd=args.max_cost_usd, model=args.chat_model, plan_id=args.plan_id, progress=writer.checkpoint)
+                max_cost_usd=args.max_cost_usd, model=args.chat_model, plan_id=args.plan_id, progress=writer.checkpoint,
+                **mode_kwargs)
         else:
             if args.export_plan:
                 report = offline(plan, cases, pool)

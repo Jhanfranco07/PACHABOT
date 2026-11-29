@@ -11,6 +11,8 @@ tmp/
 *.bak
 *.log
 *.pem
+*.crt
+*.cer
 *.key
 *.pfx
 *.p12

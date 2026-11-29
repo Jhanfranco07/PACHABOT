@@ -11,6 +11,7 @@ from uuid import uuid4
 
 OUTPUT = Path("data/rag_v2_candidates/etapa7_4/evaluation/results")
 SOURCE_FILES = ("scripts/evaluate_rag_v2_real.py", "app/rag_v2/evaluation/real_corpus.py",
+                "app/rag_v2/evaluation/published_snapshot.py",
                 "app/rag_v2/evaluation/budget.py", "app/rag_v2/evaluation/results.py",
                 "app/rag_v2/orchestration/generator.py", "app/rag_v2/orchestration/graph.py")
 
