@@ -1,0 +1,98 @@
+{
+ "version": "requisitos-check",
+ "casos": [
+  {
+   "id": "R01",
+   "grupo": "control",
+   "categoria": "requisitos",
+   "turnos": [
+    {
+     "texto": "¿Qué requisitos necesito para vender en la vía pública?",
+     "esperado": "answer",
+     "articulos": [
+      {
+       "fuente": "ordenanza_227_2019",
+       "articulo": "30"
+      }
+     ],
+     "hechos": [
+      [
+       "fotograf"
+      ],
+      [
+       "solicitud",
+       "declaración jurada",
+       "declaracion jurada"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R02",
+   "grupo": "control",
+   "categoria": "requisitos",
+   "turnos": [
+    {
+     "texto": "¿Qué documentos debo presentar para sacar mi autorización municipal?",
+     "esperado": "answer",
+     "articulos": [
+      {
+       "fuente": "ordenanza_227_2019",
+       "articulo": "30"
+      }
+     ],
+     "hechos": [
+      [
+       "fotograf"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R03",
+   "grupo": "control",
+   "categoria": "requisitos",
+   "turnos": [
+    {
+     "texto": "que papeles piden para ser ambulante",
+     "esperado": "answer",
+     "articulos": [
+      {
+       "fuente": "ordenanza_227_2019",
+       "articulo": "30"
+      }
+     ],
+     "hechos": [
+      [
+       "fotograf"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R04",
+   "grupo": "control",
+   "categoria": "requisitos",
+   "turnos": [
+    {
+     "texto": "¿Qué necesito para renovar mi autorización?",
+     "esperado": "answer",
+     "articulos": [
+      {
+       "fuente": "ordenanza_227_2019",
+       "articulo": "30"
+      }
+     ],
+     "hechos": [
+      [
+       "fotograf"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

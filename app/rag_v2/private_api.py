@@ -382,8 +382,14 @@ class PrivateProcedureRetriever(ParentRetriever):
     def retrieve(self, vector, *, top_k, min_similarity, question=""):
         ordinary = super().retrieve(vector, top_k=top_k, min_similarity=min_similarity, question=question)
         value = normalize(question)
-        if (not re.search(r"\b(tramit\w*|solicit\w*|obten\w*)\b", value)
-                or re.search(r"\b(renov\w*|cuesta|cost\w*|tasas?|sancion\w*|multas?|infraccion\w*)\b", value)):
+        procedural = re.search(r"\b(tramit\w*|solicit\w*|obten\w*)\b", value)
+        # "¿Qué requisitos necesito para vender?" names the requirements article only by
+        # topic; vector search alone ranked it outside the top four. Ferias have their own rules.
+        requirements = (re.search(r"\b(requisit\w*|documentos?|papeles)\b|necesito para|se necesita", value)
+                        and not re.search(r"\b(ferias?|eventos?)\b", value))
+        if (not (procedural or requirements)
+                or re.search(r"\b(cuesta|cost\w*|tasas?|sancion\w*|multas?|infraccion\w*)\b", value)
+                or (re.search(r"\brenov\w*", value) and not requirements)):
             return ordinary
         scores = {item["candidate_id"]: item["similarity"] for item in self.last_ranking}
         parents = defaultdict(list)
@@ -399,8 +405,11 @@ class PrivateProcedureRetriever(ParentRetriever):
             body = normalize(" ".join(part.content[part.metadata["body_offset"]:] for part in parts))
             if ("el tramite para" in body or "para obtener la autorizacion" in body
                     or ("solicitud" in body and "no otorga derecho" in body)):
-                priority = (3 if "el tramite para" in body else
-                            2 if "para obtener la autorizacion" in body else 1)
+                if requirements and not procedural:
+                    priority = 3 if "para obtener la autorizacion" in body else 2 if "el tramite para" in body else 1
+                else:
+                    priority = (3 if "el tramite para" in body else
+                                2 if "para obtener la autorizacion" in body else 1)
                 direct.append((priority, max(scores[part.source_chunk_id] for part in parts), parent, parts))
         selected, seen = [], set()
         for _, score, parent, parts in sorted(direct, key=lambda row: (-row[0], -row[1], row[2])):

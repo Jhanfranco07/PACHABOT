@@ -144,6 +144,20 @@ def test_private_validator_reports_modality_subrule_without_weakening_it():
     assert error.value.claim_index == 0
 
 
+def test_list_item_inherits_the_duty_of_its_introducing_line_only():
+    source = ("Artículo 30° –Para obtener la Autorización Municipal, el solicitante deberá presentar "
+              "la siguiente documentación:\nSer comerciante regulado\nAdjuntar dos (02) fotografías tamaño carné.")
+    context = json.dumps([{"source_id": "S1", "content": source}], ensure_ascii=False)
+    claim = {"statement": "Debes adjuntar dos fotografías tamaño carné.", "source_id": "S1",
+             "quote": "Adjuntar dos (02) fotografías tamaño carné."}
+    validate_citizen_draft(draft(claim), context)
+    plain = "Los comerciantes ocupan módulos:\nAdjuntar dos (02) fotografías tamaño carné."
+    context = json.dumps([{"source_id": "S1", "content": plain}], ensure_ascii=False)
+    with pytest.raises(PrivateValidationError) as error:  # No duty in the lead: still rejected.
+        validate_citizen_draft(draft(claim), context)
+    assert error.value.detail == "modality"
+
+
 def test_simplification_reuses_context_without_embed_or_retrieve():
     graph = object.__new__(FreeQuestionGraph)
     graph.limits = GraphLimits(max_output_tokens=600)

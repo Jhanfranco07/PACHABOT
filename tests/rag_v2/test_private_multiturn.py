@@ -164,6 +164,14 @@ def test_interpreter_timeout_returns_a_technical_message_without_retrieval(conve
     assert graph.questions == []
 
 
+def test_interpreter_failure_logs_error_type_without_message(conversation, tmp_path):
+    run(conversation, [TimeoutError("secret prompt text")], ["¿Cuáles son los requisitos para vender en la vía pública?"])
+    rows = [json.loads(line) for line in
+            (tmp_path / "data/runtime/rag_v2/rag_v2_hybrid_queries.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert rows[-1]["interpreter_error"] == {"type": "TimeoutError", "status_code": None, "code": None}
+    assert "secret prompt text" not in json.dumps(rows)
+
+
 def test_budget_exhaustion_still_propagates(conversation):
     with pytest.raises(BudgetExceeded):
         run(conversation, [BudgetExceeded("cap")], ["¿Cuáles son los requisitos para vender?"])
