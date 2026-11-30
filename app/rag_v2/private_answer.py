@@ -14,13 +14,13 @@ from app.rag_v2.private_conversation import normalize
 
 
 LIST_TYPES = frozenset({"procedure", "requirements"})
-LIST_HEADINGS = {"procedure": "Según los documentos, el trámite tiene estos pasos:",
-                 "requirements": "Según los documentos, estos son los requisitos:"}
+LIST_HEADINGS = {"procedure": "📝 Según los documentos, el trámite tiene estos pasos:",
+                 "requirements": "📋 Según los documentos, estos son los requisitos:"}
 TOPIC_LABELS = {"cost": "el costo o la tasa del trámite", "requirements": "los requisitos",
                 "renewal": "la renovación", "authorization": "la autorización",
                 "procedure": "el procedimiento completo"}
-EXAMPLE_LABEL = "Ejemplo ilustrativo (no es una regla adicional):"
-UNCONFIRMED_LABEL = "Lo que no pude confirmar en los documentos:"
+EXAMPLE_LABEL = "💡 Ejemplo ilustrativo (no es una regla adicional):"
+UNCONFIRMED_LABEL = "⚠️ Lo que no pude confirmar en los documentos:"
 _NORMATIVE_SIGNALS = (REQUIRED, STATEMENT_PERMISSION, STRONG_NEGATION,
                       re.compile(r"\b(" + "|".join(SCOPE_WORDS) + r")\b"))
 
@@ -29,18 +29,18 @@ COVERAGE = "las ordenanzas sobre comercio ambulatorio de Pachacámac que tengo d
 # institutional data supplied by the project owner, not ordinance content;
 # no address or phone is given because none has been supplied.
 OFFICE = "la Gerencia de Licencias y Desarrollo Económico de la Municipalidad de Pachacámac"
-OFFICE_HOURS = "Atienden de lunes a viernes, de 8:00 a. m. a 1:00 p. m. y de 2:00 p. m. a 5:00 p. m."
-REFERRAL = (f"Para esta consulta, te recomiendo acercarte a las oficinas de {OFFICE}, donde podrán "
+OFFICE_HOURS = "🕗 Atienden de lunes a viernes, de 8:00 a. m. a 1:00 p. m. y de 2:00 p. m. a 5:00 p. m."
+REFERRAL = (f"🏛️ Para esta consulta, te recomiendo acercarte a las oficinas de {OFFICE}, donde podrán "
             f"orientarte. {OFFICE_HOURS}")
-NEXT_STEP = (f"Puedes reformular la pregunta o acercarte a las oficinas de {OFFICE} para que te orienten. "
+NEXT_STEP = (f"🏛️ Puedes reformular la pregunta o acercarte a las oficinas de {OFFICE} para que te orienten. "
              f"{OFFICE_HOURS}")
 NO_TUPA = ("Además, no tengo entre mis documentos el TUPA de la municipalidad, por lo que no puedo "
            "indicar tasas ni costos de trámites.")
 ABSTENTION_CAUSES = {
-    "no_documents": f"No encontré en {COVERAGE} información que responda a tu pregunta.",
-    "not_direct": ("Revisé los artículos relacionados, pero no responden directamente a tu pregunta, "
+    "no_documents": f"📚 No encontré en {COVERAGE} información que responda a tu pregunta.",
+    "not_direct": ("🔎 Revisé los artículos relacionados, pero no responden directamente a tu pregunta, "
                    "así que prefiero no suponer la respuesta."),
-    "unverified": ("Encontré artículos relacionados, pero no pude confirmar una respuesta fiel a su texto. "
+    "unverified": ("🔎 Encontré artículos relacionados, pero no pude confirmar una respuesta fiel a su texto. "
                    "Prefiero no darte información que podría ser inexacta."),
 }
 # A quote the model could not reproduce literally is unverifiable, not a technical fault.
@@ -53,7 +53,8 @@ def unconfirmed_topics(question, answer_type, kept, dropped_by_validation):
         return []
     asked = concepts(question) & set(TOPIC_LABELS)
     covered = set().union(*(concepts(claim.statement) | concepts(claim.quote) for claim in kept)) if kept else set()
-    notes = [f"No pude confirmar {TOPIC_LABELS[name]}." for name in sorted(asked - covered)]
+    notes = [f"No pude confirmar en el texto lo relacionado con {TOPIC_LABELS[name]}."
+             for name in sorted(asked - covered)]
     if answer_type == "procedure":
         notes.append("No pude confirmar todos los pasos; la lista puede estar incompleta.")
     elif answer_type == "requirements":
@@ -99,6 +100,25 @@ def validate_example(example, kept_by_index):
     if len(_terms(statement) & _terms(base_text)) < 2:
         return None, "example_unrelated"
     return statement, None
+
+
+OPEN_QUESTION = re.compile(r"^(que|cual|cuales|como|cuando|donde|cuanto|cuanta|cuantos|cuantas|quien|"
+                           r"quienes|por que|para que)\b")
+LEADING_YES = re.compile(r"^S[ií]\s*[,.]\s*")
+
+
+def drop_misplaced_yes(question, claims):
+    """'¿Qué es…?' is not a yes/no question: a leading 'Sí,' would only confuse.
+
+    Only the affirmative prefix is removed; a leading 'No' may carry meaning.
+    """
+    if not claims or not OPEN_QUESTION.search(normalize(question).lstrip("¿ ")):
+        return claims
+    first = claims[0]
+    rest = LEADING_YES.sub("", first.statement, count=1)
+    if rest == first.statement or len(rest) < 12:
+        return claims
+    return [first.model_copy(update={"statement": rest[:1].upper() + rest[1:]})] + list(claims[1:])
 
 
 def compose(answer_type, kept, unconfirmed=(), example=None):

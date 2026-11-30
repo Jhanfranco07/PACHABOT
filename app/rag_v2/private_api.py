@@ -38,8 +38,8 @@ from app.rag_v2.orchestration.graph import RAGOrchestrator
 from app.rag_v2.persistent_budget import PersistentRunBudget, ProviderCooldown
 from app.rag_v2.private_chat_runtime import (CHAT_LIMITS, EmbeddingCache, budget_plan, load_chat_corpus,
                                              migrate_runtime_files, runtime_dir)
-from app.rag_v2.private_answer import (LIST_TYPES, citizen_abstention, compose, outside_coverage,
-                                       unconfirmed_topics, validate_example)
+from app.rag_v2.private_answer import (LIST_TYPES, citizen_abstention, compose, drop_misplaced_yes,
+                                       outside_coverage, unconfirmed_topics, validate_example)
 from app.rag_v2.private_citizen_generation import (POLICY_VERSION, REPAIRABLE_DETAILS, CitizenDraft,
                                                     PrivateValidationError, assess_claims, citation_relevant,
                                                     create_private_citizen_generator, draft_sources,
@@ -227,7 +227,10 @@ class FreeQuestionGraph(ExperimentalGraph):
             expected[hit.metadata["parent_id"]].add(hit.source_chunk_id)
         for hit in accepted:
             selected[hit.metadata["parent_id"]].add(hit.source_chunk_id)
-        evidence = [hit for hit in accepted if selected[hit.metadata["parent_id"]] == expected[hit.metadata["parent_id"]]]
+        # A glossary entry ("j) Zonas rigidas. - ...") is a self-contained definition:
+        # the part that defines the asked term may stand without its sibling parts.
+        evidence = [hit for hit in accepted if selected[hit.metadata["parent_id"]] == expected[hit.metadata["parent_id"]]
+                    or defines_asked_term(hit.content, state["question"])]
         payload, references = [], []
         for hit in evidence:  # Renumber so source ids stay contiguous after a drop.
             item = {"source_id": f"S{len(payload) + 1}", "content": hit.content}
@@ -335,7 +338,7 @@ class FreeQuestionGraph(ExperimentalGraph):
                 if generator.repair_attempted:
                     generator.repair_result = "reference_rejected"
                 return self._failure(state, "generate", "reference_unknown", calls)
-            claims = [claim for _, claim in kept]
+            claims = drop_misplaced_yes(state["question"], [claim for _, claim in kept])
             example, generator.example_result = validate_example(final.example, dict(kept))
             if final.example is not None and example is not None:
                 generator.example_result = "shown"
@@ -376,10 +379,52 @@ class FreeQuestionGraph(ExperimentalGraph):
         return state
 
 
+GLOSSARY_ENTRY = re.compile(r"^\s*[a-z]\)\s*([^.\n]{3,60}?)\s*\.\s*-", re.MULTILINE)
+# Defined terms too general to signal a definitional need in most questions.
+GENERAL_TERMS = frozenset({"autorizacion municipal", "comercio en la via publica", "via publica",
+                           "espacio publico"})
+
+
+def _stem_words(text):
+    return [word[:-1] if len(word) > 3 and word.endswith("s") else word for word in normalize(text).split()]
+
+
+def defines_asked_term(content, question):
+    """True when `content` holds a glossary entry for a specific multi-word term the question names."""
+    asked = set(_stem_words(question))
+    for term in GLOSSARY_ENTRY.findall(content):
+        words = _stem_words(term)
+        if len(words) >= 2 and normalize(term) not in GENERAL_TERMS and set(words) <= asked:
+            return True
+    return False
+
+
 class PrivateProcedureRetriever(ParentRetriever):
     """Prefer complete operative procedure parents for explicit process questions."""
 
     def retrieve(self, vector, *, top_k, min_similarity, question=""):
+        selected = self._select(vector, top_k=top_k, min_similarity=min_similarity, question=question)
+        return self._with_definition(selected, top_k, min_similarity, question)
+
+    def _with_definition(self, selected, top_k, min_similarity, question):
+        """Add the ordinance's own definition when the question names a defined term.
+
+        "¿Puedo vender en una zona rígida?" is answered by the definition ("no se
+        autoriza el ejercicio del comercio"), which vector search ranked 12th. Only
+        multi-word, specific terms count, and the chunk must still pass the similarity floor.
+        """
+        scores = {item["candidate_id"]: item["similarity"] for item in self.last_ranking}
+        for hit in self.catalog.hits():
+            if (not defines_asked_term(hit.content, question)
+                    or scores.get(hit.source_chunk_id, 0) < min_similarity):
+                continue
+            if any(item.chunk_id == hit.chunk_id for item in selected):
+                return selected
+            rest = [item for item in selected if item.chunk_id != hit.chunk_id][:max(top_k - 1, 0)]
+            return [replace(hit, similarity=scores[hit.source_chunk_id])] + rest
+        return selected
+
+    def _select(self, vector, *, top_k, min_similarity, question=""):
         ordinary = super().retrieve(vector, top_k=top_k, min_similarity=min_similarity, question=question)
         value = normalize(question)
         procedural = re.search(r"\b(tramit\w*|solicit\w*|obten\w*)\b", value)

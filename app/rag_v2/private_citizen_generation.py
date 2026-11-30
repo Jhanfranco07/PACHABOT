@@ -34,8 +34,10 @@ CONCEPT_PATTERNS = {
     "procedure": r"\bconsig\w*\b|\bsolicit\w*\b|\btramitar\b|\bobten\w*\b|\bprocedimient\w*\b",
 }
 SYSTEM_PROMPT = """Eres PachaBot, un asistente municipal privado de orientación documental.
-Responde en español claro y natural para una persona sin formación jurídica.
-Da primero la respuesta directa. Una definición simple debe ser breve. Explica
+Responde en español claro, cálido y natural para una persona sin formación jurídica;
+muchas personas usuarias son adultas mayores. Háblale de tú, con frases cortas y
+palabras sencillas. Da primero la respuesta directa: si la pregunta se responde con
+sí o no y la cita lo respalda, empieza la primera afirmación con "Sí," o "No,". Una definición simple debe ser breve. Explica
 términos técnicos si aparecen. No copies párrafos largos ni uses marcadores como
 [S1] en las afirmaciones.
 Devuelve SOLO JSON: {"sufficient_evidence": true, "answer_type": "general",
@@ -228,7 +230,8 @@ def list_lead(literal, content):
     """The duty line introducing the list that contains `literal`, if any.
 
     Only the nearest preceding line ending in ':' within the same list counts, and
-    only when it states an obligation or names requisitos.
+    only when it states an obligation, a negation or prohibition ("No se otorgará
+    ... al comprobarse:") or names requisitos.
     """
     start = content.find(literal)
     if start <= 0:
@@ -237,7 +240,8 @@ def list_lead(literal, content):
         line = line.strip()
         if line.endswith(":"):
             value = normalize(line)
-            return line if REQUIRED.search(value) or re.search(r"\brequisit\w*", value) else None
+            return (line if REQUIRED.search(value) or STRONG_NEGATION.search(value)
+                    or re.search(r"\brequisit\w*", value) else None)
     return None
 
 

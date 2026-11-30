@@ -158,6 +158,16 @@ def test_list_item_inherits_the_duty_of_its_introducing_line_only():
     assert error.value.detail == "modality"
 
 
+def test_list_item_inherits_a_prohibition_stated_by_its_introducing_line():
+    source = ("Artículo 9°.- No se otorgará o se anulará, en caso de haberse otorgado la autorización de "
+              "Comercio Informal, al comprobarse:\n9.1 La condición de mayorista.\n"
+              "9.10 La venta del comercio informal en zonas rígidas.")
+    context = json.dumps([{"source_id": "S1", "content": source}], ensure_ascii=False)
+    claim = {"statement": "No te darán la autorización, o te la anularán, si vendes en zonas rígidas.",
+             "source_id": "S1", "quote": "9.10 La venta del comercio informal en zonas rígidas."}
+    validate_citizen_draft(draft(claim), context)
+
+
 def test_simplification_reuses_context_without_embed_or_retrieve():
     graph = object.__new__(FreeQuestionGraph)
     graph.limits = GraphLimits(max_output_tokens=600)
@@ -174,3 +184,38 @@ def test_simplification_reuses_context_without_embed_or_retrieve():
                                          CONTEXT, [{"source_id": "S1", "title": "Ordenanza mock"}])
     assert result["status"] == "answered" and result["citations"][0]["quote"] == SOURCE
     assert "reuse_validated_evidence" in result["trace"]
+
+
+def _glossary_setup():
+    from app.rag_v2.evaluation.real_corpus import Catalog
+    from app.rag_v2.private_chat_runtime import load_chat_corpus
+    corpus = load_chat_corpus(BASE_DIR, BASE_DIR / BUNDLE)
+    catalog = Catalog(corpus["pool"], corpus["manifest_id"])
+    definition = next(hit for hit in catalog.hits() if "j) Zonas rígidas" in hit.content)
+    return catalog, definition
+
+
+def test_defined_term_in_the_question_brings_its_glossary_entry():
+    from app.rag_v2.private_api import PrivateProcedureRetriever, defines_asked_term
+    catalog, definition = _glossary_setup()
+    assert defines_asked_term(definition.content, "¿Puedo vender en una zona rígida?")
+    assert not defines_asked_term(definition.content, "¿Qué es la autorización municipal?")
+    others = [hit for hit in catalog.hits() if hit.metadata["parent_id"] != definition.metadata["parent_id"]][:4]
+    retriever = PrivateProcedureRetriever(store=None, catalog=catalog)
+    retriever.last_ranking = [{"candidate_id": definition.source_chunk_id, "similarity": 0.4}]
+    result = retriever._with_definition(others, 4, 0.12, "¿Puedo vender en una zona rígida?")
+    assert result[0].chunk_id == definition.chunk_id and len(result) == 4
+    retriever.last_ranking = [{"candidate_id": definition.source_chunk_id, "similarity": 0.05}]
+    assert retriever._with_definition(others, 4, 0.12, "¿Puedo vender en una zona rígida?") == others
+
+
+def test_glossary_entry_survives_the_complete_parent_rule_only_for_its_term():
+    from dataclasses import replace
+    catalog, definition = _glossary_setup()
+    graph = object.__new__(FreeQuestionGraph)
+    graph.catalog, graph.limits = catalog, GraphLimits(top_k=4, min_similarity=0.12, max_context_bytes=7000)
+    hit = replace(definition, similarity=0.4)
+    state = {"retrieved_chunks": [hit], "question": "¿Puedo vender en una zona rígida?", "trace": []}
+    assert [h.chunk_id for h in graph._evaluate(state)["evidence"]] == [definition.chunk_id]
+    state["question"] = "¿Cuántos giros permitidos existen?"
+    assert graph._evaluate(state)["evidence"] == []
