@@ -1,0 +1,190 @@
+{
+ "version": "ajustes-check",
+ "casos": [
+  {
+   "id": "R01",
+   "grupo": "control",
+   "categoria": "requisitos",
+   "turnos": [
+    {
+     "texto": "¿Qué requisitos necesito para vender en la vía pública?",
+     "esperado": "answer",
+     "articulos": [
+      {
+       "fuente": "ordenanza_227_2019",
+       "articulo": "30"
+      }
+     ],
+     "hechos": [
+      [
+       "fotograf"
+      ],
+      [
+       "solicitud",
+       "declaración jurada",
+       "declaracion jurada"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R02",
+   "grupo": "control",
+   "categoria": "requisitos",
+   "turnos": [
+    {
+     "texto": "¿Qué documentos debo presentar para sacar mi autorización municipal?",
+     "esperado": "answer",
+     "articulos": [
+      {
+       "fuente": "ordenanza_227_2019",
+       "articulo": "30"
+      }
+     ],
+     "hechos": [
+      [
+       "fotograf"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R03",
+   "grupo": "control",
+   "categoria": "requisitos",
+   "turnos": [
+    {
+     "texto": "que papeles piden para ser ambulante",
+     "esperado": "answer",
+     "articulos": [
+      {
+       "fuente": "ordenanza_227_2019",
+       "articulo": "30"
+      }
+     ],
+     "hechos": [
+      [
+       "fotograf"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R04",
+   "grupo": "control",
+   "categoria": "requisitos",
+   "turnos": [
+    {
+     "texto": "¿Qué necesito para renovar mi autorización?",
+     "esperado": "answer",
+     "articulos": [
+      {
+       "fuente": "ordenanza_227_2019",
+       "articulo": "30"
+      }
+     ],
+     "hechos": [
+      [
+       "fotograf"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Z01",
+   "grupo": "control",
+   "categoria": "zonas",
+   "turnos": [
+    {
+     "texto": "¿Puedo vender en una zona rígida?",
+     "esperado": "answer",
+     "articulos": [
+      {
+       "fuente": "ordenanza_108_2012",
+       "articulo": "9"
+      },
+      {
+       "fuente": "ordenanza_108_2012",
+       "articulo": "13"
+      },
+      {
+       "fuente": "ordenanza_227_2019",
+       "articulo": "2"
+      }
+     ],
+     "hechos": [
+      [
+       "no"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Z02",
+   "grupo": "control",
+   "categoria": "zonas",
+   "turnos": [
+    {
+     "texto": "¿Qué es una zona rígida?",
+     "esperado": "answer",
+     "articulos": [
+      {
+       "fuente": "ordenanza_108_2012",
+       "articulo": "9"
+      },
+      {
+       "fuente": "ordenanza_108_2012",
+       "articulo": "13"
+      },
+      {
+       "fuente": "ordenanza_227_2019",
+       "articulo": "2"
+      }
+     ],
+     "hechos": [
+      [
+       "no se autoriza",
+       "no autoriza",
+       "prohib"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Z03",
+   "grupo": "control",
+   "categoria": "zonas",
+   "turnos": [
+    {
+     "texto": "¿Me pueden quitar la autorización si vendo en una zona rígida?",
+     "esperado": "answer",
+     "articulos": [
+      {
+       "fuente": "ordenanza_108_2012",
+       "articulo": "9"
+      },
+      {
+       "fuente": "ordenanza_108_2012",
+       "articulo": "13"
+      },
+      {
+       "fuente": "ordenanza_227_2019",
+       "articulo": "2"
+      }
+     ],
+     "hechos": [
+      [
+       "anul"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

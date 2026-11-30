@@ -69,7 +69,7 @@ def test_real_article_procedure_is_a_validated_numbered_list_and_survives_langgr
     state = corpus_graph(corpus, ProcedureLLM()).invoke(QUESTION)
     assert state["status"] == "answered", state.get("errors")
     assert state["answer_type"] == "procedure" and len(state["steps"]) == 4
-    assert state["answer"].startswith("Según los documentos, el trámite tiene estos pasos:\n1. Primero")
+    assert state["answer"].startswith("📝 Según los documentos, el trámite tiene estos pasos:\n1. Primero")
     assert "\n4. Finalmente" in state["answer"] and state["unconfirmed"] == []
     # These keys used to be dropped silently by LangGraph's RAGState schema.
     assert len(state["citations"]) == 4 and all(c["quote"].startswith("31.") for c in state["citations"])
@@ -209,3 +209,13 @@ def test_chat_answer_exposes_type_steps_and_abstention_cause(tmp_path, monkeypat
     result = chat.answer("¿Cuánto cuesta vender en la playa?")
     assert result["abstention_cause"] == "no_documents" and "TUPA" in result["answer"]
     assert result["steps"] == [] and result["answer_type"] is None
+
+
+def test_leading_yes_is_removed_only_from_open_questions():
+    from app.rag_v2.private_answer import drop_misplaced_yes
+    from app.rag_v2.private_citizen_generation import CitizenClaim
+    claim = CitizenClaim(statement="Sí, una zona rígida es un área donde no se autoriza vender.",
+                         source_id="S1", quote="j) Zonas rígidas. - Áreas de la vía pública del distrito.")
+    fixed = drop_misplaced_yes("¿Qué es una zona rígida?", [claim])
+    assert fixed[0].statement == "Una zona rígida es un área donde no se autoriza vender." and fixed[0].quote == claim.quote
+    assert drop_misplaced_yes("¿Puedo vender en una zona rígida?", [claim]) == [claim]

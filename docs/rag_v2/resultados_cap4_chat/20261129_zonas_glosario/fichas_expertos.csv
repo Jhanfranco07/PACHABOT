@@ -1,0 +1,10 @@
+﻿id,corrida,caso,turno,grupo,pregunta,comportamiento_esperado,estado,respuesta,fuentes_y_citas,I1_correcta_(1/0/NA),I2_afirmacion_material_no_sustentada_(1/0/NA),I4_correccion_(1/0),I4_completitud_(1/0),I4_pertinencia_(1/0),I4_utilidad_(1/0),I4_resuelta_(1/0),observaciones_experto
+Z01.1.r1,1,Z01,1,control,¿Puedo vender en una zona rígida?,answer,answered,"No, en las zonas rígidas no se autoriza el ejercicio del comercio en la vía pública.
+
+La Municipalidad de Pachacámac establece restricciones y declara zonas rígidas para cualquier actividad o rubro de comercialización.","[S1] Ordenanza 227-2019-MDP/C art. 2 — ""j) Zonas rígidas. - Áreas de la vía pública del distrito, en las que, por razones de ornato, seguridad o de ordenamiento urbano, no se autoriza el ejercicio del comercio en la vía pública.""
+[S2] Ordenanza 108-2012-MDP/C art. 12 — ""asimismo, establece restricciones declarando zonas rígidas para el desarrollo de cualquier actividad o rubro de comercialización.""",,,,,,,,
+Z02.1.r1,1,Z02,1,control,¿Qué es una zona rígida?,answer,answered,"Sí, una zona rígida es un área de la vía pública donde no se autoriza el comercio en la vía pública por razones de ornato, seguridad u ordenamiento urbano.","[S1] Ordenanza 227-2019-MDP/C art. 2 — ""j) Zonas rígidas. - Áreas de la vía pública del distrito, en las que, por razones de ornato, seguridad o de ordenamiento urbano, no se autoriza el ejercicio del comercio en la vía pública.""",,,,,,,,
+Z03.1.r1,1,Z03,1,control,¿Me pueden quitar la autorización si vendo en una zona rígida?,answer,answered,"Las zonas rígidas son áreas de la vía pública donde no se autoriza el comercio en la vía pública por razones de ornato, seguridad o de ordenamiento urbano.
+
+⚠️ Lo que no pude confirmar en los documentos:
+- Omití una parte de la respuesta porque no pude verificarla en el texto del documento.","[S1] Ordenanza 227-2019-MDP/C art. 2 — ""j) Zonas rígidas. - Áreas de la vía pública del distrito, en las que, por razones de ornato, seguridad o de ordenamiento urbano, no se autoriza el ejercicio del comercio en la vía pública.""",,,,,,,,

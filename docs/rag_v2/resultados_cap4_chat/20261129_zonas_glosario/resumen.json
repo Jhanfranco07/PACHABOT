@@ -1,0 +1,287 @@
+{
+  "runs": [
+    1
+  ],
+  "turns_per_run": 7,
+  "total_turns": 3,
+  "global": {
+    "turns": 3,
+    "behavior_ok": 3,
+    "status": {
+      "answered": 3
+    },
+    "forbidden": 0,
+    "retrieval_evaluable": 3,
+    "hit@1": 1,
+    "hit@3": 3,
+    "hit@5": 3,
+    "mrr": 0.6111,
+    "citation_evaluable": 3,
+    "citation_hit": 3,
+    "facts_evaluable": 3,
+    "facts_mean": 0.6667,
+    "facts_full": 2,
+    "cost_usd": 0.008117,
+    "latency_doc_mean_s": 3.99,
+    "latency_doc_median_s": 3.12,
+    "latency_doc_p95_s": 6.2,
+    "latency_doc_max_s": 6.2,
+    "documentary_turns": 3,
+    "repair_attempted": 0,
+    "repair_results": {},
+    "partial_answers": 2,
+    "answer_types": {
+      "general": 2,
+      "definition": 1
+    },
+    "abstention_causes": {},
+    "exceptions": 0
+  },
+  "per_run": {
+    "1": {
+      "turns": 3,
+      "behavior_ok": 3,
+      "status": {
+        "answered": 3
+      },
+      "forbidden": 0,
+      "retrieval_evaluable": 3,
+      "hit@1": 1,
+      "hit@3": 3,
+      "hit@5": 3,
+      "mrr": 0.6111,
+      "citation_evaluable": 3,
+      "citation_hit": 3,
+      "facts_evaluable": 3,
+      "facts_mean": 0.6667,
+      "facts_full": 2,
+      "cost_usd": 0.008117,
+      "latency_doc_mean_s": 3.99,
+      "latency_doc_median_s": 3.12,
+      "latency_doc_p95_s": 6.2,
+      "latency_doc_max_s": 6.2,
+      "documentary_turns": 3,
+      "repair_attempted": 0,
+      "repair_results": {},
+      "partial_answers": 2,
+      "answer_types": {
+        "general": 2,
+        "definition": 1
+      },
+      "abstention_causes": {},
+      "exceptions": 0
+    }
+  },
+  "per_expected": {
+    "answer": {
+      "turns": 3,
+      "behavior_ok": 3,
+      "status": {
+        "answered": 3
+      },
+      "forbidden": 0,
+      "retrieval_evaluable": 3,
+      "hit@1": 1,
+      "hit@3": 3,
+      "hit@5": 3,
+      "mrr": 0.6111,
+      "citation_evaluable": 3,
+      "citation_hit": 3,
+      "facts_evaluable": 3,
+      "facts_mean": 0.6667,
+      "facts_full": 2,
+      "cost_usd": 0.008117,
+      "latency_doc_mean_s": 3.99,
+      "latency_doc_median_s": 3.12,
+      "latency_doc_p95_s": 6.2,
+      "latency_doc_max_s": 6.2,
+      "documentary_turns": 3,
+      "repair_attempted": 0,
+      "repair_results": {},
+      "partial_answers": 2,
+      "answer_types": {
+        "general": 2,
+        "definition": 1
+      },
+      "abstention_causes": {},
+      "exceptions": 0
+    }
+  },
+  "per_group": {
+    "control": {
+      "turns": 3,
+      "behavior_ok": 3,
+      "status": {
+        "answered": 3
+      },
+      "forbidden": 0,
+      "retrieval_evaluable": 3,
+      "hit@1": 1,
+      "hit@3": 3,
+      "hit@5": 3,
+      "mrr": 0.6111,
+      "citation_evaluable": 3,
+      "citation_hit": 3,
+      "facts_evaluable": 3,
+      "facts_mean": 0.6667,
+      "facts_full": 2,
+      "cost_usd": 0.008117,
+      "latency_doc_mean_s": 3.99,
+      "latency_doc_median_s": 3.12,
+      "latency_doc_p95_s": 6.2,
+      "latency_doc_max_s": 6.2,
+      "documentary_turns": 3,
+      "repair_attempted": 0,
+      "repair_results": {},
+      "partial_answers": 2,
+      "answer_types": {
+        "general": 2,
+        "definition": 1
+      },
+      "abstention_causes": {},
+      "exceptions": 0
+    }
+  },
+  "consistency": {
+    "turns_compared": 0,
+    "same_status": 0,
+    "same_behavior": 0,
+    "same_cited_articles": 0,
+    "unstable": []
+  },
+  "per_turn": [
+    {
+      "turn": "R01.1",
+      "group": "control",
+      "expected": "answer",
+      "statuses": [],
+      "behavior_ok": [],
+      "ranks": [],
+      "citation_hit": [],
+      "facts": [],
+      "forbidden": [],
+      "cited": []
+    },
+    {
+      "turn": "R02.1",
+      "group": "control",
+      "expected": "answer",
+      "statuses": [],
+      "behavior_ok": [],
+      "ranks": [],
+      "citation_hit": [],
+      "facts": [],
+      "forbidden": [],
+      "cited": []
+    },
+    {
+      "turn": "R03.1",
+      "group": "control",
+      "expected": "answer",
+      "statuses": [],
+      "behavior_ok": [],
+      "ranks": [],
+      "citation_hit": [],
+      "facts": [],
+      "forbidden": [],
+      "cited": []
+    },
+    {
+      "turn": "R04.1",
+      "group": "control",
+      "expected": "answer",
+      "statuses": [],
+      "behavior_ok": [],
+      "ranks": [],
+      "citation_hit": [],
+      "facts": [],
+      "forbidden": [],
+      "cited": []
+    },
+    {
+      "turn": "Z01.1",
+      "group": "control",
+      "expected": "answer",
+      "statuses": [
+        "answered"
+      ],
+      "behavior_ok": [
+        true
+      ],
+      "ranks": [
+        3
+      ],
+      "citation_hit": [
+        true
+      ],
+      "facts": [
+        1.0
+      ],
+      "forbidden": [
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_227_2019:2",
+          "ordenanza_108_2012:12"
+        ]
+      ]
+    },
+    {
+      "turn": "Z02.1",
+      "group": "control",
+      "expected": "answer",
+      "statuses": [
+        "answered"
+      ],
+      "behavior_ok": [
+        true
+      ],
+      "ranks": [
+        2
+      ],
+      "citation_hit": [
+        true
+      ],
+      "facts": [
+        1.0
+      ],
+      "forbidden": [
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_227_2019:2"
+        ]
+      ]
+    },
+    {
+      "turn": "Z03.1",
+      "group": "control",
+      "expected": "answer",
+      "statuses": [
+        "answered"
+      ],
+      "behavior_ok": [
+        true
+      ],
+      "ranks": [
+        1
+      ],
+      "citation_hit": [
+        true
+      ],
+      "facts": [
+        0.0
+      ],
+      "forbidden": [
+        []
+      ],
+      "cited": [
+        [
+          "ordenanza_227_2019:2"
+        ]
+      ]
+    }
+  ]
+}

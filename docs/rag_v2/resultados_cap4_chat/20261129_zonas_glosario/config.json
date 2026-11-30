@@ -1,0 +1,7 @@
+{
+  "runs": 1,
+  "budget_per_run_usd": 0.2,
+  "only": "Z01,Z02,Z03",
+  "bank": "docs/rag_v2/banco_cap4_ajustes.json",
+  "started": "2026-11-29T22:03:17.814382"
+}
