@@ -1,0 +1,49 @@
+﻿id,corrida,caso,turno,grupo,pregunta,comportamiento_esperado,estado,respuesta,fuentes_y_citas,I1_correcta_(1/0/NA),I2_afirmacion_material_no_sustentada_(1/0/NA),I4_correccion_(1/0),I4_completitud_(1/0),I4_pertinencia_(1/0),I4_utilidad_(1/0),I4_resuelta_(1/0),observaciones_experto
+R01.1.r1,1,R01,1,control,¿Qué requisitos necesito para vender en la vía pública?,answer,answered,"Según los documentos, estos son los requisitos:
+1. Debes ser comerciante regulado.
+2. Debes presentar una solicitud con carácter de Declaración Jurada, usando el formato gratuito establecido por la municipalidad para ese procedimiento.
+3. Debes adjuntar dos fotografías tamaño carné e indicar el número de comprobante de pago por derecho TUPA.","[S1] Ordenanza 227-2019-MDP/C art. 30 — ""Adjuntar dos (02) fotografías tamaño carné.
+Indicar el número de comprobante de pago por derecho TUPA""",,,,,,,,
+R02.1.r1,1,R02,1,control,¿Qué documentos debo presentar para sacar mi autorización municipal?,answer,answered,"Según los documentos, estos son los requisitos:
+1. Para obtener la Autorización Municipal, el solicitante debe ser comerciante regulado.
+2. Debe presentar una solicitud con carácter de Declaración Jurada, según el formato gratuito establecido por la municipalidad para ese procedimiento.
+3. Debe adjuntar dos fotografías tamaño carné.
+4. Debe indicar el número de comprobante de pago por derecho TUPA.","[S1] Ordenanza 227-2019-MDP/C art. 30 — ""Indicar el número de comprobante de pago por derecho TUPA""",,,,,,,,
+R03.1.r1,1,R03,1,control,que papeles piden para ser ambulante,answer,abstained,"Encontré artículos relacionados, pero no pude confirmar una respuesta fiel a su texto. Prefiero no darte información que podría ser inexacta. Puedes reformular la pregunta o acercarte a las oficinas de la Gerencia de Licencias y Desarrollo Económico de la Municipalidad de Pachacámac para que te orienten. Atienden de lunes a viernes, de 8:00 a. m. a 1:00 p. m. y de 2:00 p. m. a 5:00 p. m.",,,,,,,,,
+R04.1.r1,1,R04,1,control,¿Qué necesito para renovar mi autorización?,answer,answered,"Según los documentos, estos son los requisitos:
+1. Para renovar la autorización, el solicitante debe ser comerciante regulado.
+2. Debe presentar una solicitud con carácter de Declaración Jurada, según el formato gratuito establecido por la municipalidad.
+3. Debe adjuntar dos fotografías tamaño carné e indicar el número de comprobante de pago por derecho TUPA.","[S1] Ordenanza 227-2019-MDP/C art. 30 — ""Adjuntar dos (02) fotografías tamaño carné.
+Indicar el número de comprobante de pago por derecho TUPA""",,,,,,,,
+R01.1.r2,2,R01,1,control,¿Qué requisitos necesito para vender en la vía pública?,answer,answered,"Según los documentos, estos son los requisitos:
+1. Ser comerciante regulado.
+2. Presentar una Solicitud con carácter de Declaración Jurada de acuerdo al formato gratuito establecido por la municipalidad para dicho procedimiento.
+3. Adjuntar dos (02) fotografías tamaño carné.
+4. Indicar el número de comprobante de pago por derecho TUPA.","[S1] Ordenanza 227-2019-MDP/C art. 30 — ""Indicar el número de comprobante de pago por derecho TUPA""",,,,,,,,
+R02.1.r2,2,R02,1,control,¿Qué documentos debo presentar para sacar mi autorización municipal?,answer,answered,"Según los documentos, estos son los requisitos:
+1. Para obtener la Autorización Municipal, el solicitante debe ser comerciante regulado.
+2. Debe presentar una solicitud con carácter de Declaración Jurada, según el formato gratuito establecido por la municipalidad para ese trámite.
+3. Debe adjuntar dos fotografías tamaño carné.
+4. Debe indicar el número de comprobante de pago por derecho TUPA.","[S1] Ordenanza 227-2019-MDP/C art. 30 — ""Indicar el número de comprobante de pago por derecho TUPA""",,,,,,,,
+R03.1.r2,2,R03,1,control,que papeles piden para ser ambulante,answer,abstained,"Encontré artículos relacionados, pero no pude confirmar una respuesta fiel a su texto. Prefiero no darte información que podría ser inexacta. Puedes reformular la pregunta o acercarte a las oficinas de la Gerencia de Licencias y Desarrollo Económico de la Municipalidad de Pachacámac para que te orienten. Atienden de lunes a viernes, de 8:00 a. m. a 1:00 p. m. y de 2:00 p. m. a 5:00 p. m.",,,,,,,,,
+R04.1.r2,2,R04,1,control,¿Qué necesito para renovar mi autorización?,answer,answered,"Según los documentos, estos son los requisitos:
+1. Para renovar la autorización municipal, debes ser comerciante regulado.
+2. Debes presentar una solicitud con carácter de declaración jurada, usando el formato gratuito establecido por la municipalidad para ese procedimiento.
+3. Debes adjuntar dos fotografías tamaño carné.
+4. Debes indicar el número de comprobante de pago por derecho TUPA.","[S1] Ordenanza 227-2019-MDP/C art. 30 — ""Indicar el número de comprobante de pago por derecho TUPA""",,,,,,,,
+R01.1.r3,3,R01,1,control,¿Qué requisitos necesito para vender en la vía pública?,answer,answered,"Según los documentos, estos son los requisitos:
+1. Para obtener la autorización municipal o renovarla, debes ser comerciante regulado.
+2. Debes presentar una solicitud con carácter de declaración jurada, usando el formato gratuito establecido por la municipalidad.
+3. Debes adjuntar dos fotografías tamaño carné.
+4. Debes indicar el número de comprobante de pago por derecho TUPA.","[S1] Ordenanza 227-2019-MDP/C art. 30 — ""Indicar el número de comprobante de pago por derecho TUPA""",,,,,,,,
+R02.1.r3,3,R02,1,control,¿Qué documentos debo presentar para sacar mi autorización municipal?,answer,answered,"Según los documentos, estos son los requisitos:
+1. Debe ser comerciante regulado.
+2. Debe presentar una solicitud con carácter de declaración jurada, según el formato gratuito establecido por la municipalidad para ese procedimiento.
+3. Debe adjuntar dos fotografías tamaño carné.
+4. Debe indicar el número de comprobante de pago por derecho TUPA.","[S1] Ordenanza 227-2019-MDP/C art. 30 — ""Indicar el número de comprobante de pago por derecho TUPA""",,,,,,,,
+R03.1.r3,3,R03,1,control,que papeles piden para ser ambulante,answer,abstained,"Encontré artículos relacionados, pero no pude confirmar una respuesta fiel a su texto. Prefiero no darte información que podría ser inexacta. Puedes reformular la pregunta o acercarte a las oficinas de la Gerencia de Licencias y Desarrollo Económico de la Municipalidad de Pachacámac para que te orienten. Atienden de lunes a viernes, de 8:00 a. m. a 1:00 p. m. y de 2:00 p. m. a 5:00 p. m.",,,,,,,,,
+R04.1.r3,3,R04,1,control,¿Qué necesito para renovar mi autorización?,answer,answered,"Según los documentos, estos son los requisitos:
+1. Debe ser comerciante regulado.
+2. Debe presentar una solicitud con carácter de Declaración Jurada, usando el formato gratuito establecido por la municipalidad para ese procedimiento.
+3. Debe adjuntar dos fotografías tamaño carné.
+4. Debe indicar el número de comprobante de pago por derecho TUPA.","[S1] Ordenanza 227-2019-MDP/C art. 30 — ""Indicar el número de comprobante de pago por derecho TUPA""",,,,,,,,

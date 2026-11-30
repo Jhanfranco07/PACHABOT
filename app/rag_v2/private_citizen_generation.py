@@ -224,6 +224,23 @@ def resolve_quote(quote, content):
     return matches[0].group(0) if len(matches) == 1 else None
 
 
+def list_lead(literal, content):
+    """The duty line introducing the list that contains `literal`, if any.
+
+    Only the nearest preceding line ending in ':' within the same list counts, and
+    only when it states an obligation or names requisitos.
+    """
+    start = content.find(literal)
+    if start <= 0:
+        return None
+    for line in reversed(content[:start].splitlines()[-12:]):
+        line = line.strip()
+        if line.endswith(":"):
+            value = normalize(line)
+            return line if REQUIRED.search(value) or re.search(r"\brequisit\w*", value) else None
+    return None
+
+
 def check_citizen_claim(claim, sources, claim_index):
     """Bind one displayed assertion to a literal source passage or raise.
 
@@ -253,7 +270,10 @@ def check_citizen_claim(claim, sources, claim_index):
         # Examples belong in the separate, labelled example field.
         raise PrivateValidationError("paraphrase_unsupported", "example_not_quoted", claim_index)
     try:
-        check_claim(statement, quote)
+        # A list item ("Adjuntar dos fotografías") inherits the duty of the line that
+        # introduces the list ("deberá presentar la siguiente documentación:").
+        lead = list_lead(literal, content)
+        check_claim(statement, f"{lead}\n{quote}" if lead else quote)
     except ClaimRuleError as error:
         raise PrivateValidationError("paraphrase_unsupported", error.detail, claim_index) from None
     return literal

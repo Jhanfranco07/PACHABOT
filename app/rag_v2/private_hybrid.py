@@ -1,6 +1,7 @@
 """Private hybrid conversation routing. History is context, never legal evidence."""
 
 import json
+import logging
 import os
 import re
 from hashlib import sha256
@@ -15,6 +16,8 @@ from app.config import BASE_DIR, get_settings
 from app.rag_v2.evaluation.budget import BudgetExceeded, GuardedChatResource
 from app.rag_v2.evaluation.real_corpus import CHAT_MODEL
 from app.rag_v2.private_conversation import is_simplification_request, local_reply, normalize
+
+LOGGER = logging.getLogger(__name__)
 
 
 LEGAL = re.compile(r"\b(autoriz\w*|permis\w*|requisit\w*|renov\w*|tramite|tramitar|"
@@ -57,6 +60,14 @@ class HybridState(TypedDict, total=False):
     resolved: str
 
 
+def describe_provider_error(error):
+    """Error class, HTTP status and provider code only: never the message, which may echo the request."""
+    body = getattr(error, "body", None)
+    code = getattr(error, "code", None) or (body.get("code") if isinstance(body, dict) else None)
+    return {"type": type(error).__name__, "status_code": getattr(error, "status_code", None),
+            "code": code if isinstance(code, str) else None}
+
+
 def _result(chat, status, answer, reason, intent):
     return {"status": status, "answer": answer, "reason": reason,
             "trace": ["hybrid_route", intent], "references": [], "citations": [],
@@ -86,6 +97,7 @@ class HybridConversation:
         self.model_route = None
         self.retrieval_query_sha256 = None
         self.decision_cost = None
+        self.interpreter_error = None
         graph = StateGraph(HybridState)
         graph.add_node("route", self._route)
         for name, method in (("conversation", self._conversation),
@@ -194,8 +206,10 @@ class HybridConversation:
                                                 {"role": "user", "content": user}])
         except BudgetExceeded:
             raise
-        except Exception:
+        except Exception as error:
             # Timeout, network or provider failure: a technical answer, never a guessed route.
+            self.interpreter_error = describe_provider_error(error)
+            LOGGER.warning("PachaBot interpreter call failed: %s", self.interpreter_error)
             return {"answer": _result(self.chat, "error", TECHNICAL_ANSWER,
                                       "interpreter_unavailable", "interpreter")}
         classification_cost = self.chat.budget.actual - before
@@ -286,6 +300,9 @@ class HybridConversation:
                 "decision_cost_usd": str(self.decision_cost) if self.decision_cost is not None else None,
                 "cost_usd": str(self.chat.budget.actual - before),
             }
+            if self.interpreter_error:
+                record["interpreter_error"] = self.interpreter_error
+                record["budget_failure"] = getattr(self.chat.budget, "failure", None)
             from app.rag_v2 import private_api
             from app.rag_v2.private_chat_runtime import runtime_dir
             path = runtime_dir(private_api.RUNTIME_ROOT) / "rag_v2_hybrid_queries.jsonl"
